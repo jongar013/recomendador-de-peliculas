@@ -1,0 +1,28 @@
+# Claves y configuración local
+.env
+.env.*
+!.env.example
+.dev.vars
+.wrangler/
+
+# Dependencias y compilados
+node_modules/
+dist/
+.venv/
+__pycache__/
+
+# Datos y registros
+*.db
+data/
+logs/
+
+# Exportaciones de Letterboxd (datos personales)
+letterboxd-*.zip
+exports/
+
+# Temporales
+tmp/
+.cache/
+*.log
+.DS_Store
+Thumbs.db
