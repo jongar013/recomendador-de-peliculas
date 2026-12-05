@@ -53,7 +53,7 @@
     {
       "id": "DN-3",
       "title": "Copia de seguridad con Git",
-      "status": "doing",
+      "status": "done",
       "phase": "Arranque",
       "detail": "Repositorio de Git con .gitignore (claves, dependencias y exportaciones de Letterboxd fuera) y commit inicial a tu nombre. Sin publicar en GitHub hasta que lo digas.",
       "route": "haiku",
@@ -68,9 +68,9 @@
     {
       "id": "DN-13",
       "title": "Memoria del proyecto (CLAUDE.md, AGENTS.md, SPEC.md y DESIGN.md)",
-      "status": "todo",
+      "status": "done",
       "phase": "Arranque",
-      "detail": "Que cualquier sesión (Claude Code, Antigravity, Gemini) arranque con contexto: qué es, cómo se trabaja, qué hace la app y su dirección visual.",
+      "detail": "Hechos CLAUDE.md, AGENTS.md, SPEC.md, PRODUCT.md y DESIGN.md (cine de barrio clásico: granate, crema y dorado; la entrada de papel como motivo). DESIGN.md se rehace con los tokens definitivos al construir la interfaz (DN-10).",
       "route": "opus",
       "skills": [
         { "name": "estructura-proyecto-simple", "installed": true, "why": "Plantilla de CLAUDE.md y estructura" },
