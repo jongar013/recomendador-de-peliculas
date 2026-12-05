@@ -1,0 +1,8 @@
+# Claves del servidor (Cloudflare). Copia este archivo como .dev.vars y rellena los valores.
+# .dev.vars nunca se sube a Git. Hoy no hace falta ninguna: se usarán en los pasos DN-5 y DN-6.
+
+# Token de lectura de TMDB (themoviedb.org/settings/api, «API Read Access Token»)
+TMDB_TOKEN=
+
+# Clave de la API de Claude (console.anthropic.com)
+ANTHROPIC_API_KEY=

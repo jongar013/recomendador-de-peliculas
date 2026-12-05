@@ -2,8 +2,8 @@
   "version": 1,
   "project": "Pelis de Barrio",
   "goal": "Una web que recomienda películas a partir de Letterboxd: para una persona sola o para un grupo de dos o más, juntando los Letterboxd de todos y proponiendo películas que encajen con los gustos del grupo y que nadie haya visto.",
-  "updated": "2026-12-05T23:40:00Z",
-  "next": "Aprobar el árbol de carpetas y montar el esqueleto de la web (DN-9), para escribir dentro el lector de Letterboxd (DN-4).",
+  "updated": "2026-12-06T00:10:00Z",
+  "next": "Conectar con TMDB (DN-5): conseguir el token gratuito de TMDB y emparejar tus películas con sus datos.",
   "items": [
     {
       "id": "DN-1",
@@ -141,9 +141,9 @@
     {
       "id": "DN-4",
       "title": "Lector de Letterboxd: ZIP + RSS",
-      "status": "doing",
+      "status": "done",
       "phase": "Diseño",
-      "detail": "Decidido: ZIP de exportación + RSS público, juntados por título y año sin duplicados. Comprobado con la exportación de Jon (jongar01): watched.csv 217 vistas, ratings.csv 51 notas, watchlist.csv 7, diary.csv 217; el RSS responde con las últimas 50 y trae el id de TMDB de casi todas (49/50), que sirve para emparejar sin buscar por título. Ojo: profile.csv trae el correo, el lector no debe leerlo; y Letterboxd incluye miniseries (Chernobyl), que TMDB tiene como serie. Falta escribir el lector en código, dentro del esqueleto (DN-9).",
+      "detail": "Hecho: src/lib/letterboxd.ts lee el ZIP (vistas, notas, me gusta y watchlist, sin abrir profile.csv) y el RSS (con id de TMDB), y los junta sin duplicados. 8 pruebas pasan, una con la exportación real. Probado en el navegador con jongar01: 218 vistas (217 del ZIP + 1 del RSS), 51 con nota, 7 en la watchlist. Pendiente para DN-5: miniseries como Chernobyl, que TMDB tiene como serie.",
       "route": "sonnet",
       "skills": [
         {
@@ -152,12 +152,7 @@
           "why": "Lector simple y sin dependencias raras"
         }
       ],
-      "prompts": [
-        {
-          "label": "Escribir lector",
-          "text": "Con el esqueleto creado, escribe el lector de Letterboxd (ZIP + RSS) en src/lib: vistas, notas y watchlist sin duplicados, sin leer profile.csv, y pruébalo con letterboxd-jongar01-*.zip [DN-4]."
-        }
-      ],
+      "prompts": [],
       "decision": {
         "question": "¿Cómo leemos los Letterboxd?",
         "options": [
@@ -192,7 +187,7 @@
       "prompts": [
         {
           "label": "Emparejar",
-          "text": "Crea el módulo que empareja las películas leídas de Letterboxd con TMDB (título + año), guarda en caché los resultados y saca géneros, director, reparto y póster. La clave de TMDB solo en el servidor [DN-5]."
+          "text": "Haz el paso DN-5: ruta /api/tmdb en el servidor que empareja las películas del lector con TMDB (por id del RSS si existe, si no por título y año), con caché, y trata aparte las miniseries como Chernobyl. Antes dime cómo conseguir el token de TMDB y dónde ponerlo [DN-5]."
         }
       ],
       "comments": []
@@ -354,9 +349,9 @@
     {
       "id": "DN-9",
       "title": "Tecnología y alojamiento",
-      "status": "todo",
+      "status": "done",
       "phase": "Diseño",
-      "detail": "Propuesta: React + Vite + TypeScript en Cloudflare Pages, con un Worker que guarde las claves de TMDB y de la IA, como en Armario. Se concreta según DN-4, DN-6 y DN-8.",
+      "detail": "Hecho: React + Vite + TypeScript con Cloudflare Workers (complemento oficial de Vite: web y servidor arrancan juntos con npm run dev), pruebas con Vitest, README paso a paso y claves en .dev.vars. Ruta del servidor: /api/rss. Aún sin publicar.",
       "route": "opus",
       "skills": [
         {
@@ -375,12 +370,7 @@
           "why": "Estructura sencilla y mantenible"
         }
       ],
-      "prompts": [
-        {
-          "label": "Proponer",
-          "text": "Con DN-4, DN-6 y DN-8 decididos, propón tecnología, carpetas y alojamiento del recomendador y crea el esqueleto que arranque en local [DN-9]."
-        }
-      ],
+      "prompts": [],
       "comments": []
     },
     {

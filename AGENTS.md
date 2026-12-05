@@ -11,7 +11,7 @@ El roadmap está en `.claude/death-note.json`. Qué hace la app: `SPEC.md`. Dire
 5. Commits con el id del paso del Death Note entre corchetes, p. ej. `[DN-3]`.
 6. Commits y PR solo a nombre del usuario: sin «Co-Authored-By», «Generated with» ni firmas de IA, y sin cambiar el autor de Git.
 
-Además: las claves van en `.env` (solo en el servidor) y las exportaciones de Letterboxd no se suben a Git.
+Además: las claves van en `.dev.vars` (solo en el servidor) y las exportaciones de Letterboxd no se suben a Git.
 
 ## Skills recomendadas
 estructura-proyecto-simple, ponytail, antislop, antislop-ui, antislop-layoutmobile, antislop-human,

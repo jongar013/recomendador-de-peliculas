@@ -1,0 +1,108 @@
+/* Colores, letras y medidas de DESIGN.md (cine de barrio). Claro por defecto; oscuro si el móvil lo pide. */
+:root {
+  --papel: #f3ebdd;
+  --tinta: #2a1a17;
+  --tinta-suave: #5e4a44;
+  --granate: #7a1e2b;
+  --sobre-granate: #f3ebdd;
+  --dorado: #d4ae5c;
+  --error: #7a1e2b;
+  --borde: #5e4a44;
+  --letra-titulo: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+  --letra-texto: 'Source Sans 3', system-ui, sans-serif;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --papel: #1c1311;
+    --tinta: #f3ebdd;
+    --tinta-suave: #bfae9e;
+    --granate: #d9707e;
+    --sobre-granate: #1c1311;
+    --error: #d9707e;
+    --borde: #bfae9e;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--letra-texto);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+a[href], button:not(:disabled), label[for], input[type='file'] { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+:focus-visible { outline: 3px solid var(--granate); outline-offset: 3px; }
+
+.pagina {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+h1, h2, h3 { font-family: var(--letra-titulo); line-height: 1.05; margin: 0 0 8px; }
+h1 { font-size: clamp(2.5rem, 12vw, 4rem); font-weight: 800; color: var(--granate); }
+h2 { font-size: 1.75rem; font-weight: 700; }
+h3 { font-size: 1.375rem; font-weight: 700; margin-top: 16px; }
+
+.cabecera { margin-bottom: 24px; }
+.cabecera p { margin: 0; color: var(--tinta-suave); }
+
+.tarjeta {
+  border: 1px solid var(--borde);
+  border-radius: 4px;
+  padding: 16px;
+}
+
+.ayuda { color: var(--tinta-suave); margin: 0 0 12px; }
+
+.formulario { display: grid; gap: 8px; margin: 16px 0; }
+.formulario label { font-weight: 600; margin-top: 8px; }
+.formulario .ayuda { margin: 0; font-size: 0.9375rem; }
+
+input[type='text'], input[type='file'] {
+  min-height: 44px;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  min-height: 48px;
+  margin-top: 12px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--granate);
+  color: var(--sobre-granate);
+  font: 600 1.0625rem var(--letra-texto);
+}
+button:hover:not(:disabled) { filter: brightness(1.12); }
+button:active:not(:disabled) { transform: translateY(1px); }
+button:disabled { opacity: 0.7; }
+
+.error { color: var(--error); font-weight: 600; }
+.error::before { content: 'Ojo: '; }
+
+.resumen { margin-top: 8px; }
+.lista { padding-left: 1.25rem; margin: 0; }
+.lista li { padding: 4px 0; }
+
+.pie { margin-top: 32px; color: var(--tinta-suave); font-size: 0.9375rem; }
+.pie p { margin: 0 0 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  button:active:not(:disabled) { transform: none; }
+}

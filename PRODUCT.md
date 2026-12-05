@@ -7,7 +7,7 @@
 web
 
 ## Stack
-React + Vite + TypeScript en Cloudflare Pages, con funciones del servidor para las claves de TMDB y de la IA (preferencia habitual de Jon; se confirma en DN-9).
+React + Vite + TypeScript en Cloudflare Workers con archivos estáticos; el servidor guarda las claves de TMDB y de la IA (preferencia habitual de Jon, confirmada en DN-9).
 
 ## Users
 Gente que usa Letterboxd y, en el sofá o quedando con alguien, no sabe qué ver. A veces sola; a menudo en pareja o en grupo de amigos o familia, desde el móvil.

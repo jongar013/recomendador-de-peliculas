@@ -1,0 +1,12 @@
+// Ajustes de Cloudflare: el servidor (functions/index.ts) atiende /api y el resto es la web.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pelis-de-barrio",
+  "main": "functions/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true }
+}
