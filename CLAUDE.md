@@ -55,10 +55,12 @@ pelis-de-barrio/
 - Letterboxd se lee con el ZIP de exportación (historial completo) + RSS (lo visto después); no se leen las páginas del perfil, porque es frágil y va contra sus condiciones.
 - Sin Docker: web en Cloudflare Pages con funciones del servidor y sin base de datos propia; Docker solo complicaría.
 - Los grupos pueden ser de 1, 2 o más personas: la lógica se piensa para N desde el principio.
+- Estilos: cada persona elige géneros y temas de película (terror, comedia, Navidad…); géneros de TMDB y
+  temas por palabras clave de TMDB.
 - Motor: TMDB da los candidatos reales y Claude (desde el servidor) elige y explica el porqué; la IA nunca
   añade títulos fuera de la lista, así no se inventa películas. Necesita clave de la API de Claude (de pago por uso).
 
 ## Estado actual
 El roadmap vivo está en `.claude/death-note.json` (panel Death Note).
 Hecho: arranque (Git, memoria, skills y prompt) y decisiones de lectura de Letterboxd y del motor.
-Pendiente de decidir: cómo se une el grupo (DN-8) y qué es un «estilo» (DN-16). Aún no hay código: el lector espera una exportación real.
+Pendiente de decidir: cómo se une el grupo (DN-8). Aún no hay código: el lector espera una exportación real.

@@ -2,8 +2,8 @@
   "version": 1,
   "project": "Pelis de Barrio",
   "goal": "Una web que recomienda películas a partir de Letterboxd: para una persona sola o para un grupo de dos o más, juntando los Letterboxd de todos y proponiendo películas que encajen con los gustos del grupo y que nadie haya visto.",
-  "updated": "2026-12-05T23:00:00Z",
-  "next": "Decidir qué es un «estilo» (DN-16) y cómo se junta el grupo (DN-8); en cuanto haya ZIP de Letterboxd, escribir el lector (DN-4).",
+  "updated": "2026-12-05T23:10:00Z",
+  "next": "Decidir cómo se junta el grupo (DN-8); en cuanto haya ZIP de Letterboxd, escribir el lector (DN-4).",
   "items": [
     {
       "id": "DN-1",
@@ -265,7 +265,7 @@
       "title": "Estilos que te apetecen hoy",
       "status": "todo",
       "phase": "Construcción",
-      "detail": "Una sección donde cada persona elige los estilos que le apetece ver hoy (por ejemplo terror, comedia o «para pensar»), solo o en grupo. Las recomendaciones salen de esos estilos y de sus Letterboxd. En grupo se priorizan las películas que cubren los estilos de varias personas a la vez (comedia + terror → comedia de terror) y, si no hay cruce, se reparten para que todos tengan algo suyo.",
+      "detail": "Una sección donde cada persona elige los estilos de película que le apetecen hoy (terror, comedia, Navidad, ciencia ficción…), solo o en grupo. Las recomendaciones salen de esos estilos y de sus Letterboxd. En grupo se priorizan las películas que cubren los estilos de varias personas a la vez (comedia + terror → comedia de terror) y, si no hay cruce, se reparten para que todos tengan algo suyo.",
       "route": "opus",
       "skills": [
         {
@@ -287,17 +287,17 @@
       "prompts": [
         {
           "label": "Construir",
-          "text": "Añade la sección de estilos: cada persona del grupo elige los estilos que le apetecen hoy, el recomendador los combina con sus Letterboxd, prioriza las películas que cubren los estilos de varias personas y explica en cada una qué estilo de quién cumple [DN-15]."
+          "text": "Añade la sección de estilos: cada persona del grupo elige estilos de película (terror, comedia, Navidad…), el recomendador los combina con sus Letterboxd, prioriza las películas que cubren los estilos de varias personas y explica en cada una qué estilo de quién cumple [DN-15]."
         }
       ],
       "comments": []
     },
     {
       "id": "DN-16",
-      "title": "Qué es un «estilo»",
-      "status": "decision",
+      "title": "Qué es un «estilo»: géneros y temas de película",
+      "status": "done",
       "phase": "Diseño",
-      "detail": "Hay que decidir qué puede elegir cada persona: los géneros de toda la vida (vienen de TMDB y son exactos), estados de ánimo («para reír», «para pasar miedo», «para llorar»), que son más cercanos pero hay que traducirlos a géneros, o las dos cosas.",
+      "detail": "Decidido: un estilo es un género o tema de película, como terror, comedia, Navidad, ciencia ficción, animación o romántica. Los géneros vienen tal cual de TMDB; los temas que no son género (Navidad, superhéroes, zombis…) se buscan con las palabras clave de TMDB. La lista exacta se cierra al construir DN-15.",
       "route": "opus",
       "skills": [
         {
@@ -311,21 +311,17 @@
           "why": "Nombres de estilos en español natural"
         }
       ],
-      "prompts": [
-        {
-          "label": "Aplicar",
-          "text": "Aplica la opción elegida en DN-16: define la lista de estilos que puede elegir cada persona y cómo se traduce cada uno a géneros y palabras clave de TMDB [DN-16]."
-        }
-      ],
+      "prompts": [],
       "decision": {
         "question": "¿Qué elige cada persona como «estilo»?",
         "options": [
           "Estados de ánimo traducidos a géneros (cercano y fácil; recomendado)",
           "Géneros de TMDB tal cual (exacto, más frío)",
           "Las dos cosas: ánimo y géneros",
-          "Además, década y duración (p. ej. «de los 80», «menos de 2 horas»)"
+          "Además, década y duración (p. ej. «de los 80», «menos de 2 horas»)",
+          "Géneros y temas de película: terror, comedia, Navidad… (lo que pidió Jon)"
         ],
-        "chosen": null
+        "chosen": "Géneros y temas de película: terror, comedia, Navidad… (lo que pidió Jon)"
       },
       "comments": []
     },

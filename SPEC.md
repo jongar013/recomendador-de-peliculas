@@ -7,7 +7,8 @@ Gente que usa Letterboxd y no sabe qué ver hoy, sola o con más personas (parej
 1. **Añadir un Letterboxd**: subir el ZIP de exportación (Settings → Data → Export your data) y, opcionalmente,
    el nombre de usuario para leer el RSS y sumar lo visto después de exportar.
 2. **Solo o en grupo**: una persona, o un grupo de dos o más, cada una con su Letterboxd.
-3. **Estilos de hoy**: cada persona elige los estilos que le apetece ver (qué es un estilo se decide en DN-16).
+3. **Estilos de hoy**: cada persona elige los estilos de película que le apetecen (terror, comedia, Navidad,
+   ciencia ficción…): géneros de TMDB y temas buscados por palabras clave de TMDB.
    Es opcional: sin estilos, se recomienda solo por los gustos de Letterboxd.
 4. **Recomendaciones**: unas 10 películas que nadie del grupo haya visto, cada una con póster, año,
    director y una frase de por qué encaja con el grupo y qué estilo de quién cumple.
@@ -35,7 +36,6 @@ No hay cuentas ni roles: cada uso es anónimo (pendiente de DN-8 si se usan enla
 
 ## Pendiente de decidir
 - (Decidido) Motor: TMDB da candidatos reales y la IA elige y explica (DN-6).
-- Qué es un «estilo»: estados de ánimo, géneros de TMDB o los dos (DN-16).
 - Cómo se junta el grupo: mismo móvil o enlace de invitación (DN-8). Si hay enlace, cuánto tiempo se guardan los datos.
 
 ## Fuera de esta versión
