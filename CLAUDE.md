@@ -47,7 +47,9 @@ pelis-de-barrio/
 - Interfaz: antislop (+ antislop-ui, antislop-layoutmobile, antislop-human, antislop-copywriting), impeccable, design-taste-frontend, ux-writing, ux-heuristics.
 - Servidor y datos: cloudflare:workers-development, claude-api (si la IA ordena las recomendaciones).
 - Pruebas: run, webapp-testing. Cierre: /cerrar-proyecto y security-audit.
-- Recomendada sin instalar: connector-tmdb (`caffeinelabs/skills@connector-tmdb`).
+- Instaladas en este proyecto (`.claude/skills`): tmdb (datos de TMDB), react-vite-best-practices,
+  onboarding (primer uso corto) y privacy-policy (política de privacidad).
+- Prompt completo por fases: [PROMPT-PROYECTO.md](PROMPT-PROYECTO.md).
 
 ## Decisiones tomadas
 - Letterboxd se lee con el ZIP de exportación (historial completo) + RSS (lo visto después); no se leen las páginas del perfil, porque es frágil y va contra sus condiciones.

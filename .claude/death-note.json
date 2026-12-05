@@ -2,8 +2,8 @@
   "version": 1,
   "project": "Pelis de Barrio",
   "goal": "Una web que recomienda películas a partir de Letterboxd: para una persona sola o para un grupo de dos o más, juntando los Letterboxd de todos y proponiendo películas que encajen con los gustos del grupo y que nadie haya visto.",
-  "updated": "2026-12-05T21:50:00Z",
-  "next": "Borrar la copia vieja «Nueva carpeta (2)» del Escritorio y arrancar el proyecto con /empezar-proyecto (DN-3).",
+  "updated": "2026-12-05T22:30:00Z",
+  "next": "Exportar tu Letterboxd (ZIP) y dejarlo en la carpeta para escribir y probar el lector (DN-4); mientras, decidir el motor de recomendaciones (DN-6).",
   "items": [
     {
       "id": "DN-1",
@@ -33,10 +33,17 @@
       "detail": "Nombre elegido: Pelis de Barrio. El proyecto vive en Proyectos\\pelis-de-barrio, junto a los demás. Queda borrar la copia vieja «Nueva carpeta (2)» del Escritorio.",
       "route": "haiku",
       "skills": [
-        { "name": "estructura-proyecto-simple", "installed": true, "why": "Mover la carpeta sin romper nada" }
+        {
+          "name": "estructura-proyecto-simple",
+          "installed": true,
+          "why": "Mover la carpeta sin romper nada"
+        }
       ],
       "prompts": [
-        { "label": "Mover", "text": "Mueve la carpeta del proyecto a Proyectos\\pelis-de-barrio y pasa la sesión allí para que el panel siga viendo el Death Note [DN-2]." }
+        {
+          "label": "Mover",
+          "text": "Mueve la carpeta del proyecto a Proyectos\\pelis-de-barrio y pasa la sesión allí para que el panel siga viendo el Death Note [DN-2]."
+        }
       ],
       "decision": {
         "question": "¿Cómo se llama el proyecto?",
@@ -58,10 +65,17 @@
       "detail": "Repositorio de Git con .gitignore (claves, dependencias y exportaciones de Letterboxd fuera) y commit inicial a tu nombre. Sin publicar en GitHub hasta que lo digas.",
       "route": "haiku",
       "skills": [
-        { "name": "empezar-proyecto", "installed": true, "why": "Arranque completo con Git y contexto" }
+        {
+          "name": "empezar-proyecto",
+          "installed": true,
+          "why": "Arranque completo con Git y contexto"
+        }
       ],
       "prompts": [
-        { "label": "Arrancar", "text": "/empezar-proyecto" }
+        {
+          "label": "Arrancar",
+          "text": "/empezar-proyecto"
+        }
       ],
       "comments": []
     },
@@ -73,28 +87,54 @@
       "detail": "Hechos CLAUDE.md, AGENTS.md, SPEC.md, PRODUCT.md y DESIGN.md (cine de barrio clásico: granate, crema y dorado; la entrada de papel como motivo). DESIGN.md se rehace con los tokens definitivos al construir la interfaz (DN-10).",
       "route": "opus",
       "skills": [
-        { "name": "estructura-proyecto-simple", "installed": true, "why": "Plantilla de CLAUDE.md y estructura" },
-        { "name": "design-taste-frontend", "installed": true, "why": "Dirección visual propia en DESIGN.md" },
-        { "name": "antislop-ui", "installed": true, "why": "Evitar un diseño genérico de IA" }
+        {
+          "name": "estructura-proyecto-simple",
+          "installed": true,
+          "why": "Plantilla de CLAUDE.md y estructura"
+        },
+        {
+          "name": "design-taste-frontend",
+          "installed": true,
+          "why": "Dirección visual propia en DESIGN.md"
+        },
+        {
+          "name": "antislop-ui",
+          "installed": true,
+          "why": "Evitar un diseño genérico de IA"
+        }
       ],
       "prompts": [
-        { "label": "Arrancar", "text": "/empezar-proyecto" }
+        {
+          "label": "Arrancar",
+          "text": "/empezar-proyecto"
+        }
       ],
       "comments": []
     },
     {
       "id": "DN-14",
       "title": "Potenciar proyecto",
-      "status": "todo",
+      "status": "done",
       "phase": "Arranque",
-      "detail": "Buscar e instalar (con tu permiso) las skills que faltan y generar el prompt completo del proyecto.",
+      "detail": "Instaladas en este proyecto: tmdb, react-vite-best-practices, onboarding y privacy-policy (connector-tmdb descartada: es para otra plataforma). Prompt completo del proyecto en PROMPT-PROYECTO.md.",
       "route": "sonnet",
       "skills": [
-        { "name": "potenciar-proyecto", "installed": true, "why": "Skills que faltan y prompt del proyecto" },
-        { "name": "find-skills:find-skills", "installed": true, "why": "Buscar skills de confianza" }
+        {
+          "name": "potenciar-proyecto",
+          "installed": true,
+          "why": "Skills que faltan y prompt del proyecto"
+        },
+        {
+          "name": "find-skills:find-skills",
+          "installed": true,
+          "why": "Buscar skills de confianza"
+        }
       ],
       "prompts": [
-        { "label": "Potenciar", "text": "/potenciar-proyecto completo: recomendador de películas Pelis de Barrio a partir de Letterboxd, para una persona o para grupos [DN-14]." }
+        {
+          "label": "Ver prompt",
+          "text": "Abre PROMPT-PROYECTO.md y empieza por la FASE 1."
+        }
       ],
       "comments": []
     },
@@ -106,10 +146,17 @@
       "detail": "Decidido: el ZIP de exportación (watched.csv, ratings.csv, diary.csv, watchlist.csv) da el historial completo y el RSS público (letterboxd.com/<usuario>/rss/) añade lo visto después de exportar. Se juntan por título + año, quitando duplicados. Falta una exportación real para probar el lector.",
       "route": "sonnet",
       "skills": [
-        { "name": "estructura-proyecto-simple", "installed": true, "why": "Lector simple y sin dependencias raras" }
+        {
+          "name": "estructura-proyecto-simple",
+          "installed": true,
+          "why": "Lector simple y sin dependencias raras"
+        }
       ],
       "prompts": [
-        { "label": "Escribir lector", "text": "He dejado mi exportación de Letterboxd en la carpeta del proyecto y mi usuario es <usuario>. Escribe el lector ZIP + RSS que saque vistas, notas y watchlist sin duplicados y pruébalo con mis datos [DN-4]." }
+        {
+          "label": "Escribir lector",
+          "text": "He dejado mi exportación de Letterboxd en la carpeta del proyecto y mi usuario es <usuario>. Escribe el lector ZIP + RSS que saque vistas, notas y watchlist sin duplicados y pruébalo con mis datos [DN-4]."
+        }
       ],
       "decision": {
         "question": "¿Cómo leemos los Letterboxd?",
@@ -131,11 +178,22 @@
       "detail": "Emparejar cada película de Letterboxd (título y año) con TMDB para tener géneros, director, reparto, póster y películas parecidas. TMDB es gratis, pide una clave y que se cite en la web. La clave va en el servidor, nunca en el navegador.",
       "route": "sonnet",
       "skills": [
-        { "name": "connector-tmdb", "installed": false, "why": "Conocimiento listo de la API de TMDB", "install": "caffeinelabs/skills@connector-tmdb" },
-        { "name": "cloudflare:workers-development", "installed": true, "why": "Servidor que guarda la clave de TMDB" }
+        {
+          "name": "tmdb",
+          "installed": true,
+          "why": "Consultar TMDB y sus referencias de la API"
+        },
+        {
+          "name": "cloudflare:workers-development",
+          "installed": true,
+          "why": "Servidor que guarda la clave de TMDB"
+        }
       ],
       "prompts": [
-        { "label": "Emparejar", "text": "Crea el módulo que empareja las películas leídas de Letterboxd con TMDB (título + año), guarda en caché los resultados y saca géneros, director, reparto y póster. La clave de TMDB solo en el servidor [DN-5]." }
+        {
+          "label": "Emparejar",
+          "text": "Crea el módulo que empareja las películas leídas de Letterboxd con TMDB (título + año), guarda en caché los resultados y saca géneros, director, reparto y póster. La clave de TMDB solo en el servidor [DN-5]."
+        }
       ],
       "comments": []
     },
@@ -147,11 +205,23 @@
       "detail": "Cómo se eligen las películas a partir de los gustos: con reglas sobre los datos de TMDB, con IA que lee los gustos y propone, o con una mezcla donde TMDB da los candidatos reales y la IA los ordena y explica por qué.",
       "route": "opus",
       "skills": [
-        { "name": "claude-api", "installed": true, "why": "Si la IA ordena y explica" },
-        { "name": "recommendation-system", "installed": false, "why": "Patrones de recomendadores (menos de 1K instalaciones)", "install": "aj-geddes/useful-ai-prompts@Recommendation System" }
+        {
+          "name": "claude-api",
+          "installed": true,
+          "why": "Si la IA ordena y explica"
+        },
+        {
+          "name": "recommendation-system",
+          "installed": false,
+          "why": "Patrones de recomendadores (menos de 1K instalaciones)",
+          "install": "aj-geddes/useful-ai-prompts@Recommendation System"
+        }
       ],
       "prompts": [
-        { "label": "Aplicar", "text": "Aplica el motor elegido en DN-6: a partir de las notas de Letterboxd y los datos de TMDB, saca 10 recomendaciones que el usuario no haya visto, cada una con una frase de por qué [DN-6]." }
+        {
+          "label": "Aplicar",
+          "text": "Aplica el motor elegido en DN-6: a partir de las notas de Letterboxd y los datos de TMDB, saca 10 recomendaciones que el usuario no haya visto, cada una con una frase de por qué [DN-6]."
+        }
       ],
       "decision": {
         "question": "¿Cómo se eligen las recomendaciones?",
@@ -172,10 +242,17 @@
       "detail": "Funciona igual para 1, 2 o más personas. Quitar lo que ya ha visto cualquiera del grupo, premiar lo que encaja con todos, evitar lo que alguien odia (notas bajas) y explicar por qué la película le puede gustar al grupo. Con grupos grandes, que nadie quede siempre fuera.",
       "route": "opus",
       "skills": [
-        { "name": "claude-api", "installed": true, "why": "Explicación de por qué al grupo" }
+        {
+          "name": "claude-api",
+          "installed": true,
+          "why": "Explicación de por qué al grupo"
+        }
       ],
       "prompts": [
-        { "label": "Construir", "text": "Construye el modo grupo: combina los perfiles de 1 a N Letterboxd, quita lo que haya visto cualquiera, penaliza lo que alguien puntúa bajo, reparte el peso para que nadie quede siempre fuera y devuelve 10 películas con su por qué para el grupo [DN-7]." }
+        {
+          "label": "Construir",
+          "text": "Construye el modo grupo: combina los perfiles de 1 a N Letterboxd, quita lo que haya visto cualquiera, penaliza lo que alguien puntúa bajo, reparte el peso para que nadie quede siempre fuera y devuelve 10 películas con su por qué para el grupo [DN-7]."
+        }
       ],
       "comments": []
     },
@@ -187,10 +264,17 @@
       "detail": "Si el resto del grupo añade su Letterboxd en el mismo móvil o recibe un enlace para unirse desde el suyo. Con tres o más, el enlace es mucho más cómodo, pero obliga a guardar datos en un servidor, con su parte de privacidad.",
       "route": "opus",
       "skills": [
-        { "name": "ux-heuristics", "installed": true, "why": "Elegir el flujo más fácil de usar" }
+        {
+          "name": "ux-heuristics",
+          "installed": true,
+          "why": "Elegir el flujo más fácil de usar"
+        }
       ],
       "prompts": [
-        { "label": "Aplicar", "text": "Aplica la opción elegida en DN-8 para que un grupo junte sus Letterboxd y diseña el flujo paso a paso [DN-8]." }
+        {
+          "label": "Aplicar",
+          "text": "Aplica la opción elegida en DN-8 para que un grupo junte sus Letterboxd y diseña el flujo paso a paso [DN-8]."
+        }
       ],
       "decision": {
         "question": "¿Cómo junta el grupo sus Letterboxd?",
@@ -211,12 +295,27 @@
       "detail": "Propuesta: React + Vite + TypeScript en Cloudflare Pages, con un Worker que guarde las claves de TMDB y de la IA, como en Armario. Se concreta según DN-4, DN-6 y DN-8.",
       "route": "opus",
       "skills": [
-        { "name": "estructura-proyecto-simple", "installed": true, "why": "Estructura sencilla y mantenible" },
-        { "name": "cloudflare:workers-development", "installed": true, "why": "Web y servidor en Cloudflare" },
-        { "name": "ponytail", "installed": true, "why": "Lo mínimo que funcione, sin capas de más" }
+        {
+          "name": "react-vite-best-practices",
+          "installed": true,
+          "why": "Web rápida con React + Vite"
+        },
+        {
+          "name": "cloudflare:workers-development",
+          "installed": true,
+          "why": "Web y servidor en Cloudflare"
+        },
+        {
+          "name": "estructura-proyecto-simple",
+          "installed": true,
+          "why": "Estructura sencilla y mantenible"
+        }
       ],
       "prompts": [
-        { "label": "Proponer", "text": "Con DN-4, DN-6 y DN-8 decididos, propón tecnología, carpetas y alojamiento del recomendador y crea el esqueleto que arranque en local [DN-9]." }
+        {
+          "label": "Proponer",
+          "text": "Con DN-4, DN-6 y DN-8 decididos, propón tecnología, carpetas y alojamiento del recomendador y crea el esqueleto que arranque en local [DN-9]."
+        }
       ],
       "comments": []
     },
@@ -228,12 +327,27 @@
       "detail": "Pantallas: subir o conectar Letterboxd, elegir solo o en grupo (añadir personas), y la lista de recomendaciones con póster, por qué y enlace a Letterboxd. Pensada primero para móvil, que es donde se decide qué ver en el sofá.",
       "route": "opus",
       "skills": [
-        { "name": "impeccable", "installed": true, "why": "Diseño de interfaz cuidado" },
-        { "name": "antislop-layoutmobile", "installed": true, "why": "Primero móvil, sin desbordes" },
-        { "name": "ux-writing", "installed": true, "why": "Textos de botones y pasos claros" }
+        {
+          "name": "impeccable",
+          "installed": true,
+          "why": "Diseño de interfaz cuidado"
+        },
+        {
+          "name": "onboarding",
+          "installed": true,
+          "why": "Primer uso corto: exportar y ver la lista"
+        },
+        {
+          "name": "antislop-layoutmobile",
+          "installed": true,
+          "why": "Primero móvil, sin desbordes"
+        }
       ],
       "prompts": [
-        { "label": "Diseñar", "text": "Diseña y construye las pantallas del recomendador (subir Letterboxd, solo o en grupo, resultados con póster y por qué), primero para móvil [DN-10]." }
+        {
+          "label": "Diseñar",
+          "text": "Diseña y construye las pantallas del recomendador (subir Letterboxd, solo o en grupo, resultados con póster y por qué), primero para móvil [DN-10]."
+        }
       ],
       "comments": []
     },
@@ -245,11 +359,22 @@
       "detail": "Probar solo, con dos y con tres o más Letterboxd reales: que no recomiende nada ya visto, que el modo grupo tenga sentido y que funcione bien en el móvil.",
       "route": "sonnet",
       "skills": [
-        { "name": "run", "installed": true, "why": "Lanzar la app y verla funcionando" },
-        { "name": "webapp-testing:webapp-testing", "installed": true, "why": "Pruebas en navegador" }
+        {
+          "name": "run",
+          "installed": true,
+          "why": "Lanzar la app y verla funcionando"
+        },
+        {
+          "name": "webapp-testing:webapp-testing",
+          "installed": true,
+          "why": "Pruebas en navegador"
+        }
       ],
       "prompts": [
-        { "label": "Probar", "text": "Arranca el recomendador y pruébalo con exportaciones reales de Letterboxd, solo, con dos y con tres personas, en móvil. Dime qué falla o qué recomendaciones no tienen sentido [DN-11]." }
+        {
+          "label": "Probar",
+          "text": "Arranca el recomendador y pruébalo con exportaciones reales de Letterboxd, solo, con dos y con tres personas, en móvil. Dime qué falla o qué recomendaciones no tienen sentido [DN-11]."
+        }
       ],
       "comments": []
     },
@@ -261,11 +386,27 @@
       "detail": "Repasar la lista de cierre de seguridad, legal y calidad antes de darlo por terminado: citar a TMDB, aclarar que no es una web oficial de Letterboxd, explicar qué se hace con los datos subidos y proteger las claves.",
       "route": "opus",
       "skills": [
-        { "name": "security-audit", "installed": true, "why": "Revisión de seguridad final" },
-        { "name": "cerrar-proyecto", "installed": true, "why": "Lista de cierre de seguridad y calidad" }
+        {
+          "name": "security-audit",
+          "installed": true,
+          "why": "Revisión de seguridad final"
+        },
+        {
+          "name": "privacy-policy",
+          "installed": true,
+          "why": "Política de privacidad de los datos subidos"
+        },
+        {
+          "name": "cerrar-proyecto",
+          "installed": true,
+          "why": "Lista de cierre de seguridad y calidad"
+        }
       ],
       "prompts": [
-        { "label": "Cerrar", "text": "/cerrar-proyecto" }
+        {
+          "label": "Cerrar",
+          "text": "/cerrar-proyecto"
+        }
       ],
       "comments": []
     }

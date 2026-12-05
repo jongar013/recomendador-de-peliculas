@@ -1,0 +1,33 @@
+{
+  "skills": {
+    "onboarding": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "5ce184188474818e786f36cbccac979bff528cc597a17eb241e58868be9c4609",
+      "skillPath": "skills/onboarding/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "privacy-policy": {
+      "commit": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
+      "computedHash": "3e98f370360b703c898bf80f34101c89a82522dc325f74cfb500873dbaedd676",
+      "skillPath": "pm-toolkit/skills/privacy-policy/SKILL.md",
+      "source": "phuryn/pm-skills",
+      "sourceType": "github"
+    },
+    "react-vite-best-practices": {
+      "commit": "dfb77aa27984f3249bfa1b34dc52e80cfc048470",
+      "computedHash": "c452fd7498ded38341d415abc984982d554a6202650f53107361e6ab8451f233",
+      "skillPath": "skills/react-vite-best-practices/SKILL.md",
+      "source": "AsyrafHussin/agent-skills",
+      "sourceType": "github"
+    },
+    "tmdb": {
+      "commit": "c0ef5626b8c09837205316d026e1bd5c28bbd029",
+      "computedHash": "64f438465949eed4839e5987fff7a2736780b2f7296c776ba7538af3fd402a44",
+      "skillPath": "tmdb/SKILL.md",
+      "source": "magnus919/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

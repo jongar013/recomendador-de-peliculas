@@ -16,5 +16,5 @@ Además: las claves van en `.env` (solo en el servidor) y las exportaciones de L
 ## Skills recomendadas
 estructura-proyecto-simple, ponytail, antislop, antislop-ui, antislop-layoutmobile, antislop-human,
 antislop-copywriting, impeccable, design-taste-frontend, ux-writing, ux-heuristics,
-cloudflare:workers-development, claude-api, run, webapp-testing, security-audit, cerrar-proyecto,
-connector-tmdb (sin instalar).
+cloudflare:workers-development, claude-api, run, webapp-testing, security-audit, cerrar-proyecto.
+Instaladas en este proyecto (`.claude/skills`): tmdb, react-vite-best-practices, onboarding, privacy-policy.
