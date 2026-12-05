@@ -42,7 +42,7 @@ No hay cuentas ni roles: cada uso es anónimo y todo el grupo usa el mismo móvi
 - Series y cortos.
 - Plataformas donde ver cada película (se puede añadir con TMDB más adelante).
 - Escribir en Letterboxd (no hay API pública para ello).
-- Cuentas de usuario e historial de sesiones.
+- Cuentas de usuario para guardar Letterboxd, estilos y grupos (DN-18, en el futuro).
 - Enlace de invitación para unirse desde otro móvil (DN-17, después).
 
 ## Avisos legales

@@ -57,7 +57,8 @@ pelis-de-barrio/
 - Los grupos pueden ser de 1, 2 o más personas: la lógica se piensa para N desde el principio.
 - Estilos: cada persona elige géneros y temas de película (terror, comedia, Navidad…); géneros de TMDB y
   temas por palabras clave de TMDB.
-- Grupo en el mismo móvil, sin cuentas ni datos en el servidor; el enlace de invitación llega después (DN-17).
+- Grupo en el mismo móvil, sin cuentas ni datos en el servidor; después llegarán el enlace de invitación (DN-17)
+  y las cuentas de usuario (DN-18).
 - Motor: TMDB da los candidatos reales y Claude (desde el servidor) elige y explica el porqué; la IA nunca
   añade títulos fuera de la lista, así no se inventa películas. Necesita clave de la API de Claude (de pago por uso).
 
