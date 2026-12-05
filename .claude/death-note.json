@@ -2,8 +2,8 @@
   "version": 1,
   "project": "Pelis de Barrio",
   "goal": "Una web que recomienda películas a partir de Letterboxd: para una persona sola o para un grupo de dos o más, juntando los Letterboxd de todos y proponiendo películas que encajen con los gustos del grupo y que nadie haya visto.",
-  "updated": "2026-12-05T22:30:00Z",
-  "next": "Exportar tu Letterboxd (ZIP) y dejarlo en la carpeta para escribir y probar el lector (DN-4); mientras, decidir el motor de recomendaciones (DN-6).",
+  "updated": "2026-12-05T22:45:00Z",
+  "next": "Exportar tu Letterboxd (ZIP) y dejarlo en la carpeta para escribir y probar el lector (DN-4); queda por decidir cómo se junta el grupo (DN-8).",
   "items": [
     {
       "id": "DN-1",
@@ -199,28 +199,32 @@
     },
     {
       "id": "DN-6",
-      "title": "Motor de recomendaciones",
-      "status": "decision",
+      "title": "Motor de recomendaciones: TMDB + IA",
+      "status": "todo",
       "phase": "Diseño",
-      "detail": "Cómo se eligen las películas a partir de los gustos: con reglas sobre los datos de TMDB, con IA que lee los gustos y propone, o con una mezcla donde TMDB da los candidatos reales y la IA los ordena y explica por qué.",
+      "detail": "Decidido: TMDB da los candidatos reales (parecidas y recomendadas de las películas mejor puntuadas, filtrando lo ya visto) y la IA (Claude, desde el servidor) los ordena y escribe por qué encajan. La IA nunca añade títulos: solo elige y explica entre los candidatos. Necesita una clave de la API de Claude, que cuesta un poco por cada consulta.",
       "route": "opus",
       "skills": [
         {
           "name": "claude-api",
           "installed": true,
-          "why": "Si la IA ordena y explica"
+          "why": "Llamar a Claude para ordenar y explicar"
         },
         {
-          "name": "recommendation-system",
-          "installed": false,
-          "why": "Patrones de recomendadores (menos de 1K instalaciones)",
-          "install": "aj-geddes/useful-ai-prompts@Recommendation System"
+          "name": "tmdb",
+          "installed": true,
+          "why": "Candidatos reales desde TMDB"
+        },
+        {
+          "name": "ponytail",
+          "installed": true,
+          "why": "Lo mínimo que funcione"
         }
       ],
       "prompts": [
         {
-          "label": "Aplicar",
-          "text": "Aplica el motor elegido en DN-6: a partir de las notas de Letterboxd y los datos de TMDB, saca 10 recomendaciones que el usuario no haya visto, cada una con una frase de por qué [DN-6]."
+          "label": "Construir",
+          "text": "Construye el motor de recomendaciones: candidatos de TMDB (parecidas y recomendadas de las películas mejor puntuadas, sin lo ya visto) y Claude desde el servidor para elegir 10 y explicar por qué, sin añadir títulos fuera de la lista. Pruébalo con mi Letterboxd [DN-6]."
         }
       ],
       "decision": {
@@ -230,7 +234,7 @@
           "Solo reglas con TMDB (gratis, sin IA, explicaciones más simples)",
           "Solo IA (más creativa, pero puede inventar películas y cuesta por uso)"
         ],
-        "chosen": null
+        "chosen": "Mezcla: TMDB da candidatos reales y la IA los ordena y explica (recomendado)"
       },
       "comments": []
     },

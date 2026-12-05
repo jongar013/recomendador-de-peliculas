@@ -29,7 +29,7 @@ Cada pantalla con datos tiene estado vacío, de carga y de error.
 No hay cuentas ni roles: cada uso es anónimo (pendiente de DN-8 si se usan enlaces de invitación).
 
 ## Pendiente de decidir
-- Motor de recomendaciones: reglas con TMDB, IA, o mezcla (DN-6).
+- (Decidido) Motor: TMDB da candidatos reales y la IA elige y explica (DN-6).
 - Cómo se junta el grupo: mismo móvil o enlace de invitación (DN-8). Si hay enlace, cuánto tiempo se guardan los datos.
 
 ## Fuera de esta versión
