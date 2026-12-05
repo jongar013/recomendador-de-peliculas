@@ -2,8 +2,8 @@
   "version": 1,
   "project": "Pelis de Barrio",
   "goal": "Una web que recomienda películas a partir de Letterboxd: para una persona sola o para un grupo de dos o más, juntando los Letterboxd de todos y proponiendo películas que encajen con los gustos del grupo y que nadie haya visto.",
-  "updated": "2026-12-05T23:25:00Z",
-  "next": "Dejar el ZIP de exportación de Letterboxd en la carpeta para escribir y probar el lector (DN-4); sin él, se puede montar ya el esqueleto de la web (DN-9).",
+  "updated": "2026-12-05T23:40:00Z",
+  "next": "Aprobar el árbol de carpetas y montar el esqueleto de la web (DN-9), para escribir dentro el lector de Letterboxd (DN-4).",
   "items": [
     {
       "id": "DN-1",
@@ -143,7 +143,7 @@
       "title": "Lector de Letterboxd: ZIP + RSS",
       "status": "doing",
       "phase": "Diseño",
-      "detail": "Decidido: el ZIP de exportación (watched.csv, ratings.csv, diary.csv, watchlist.csv) da el historial completo y el RSS público (letterboxd.com/<usuario>/rss/) añade lo visto después de exportar. Se juntan por título + año, quitando duplicados. Falta una exportación real para probar el lector.",
+      "detail": "Decidido: ZIP de exportación + RSS público, juntados por título y año sin duplicados. Comprobado con la exportación de Jon (jongar01): watched.csv 217 vistas, ratings.csv 51 notas, watchlist.csv 7, diary.csv 217; el RSS responde con las últimas 50 y trae el id de TMDB de casi todas (49/50), que sirve para emparejar sin buscar por título. Ojo: profile.csv trae el correo, el lector no debe leerlo; y Letterboxd incluye miniseries (Chernobyl), que TMDB tiene como serie. Falta escribir el lector en código, dentro del esqueleto (DN-9).",
       "route": "sonnet",
       "skills": [
         {
@@ -155,7 +155,7 @@
       "prompts": [
         {
           "label": "Escribir lector",
-          "text": "He dejado mi exportación de Letterboxd en la carpeta del proyecto y mi usuario es <usuario>. Escribe el lector ZIP + RSS que saque vistas, notas y watchlist sin duplicados y pruébalo con mis datos [DN-4]."
+          "text": "Con el esqueleto creado, escribe el lector de Letterboxd (ZIP + RSS) en src/lib: vistas, notas y watchlist sin duplicados, sin leer profile.csv, y pruébalo con letterboxd-jongar01-*.zip [DN-4]."
         }
       ],
       "decision": {
