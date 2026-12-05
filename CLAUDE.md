@@ -57,10 +57,12 @@ pelis-de-barrio/
 - Los grupos pueden ser de 1, 2 o más personas: la lógica se piensa para N desde el principio.
 - Estilos: cada persona elige géneros y temas de película (terror, comedia, Navidad…); géneros de TMDB y
   temas por palabras clave de TMDB.
+- Grupo en el mismo móvil, sin cuentas ni datos en el servidor; el enlace de invitación llega después (DN-17).
 - Motor: TMDB da los candidatos reales y Claude (desde el servidor) elige y explica el porqué; la IA nunca
   añade títulos fuera de la lista, así no se inventa películas. Necesita clave de la API de Claude (de pago por uso).
 
 ## Estado actual
 El roadmap vivo está en `.claude/death-note.json` (panel Death Note).
 Hecho: arranque (Git, memoria, skills y prompt) y decisiones de lectura de Letterboxd y del motor.
-Pendiente de decidir: cómo se une el grupo (DN-8). Aún no hay código: el lector espera una exportación real.
+Decidido también: el grupo usa el mismo móvil (enlace de invitación más adelante, DN-17).
+Aún no hay código: el lector espera una exportación real de Letterboxd.

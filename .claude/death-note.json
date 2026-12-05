@@ -2,8 +2,8 @@
   "version": 1,
   "project": "Pelis de Barrio",
   "goal": "Una web que recomienda películas a partir de Letterboxd: para una persona sola o para un grupo de dos o más, juntando los Letterboxd de todos y proponiendo películas que encajen con los gustos del grupo y que nadie haya visto.",
-  "updated": "2026-12-05T23:10:00Z",
-  "next": "Decidir cómo se junta el grupo (DN-8); en cuanto haya ZIP de Letterboxd, escribir el lector (DN-4).",
+  "updated": "2026-12-05T23:20:00Z",
+  "next": "Dejar el ZIP de exportación de Letterboxd en la carpeta para escribir y probar el lector (DN-4); sin él, se puede montar ya el esqueleto de la web (DN-9).",
   "items": [
     {
       "id": "DN-1",
@@ -327,10 +327,10 @@
     },
     {
       "id": "DN-8",
-      "title": "Cómo se junta el grupo",
-      "status": "decision",
+      "title": "Cómo se junta el grupo: en el mismo móvil",
+      "status": "done",
       "phase": "Diseño",
-      "detail": "Si el resto del grupo añade su Letterboxd en el mismo móvil o recibe un enlace para unirse desde el suyo. Con tres o más, el enlace es mucho más cómodo, pero obliga a guardar datos en un servidor, con su parte de privacidad.",
+      "detail": "Decidido: de momento todo el grupo añade su Letterboxd y sus estilos en el mismo móvil, sin cuentas ni datos guardados en un servidor. El enlace de invitación queda para después (DN-17).",
       "route": "opus",
       "skills": [
         {
@@ -339,12 +339,7 @@
           "why": "Elegir el flujo más fácil de usar"
         }
       ],
-      "prompts": [
-        {
-          "label": "Aplicar",
-          "text": "Aplica la opción elegida en DN-8 para que un grupo junte sus Letterboxd y diseña el flujo paso a paso [DN-8]."
-        }
-      ],
+      "prompts": [],
       "decision": {
         "question": "¿Cómo junta el grupo sus Letterboxd?",
         "options": [
@@ -352,7 +347,7 @@
           "Enlace de invitación para que cada uno se una desde su móvil",
           "Empezar en el mismo dispositivo y añadir el enlace después"
         ],
-        "chosen": null
+        "chosen": "Empezar en el mismo dispositivo y añadir el enlace después"
       },
       "comments": []
     },
@@ -443,6 +438,38 @@
         {
           "label": "Probar",
           "text": "Arranca el recomendador y pruébalo con exportaciones reales de Letterboxd, solo, con dos y con tres personas, en móvil. Dime qué falla o qué recomendaciones no tienen sentido [DN-11]."
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": "DN-17",
+      "title": "Más adelante: enlace de invitación al grupo",
+      "status": "todo",
+      "phase": "Después",
+      "detail": "Que cada persona se una al grupo desde su propio móvil con un enlace. Obliga a guardar los datos del grupo un rato en el servidor: hay que decidir cuánto tiempo y explicarlo en la política de privacidad. Se hace cuando la versión de un solo móvil funcione.",
+      "route": "opus",
+      "skills": [
+        {
+          "name": "cloudflare:workers-development",
+          "installed": true,
+          "why": "Guardar el grupo un rato en Cloudflare"
+        },
+        {
+          "name": "privacy-policy",
+          "installed": true,
+          "why": "Explicar qué se guarda y cuánto"
+        },
+        {
+          "name": "ux-heuristics",
+          "installed": true,
+          "why": "Flujo de unirse fácil"
+        }
+      ],
+      "prompts": [
+        {
+          "label": "Construir",
+          "text": "Añade el enlace de invitación: crear un grupo, compartir el enlace, que cada persona se una desde su móvil con su Letterboxd y sus estilos, y borrar los datos del grupo pasado un tiempo. Propón antes cuánto tiempo se guardan [DN-17]."
         }
       ],
       "comments": []

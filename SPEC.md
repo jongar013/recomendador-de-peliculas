@@ -32,17 +32,18 @@ Cada pantalla con datos tiene estado vacío, de carga y de error.
 - Las claves de TMDB y de la IA solo en el servidor.
 
 ## Roles
-No hay cuentas ni roles: cada uso es anónimo (pendiente de DN-8 si se usan enlaces de invitación).
+No hay cuentas ni roles: cada uso es anónimo y todo el grupo usa el mismo móvil.
 
 ## Pendiente de decidir
 - (Decidido) Motor: TMDB da candidatos reales y la IA elige y explica (DN-6).
-- Cómo se junta el grupo: mismo móvil o enlace de invitación (DN-8). Si hay enlace, cuánto tiempo se guardan los datos.
+- (Decidido) Grupo en el mismo móvil; el enlace de invitación queda para después (DN-17).
 
 ## Fuera de esta versión
 - Series y cortos.
 - Plataformas donde ver cada película (se puede añadir con TMDB más adelante).
 - Escribir en Letterboxd (no hay API pública para ello).
 - Cuentas de usuario e historial de sesiones.
+- Enlace de invitación para unirse desde otro móvil (DN-17, después).
 
 ## Avisos legales
 - Citar a TMDB como pide su licencia. Aclarar que no es una web oficial de Letterboxd.
