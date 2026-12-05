@@ -95,6 +95,8 @@ button:disabled { opacity: 0.7; }
 
 .error { color: var(--error); font-weight: 600; }
 .error::before { content: 'Ojo: '; }
+.aviso { color: var(--tinta-suave); }
+.aviso::before { content: 'Para afinar: '; font-weight: 600; color: var(--tinta); }
 
 .resumen { margin-top: 8px; }
 .lista { padding-left: 1.25rem; margin: 0; }

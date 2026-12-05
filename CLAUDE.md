@@ -57,7 +57,9 @@ pelis-de-barrio/
 - Prompt completo por fases: [PROMPT-PROYECTO.md](PROMPT-PROYECTO.md).
 
 ## Decisiones tomadas
-- Letterboxd se lee con el ZIP de exportación (historial completo) + RSS (lo visto después); no se leen las páginas del perfil, porque es frágil y va contra sus condiciones.
+- Letterboxd se lee con el usuario (RSS, modo rápido: últimas 50) y, opcionalmente, el ZIP (historial completo).
+  No se leen las páginas del perfil (frágil y contra sus condiciones). La API oficial no se concede a proyectos de
+  recomendaciones, con IA ni personales (letterboxd.com/api-beta, revisado 6/12/2026): no proponerla salvo que cambie.
 - Sin Docker: web en Cloudflare Workers con archivos estáticos y sin base de datos propia; Docker solo complicaría.
 - Los grupos pueden ser de 1, 2 o más personas: la lógica se piensa para N desde el principio.
 - Estilos: cada persona elige géneros y temas de película (terror, comedia, Navidad…); géneros de TMDB y

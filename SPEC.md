@@ -4,8 +4,9 @@
 Gente que usa Letterboxd y no sabe qué ver hoy, sola o con más personas (pareja, amigos, familia).
 
 ## Funciones
-1. **Añadir un Letterboxd**: subir el ZIP de exportación (Settings → Data → Export your data) y, opcionalmente,
-   el nombre de usuario para leer el RSS y sumar lo visto después de exportar.
+1. **Añadir un Letterboxd**: modo rápido con solo el nombre de usuario (RSS: últimas 50 películas del diario) y,
+   para afinar, el ZIP de exportación (Settings → Data → Export your data) con todo el historial. Si hay los dos,
+   el RSS suma lo visto después de exportar.
 2. **Solo o en grupo**: una persona, o un grupo de dos o más, cada una con su Letterboxd.
 3. **Estilos de hoy**: cada persona elige los estilos de película que le apetecen (terror, comedia, Navidad,
    ciencia ficción…): géneros de TMDB y temas buscados por palabras clave de TMDB.

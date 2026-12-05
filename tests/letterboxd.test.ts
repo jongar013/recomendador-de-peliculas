@@ -64,6 +64,13 @@ describe('leerRss y juntar', () => {
     expect(recientes[0]).toEqual({ titulo: 'Inception', anio: 2010, nota: 4, meGusta: true, tmdbId: 27205 })
   })
 
+  it('modo rápido: solo con el RSS, sin repetir películas vistas dos veces', () => {
+    const conRepetida = leerRss(rss + rss.split('</channel>')[0].split('<channel>')[1])
+    const perfil = juntar({ vistas: [], watchlist: [] }, conRepetida)
+    expect(perfil.vistas).toHaveLength(4)
+    expect(perfil.watchlist).toEqual([])
+  })
+
   it('suma lo nuevo, completa el id de TMDB y saca de la watchlist lo ya visto', () => {
     const todo = juntar(leerZip(zipDePrueba()), recientes)
     expect(todo.vistas).toHaveLength(5)

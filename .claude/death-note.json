@@ -2,7 +2,7 @@
   "version": 1,
   "project": "Pelis de Barrio",
   "goal": "Una web que recomienda películas a partir de Letterboxd: para una persona sola o para un grupo de dos o más, juntando los Letterboxd de todos y proponiendo películas que encajen con los gustos del grupo y que nadie haya visto.",
-  "updated": "2026-12-06T00:10:00Z",
+  "updated": "2026-12-06T00:40:00Z",
   "next": "Conectar con TMDB (DN-5): conseguir el token gratuito de TMDB y emparejar tus películas con sus datos.",
   "items": [
     {
@@ -163,6 +163,26 @@
         ],
         "chosen": "ZIP para el historial completo y RSS para ponerlo al día"
       },
+      "comments": []
+    },
+    {
+      "id": "DN-19",
+      "title": "Modo rápido: solo con el usuario",
+      "status": "done",
+      "phase": "Construcción",
+      "detail": "Hecho: basta con escribir el usuario de Letterboxd; se leen las últimas 50 películas del diario por el RSS. El ZIP pasa a ser opcional, para afinar con todo el historial, y la web lo avisa. Probado con jongar01: 50 vistas y 7 con nota.",
+      "route": "sonnet",
+      "prompts": [],
+      "comments": []
+    },
+    {
+      "id": "DN-20",
+      "title": "API oficial de Letterboxd: revisada, no se puede",
+      "status": "done",
+      "phase": "Diseño",
+      "detail": "Revisado el 6/12/2026 en letterboxd.com/api-beta: el acceso es solo bajo petición (api@letterboxd.com) y ahora no se concede a proyectos de recomendaciones, con IA ni personales. Pelis de Barrio es las tres cosas, así que no se pide. La propia página recomienda la exportación y el RSS, que es lo que usamos. Volver a mirarlo solo si cambian sus condiciones.",
+      "route": "opus",
+      "prompts": [],
       "comments": []
     },
     {
