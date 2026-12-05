@@ -2,8 +2,8 @@
   "version": 1,
   "project": "Pelis de Barrio",
   "goal": "Una web que recomienda películas a partir de Letterboxd: para una persona sola o para un grupo de dos o más, juntando los Letterboxd de todos y proponiendo películas que encajen con los gustos del grupo y que nadie haya visto.",
-  "updated": "2026-12-05T22:45:00Z",
-  "next": "Exportar tu Letterboxd (ZIP) y dejarlo en la carpeta para escribir y probar el lector (DN-4); queda por decidir cómo se junta el grupo (DN-8).",
+  "updated": "2026-12-05T23:00:00Z",
+  "next": "Decidir qué es un «estilo» (DN-16) y cómo se junta el grupo (DN-8); en cuanto haya ZIP de Letterboxd, escribir el lector (DN-4).",
   "items": [
     {
       "id": "DN-1",
@@ -261,6 +261,75 @@
       "comments": []
     },
     {
+      "id": "DN-15",
+      "title": "Estilos que te apetecen hoy",
+      "status": "todo",
+      "phase": "Construcción",
+      "detail": "Una sección donde cada persona elige los estilos que le apetece ver hoy (por ejemplo terror, comedia o «para pensar»), solo o en grupo. Las recomendaciones salen de esos estilos y de sus Letterboxd. En grupo se priorizan las películas que cubren los estilos de varias personas a la vez (comedia + terror → comedia de terror) y, si no hay cruce, se reparten para que todos tengan algo suyo.",
+      "route": "opus",
+      "skills": [
+        {
+          "name": "tmdb",
+          "installed": true,
+          "why": "Géneros y palabras clave de TMDB"
+        },
+        {
+          "name": "claude-api",
+          "installed": true,
+          "why": "Explicar qué estilo de quién cumple"
+        },
+        {
+          "name": "ux-writing",
+          "installed": true,
+          "why": "Nombres de estilos claros y cercanos"
+        }
+      ],
+      "prompts": [
+        {
+          "label": "Construir",
+          "text": "Añade la sección de estilos: cada persona del grupo elige los estilos que le apetecen hoy, el recomendador los combina con sus Letterboxd, prioriza las películas que cubren los estilos de varias personas y explica en cada una qué estilo de quién cumple [DN-15]."
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": "DN-16",
+      "title": "Qué es un «estilo»",
+      "status": "decision",
+      "phase": "Diseño",
+      "detail": "Hay que decidir qué puede elegir cada persona: los géneros de toda la vida (vienen de TMDB y son exactos), estados de ánimo («para reír», «para pasar miedo», «para llorar»), que son más cercanos pero hay que traducirlos a géneros, o las dos cosas.",
+      "route": "opus",
+      "skills": [
+        {
+          "name": "ux-heuristics",
+          "installed": true,
+          "why": "Elegir la opción más fácil de usar"
+        },
+        {
+          "name": "ux-writing",
+          "installed": true,
+          "why": "Nombres de estilos en español natural"
+        }
+      ],
+      "prompts": [
+        {
+          "label": "Aplicar",
+          "text": "Aplica la opción elegida en DN-16: define la lista de estilos que puede elegir cada persona y cómo se traduce cada uno a géneros y palabras clave de TMDB [DN-16]."
+        }
+      ],
+      "decision": {
+        "question": "¿Qué elige cada persona como «estilo»?",
+        "options": [
+          "Estados de ánimo traducidos a géneros (cercano y fácil; recomendado)",
+          "Géneros de TMDB tal cual (exacto, más frío)",
+          "Las dos cosas: ánimo y géneros",
+          "Además, década y duración (p. ej. «de los 80», «menos de 2 horas»)"
+        ],
+        "chosen": null
+      },
+      "comments": []
+    },
+    {
       "id": "DN-8",
       "title": "Cómo se junta el grupo",
       "status": "decision",
@@ -328,7 +397,7 @@
       "title": "Diseño de la interfaz",
       "status": "todo",
       "phase": "Construcción",
-      "detail": "Pantallas: subir o conectar Letterboxd, elegir solo o en grupo (añadir personas), y la lista de recomendaciones con póster, por qué y enlace a Letterboxd. Pensada primero para móvil, que es donde se decide qué ver en el sofá.",
+      "detail": "Pantallas: subir o conectar Letterboxd, elegir solo o en grupo (añadir personas), elegir los estilos de cada persona, y la lista de recomendaciones con póster, por qué y enlace a Letterboxd. Pensada primero para móvil, que es donde se decide qué ver en el sofá.",
       "route": "opus",
       "skills": [
         {
@@ -360,7 +429,7 @@
       "title": "Probarlo con Letterboxd reales",
       "status": "todo",
       "phase": "Calidad",
-      "detail": "Probar solo, con dos y con tres o más Letterboxd reales: que no recomiende nada ya visto, que el modo grupo tenga sentido y que funcione bien en el móvil.",
+      "detail": "Probar solo, con dos y con tres o más Letterboxd reales: que no recomiende nada ya visto, que el modo grupo y los estilos elegidos tengan sentido y que funcione bien en el móvil.",
       "route": "sonnet",
       "skills": [
         {

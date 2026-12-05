@@ -7,19 +7,24 @@ Gente que usa Letterboxd y no sabe qué ver hoy, sola o con más personas (parej
 1. **Añadir un Letterboxd**: subir el ZIP de exportación (Settings → Data → Export your data) y, opcionalmente,
    el nombre de usuario para leer el RSS y sumar lo visto después de exportar.
 2. **Solo o en grupo**: una persona, o un grupo de dos o más, cada una con su Letterboxd.
-3. **Recomendaciones**: unas 10 películas que nadie del grupo haya visto, cada una con póster, año,
-   director y una frase de por qué encaja con el grupo.
-4. **Enlace a la ficha** de cada película en Letterboxd para apuntarla en la watchlist.
+3. **Estilos de hoy**: cada persona elige los estilos que le apetece ver (qué es un estilo se decide en DN-16).
+   Es opcional: sin estilos, se recomienda solo por los gustos de Letterboxd.
+4. **Recomendaciones**: unas 10 películas que nadie del grupo haya visto, cada una con póster, año,
+   director y una frase de por qué encaja con el grupo y qué estilo de quién cumple.
+5. **Enlace a la ficha** de cada película en Letterboxd para apuntarla en la watchlist.
 
 ## Pantallas
 1. Inicio: qué hace la app y cómo exportar Letterboxd.
 2. Añadir personas: subir ZIP / usuario por cada una; lista del grupo con quitar.
-3. Resultados: lista de recomendaciones con su por qué; pedir otras.
+3. Estilos: cada persona del grupo marca los estilos que le apetecen hoy (se puede saltar).
+4. Resultados: lista de recomendaciones con su por qué; pedir otras.
 Cada pantalla con datos tiene estado vacío, de carga y de error.
 
 ## Reglas
 - Nunca recomendar una película que alguien del grupo ya ha visto.
 - Evitar lo que se parece a películas que alguien del grupo puntuó bajo (≤ 2 estrellas).
+- Estilos en grupo: primero las películas que cubren los estilos de varias personas a la vez; si no hay cruce,
+  repartir la lista para que cada persona tenga películas de su estilo.
 - En grupos, repartir el peso para que no gane siempre el gusto de la misma persona.
 - La watchlist de cualquiera cuenta como señal a favor.
 - Solo películas reales sacadas de TMDB: nada de títulos inventados.
@@ -30,6 +35,7 @@ No hay cuentas ni roles: cada uso es anónimo (pendiente de DN-8 si se usan enla
 
 ## Pendiente de decidir
 - (Decidido) Motor: TMDB da candidatos reales y la IA elige y explica (DN-6).
+- Qué es un «estilo»: estados de ánimo, géneros de TMDB o los dos (DN-16).
 - Cómo se junta el grupo: mismo móvil o enlace de invitación (DN-8). Si hay enlace, cuánto tiempo se guardan los datos.
 
 ## Fuera de esta versión

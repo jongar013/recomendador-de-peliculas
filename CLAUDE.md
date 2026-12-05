@@ -61,4 +61,4 @@ pelis-de-barrio/
 ## Estado actual
 El roadmap vivo está en `.claude/death-note.json` (panel Death Note).
 Hecho: arranque (Git, memoria, skills y prompt) y decisiones de lectura de Letterboxd y del motor.
-Pendiente de decidir: cómo se une el grupo (DN-8). Aún no hay código: el lector espera una exportación real.
+Pendiente de decidir: cómo se une el grupo (DN-8) y qué es un «estilo» (DN-16). Aún no hay código: el lector espera una exportación real.
