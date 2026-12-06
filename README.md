@@ -38,8 +38,14 @@ original (`letterboxd-....zip`), Git lo ignora y las pruebas automáticas lo usa
 
 ## Claves
 
-Hoy no hace falta ninguna. Cuando lleguen TMDB y la IA: copia `.dev.vars.example` como `.dev.vars` y rellénalo.
-`.dev.vars` nunca se sube a Git.
+Van en el archivo `.dev.vars` de esta carpeta (si no existe, copia `.dev.vars.example` con ese nombre).
+`.dev.vars` nunca se sube a Git. Después de cambiarlo, para la web (`Ctrl + C`) y vuelve a arrancarla.
+
+- `TMDB_TOKEN`: necesario para buscar las películas en TMDB.
+  1. Crea una cuenta gratis en themoviedb.org.
+  2. Ve a Ajustes → API y pide una clave (tipo «Developer», uso personal).
+  3. Copia el «API Read Access Token» (el largo, que empieza por `eyJ`) y pégalo tras `TMDB_TOKEN=`.
+- `ANTHROPIC_API_KEY`: todavía no hace falta (llegará con las recomendaciones).
 
 ## Publicar
 

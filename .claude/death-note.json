@@ -2,8 +2,8 @@
   "version": 1,
   "project": "Pelis de Barrio",
   "goal": "Una web que recomienda películas a partir de Letterboxd: para una persona sola o para un grupo de dos o más, juntando los Letterboxd de todos y proponiendo películas que encajen con los gustos del grupo y que nadie haya visto.",
-  "updated": "2026-12-06T00:40:00Z",
-  "next": "Conectar con TMDB (DN-5): conseguir el token gratuito de TMDB y emparejar tus películas con sus datos.",
+  "updated": "2026-12-06T13:10:00Z",
+  "next": "Poner tu token de TMDB en .dev.vars y probar el emparejado con tus películas (DN-5).",
   "items": [
     {
       "id": "DN-1",
@@ -188,9 +188,9 @@
     {
       "id": "DN-5",
       "title": "Datos de las películas (TMDB)",
-      "status": "todo",
+      "status": "doing",
       "phase": "Construcción",
-      "detail": "Emparejar cada película de Letterboxd (título y año) con TMDB para tener géneros, director, reparto, póster y películas parecidas. TMDB es gratis, pide una clave y que se cite en la web. La clave va en el servidor, nunca en el navegador.",
+      "detail": "Hecho el código: ruta POST /api/tmdb/emparejar (tandas de 40, por el límite de Cloudflare) que usa el id del RSS si lo hay y, si no, busca por título y año (±1 año) y luego como serie, para miniseries como Chernobyl. Devuelve id, tipo, título en español, año, póster y géneros. 5 pruebas con TMDB simulado. Falta: que Jon ponga su token de TMDB en .dev.vars y probarlo con sus 217 películas. Pendiente para más adelante: caché para no repetir búsquedas.",
       "route": "sonnet",
       "skills": [
         {
@@ -206,8 +206,8 @@
       ],
       "prompts": [
         {
-          "label": "Emparejar",
-          "text": "Haz el paso DN-5: ruta /api/tmdb en el servidor que empareja las películas del lector con TMDB (por id del RSS si existe, si no por título y año), con caché, y trata aparte las miniseries como Chernobyl. Antes dime cómo conseguir el token de TMDB y dónde ponerlo [DN-5]."
+          "label": "Probar token",
+          "text": "Ya he puesto mi token de TMDB en .dev.vars. Reinicia la web, busca mis 217 películas en TMDB y dime cuántas encuentra y cuáles no [DN-5]."
         }
       ],
       "comments": []

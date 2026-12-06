@@ -19,18 +19,19 @@ revisar tipos y preparar `dist/`. Paso a paso en [README.md](README.md). En Clau
 pelis-de-barrio/
 ├── .claude/              # Death Note, skills del proyecto y launch.json
 ├── src/
-│   ├── components/       # pantallas (una por archivo). Hoy: PruebaLector.tsx
+│   ├── components/       # pantallas (una por archivo). Hoy: PruebaLector.tsx y PruebaTmdb.tsx
 │   ├── lib/              # letterboxd.ts (lector ZIP + RSS), api.ts (llamadas al servidor)
 │   ├── App.tsx · main.tsx · styles.css (tokens de DESIGN.md)
-├── functions/            # servidor: index.ts reparte las rutas /api; api/rss.ts lee el RSS de Letterboxd
+├── functions/            # servidor: index.ts reparte /api; api/rss.ts (RSS de Letterboxd), api/tmdb.ts (emparejar)
 │   └── worker-configuration.d.ts  # tipos generados con `npm run tipos-cloudflare` (no editar)
-├── tests/                # pruebas del lector (usan la exportación real si está en la carpeta)
+├── tests/                # pruebas del lector (con la exportación real si está) y de TMDB (simulado)
 ├── wrangler.jsonc        # ajustes de Cloudflare
 ├── .dev.vars.example     # nombres de las claves (.dev.vars es el .env de Cloudflare)
 ├── CLAUDE.md · AGENTS.md · SPEC.md · PRODUCT.md · DESIGN.md · README.md · PROMPT-PROYECTO.md
 ```
 - El ZIP de Letterboxd se lee en el navegador; al servidor solo llegan peticiones con títulos o el usuario.
-- Rutas del servidor: `GET /api/rss?usuario=<usuario>`. Próximas: TMDB (DN-5) y recomendar (DN-6).
+- Rutas del servidor: `GET /api/rss?usuario=<usuario>` y `POST /api/tmdb/emparejar` (máx. 40 películas por
+  petición, por el límite de llamadas de Cloudflare; la web manda tandas). Próxima: recomendar (DN-6).
 - Qué hace la app: [SPEC.md](SPEC.md). Dirección visual: [DESIGN.md](DESIGN.md) (cine de barrio clásico).
 - [PRODUCT.md](PRODUCT.md): ficha del producto que usa la skill impeccable al diseñar.
 
@@ -73,4 +74,5 @@ pelis-de-barrio/
 El roadmap vivo está en `.claude/death-note.json` (panel Death Note).
 Hecho: arranque, decisiones, esqueleto de la web (DN-9) y lector de Letterboxd ZIP + RSS con pruebas (DN-4).
 Decidido también: el grupo usa el mismo móvil (enlace de invitación más adelante, DN-17).
-Hay una pantalla de prueba del lector; el diseño definitivo llega en DN-10. Siguiente: datos de TMDB (DN-5).
+Hay una pantalla de prueba del lector y de TMDB; el diseño definitivo llega en DN-10. En curso: TMDB (DN-5),
+falta el token de Jon en .dev.vars.

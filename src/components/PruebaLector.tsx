@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from 'react'
 import { ErrorLetterboxd, juntar, leerRss, leerZip, type PerfilLetterboxd } from '../lib/letterboxd'
 import { pedirRss } from '../lib/api'
+import PruebaTmdb from './PruebaTmdb'
 
 type Estado =
   | { tipo: 'vacio' }
@@ -115,6 +116,7 @@ function Resumen({ perfil, aviso }: { perfil: PerfilLetterboxd; aviso: string | 
           </ol>
         </>
       )}
+      <PruebaTmdb key={perfil.vistas.length} perfil={perfil} />
     </div>
   )
 }

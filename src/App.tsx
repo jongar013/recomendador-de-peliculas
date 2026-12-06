@@ -12,6 +12,10 @@ export default function App() {
       <footer className="pie">
         <p>Versión en obras: el diseño definitivo y las recomendaciones llegan en los próximos pasos.</p>
         <p>Pelis de Barrio no es una web oficial de Letterboxd.</p>
+        <p>
+          Datos y pósters de películas: <a href="https://www.themoviedb.org/">TMDB</a>. Este producto usa la API de TMDB,
+          pero TMDB no lo respalda ni lo certifica.
+        </p>
       </footer>
     </main>
   )

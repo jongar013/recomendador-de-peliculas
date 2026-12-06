@@ -1,7 +1,56 @@
 // Llamadas de la web al servidor (functions/). Devuelven datos o lanzan un error con un mensaje para la persona.
+import type { Pelicula } from './letterboxd'
+
 export async function pedirRss(usuario: string): Promise<string> {
   const respuesta = await fetch(`/api/rss?usuario=${encodeURIComponent(usuario)}`)
   if (respuesta.ok) return respuesta.text()
-  const cuerpo = await respuesta.json().catch(() => null)
-  throw new Error(cuerpo?.error ?? 'No se ha podido leer el RSS. Prueba en un rato.')
+  throw new Error(await mensajeDeError(respuesta, 'No se ha podido leer el RSS. Prueba en un rato.'))
+}
+
+export interface PeliTmdb {
+  tmdbId: number | null
+  tipo: 'pelicula' | 'serie' | null
+  titulo: string | null
+  anio: number | null
+  poster: string | null
+  generos: number[]
+}
+
+const TANDA = 40 // lo máximo que acepta el servidor por petición
+const A_LA_VEZ = 3
+
+/** Empareja las películas con TMDB en tandas. Devuelve los resultados en el mismo orden. */
+export async function emparejarConTmdb(
+  pelis: Pelicula[],
+  alAvanzar?: (hechas: number, total: number) => void,
+): Promise<PeliTmdb[]> {
+  const tandas: Pelicula[][] = []
+  for (let i = 0; i < pelis.length; i += TANDA) tandas.push(pelis.slice(i, i + TANDA))
+
+  const resultados: PeliTmdb[][] = new Array(tandas.length)
+  let hechas = 0
+  let siguiente = 0
+  const trabajar = async () => {
+    while (siguiente < tandas.length) {
+      const n = siguiente++
+      const respuesta = await fetch('/api/tmdb/emparejar', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ peliculas: tandas[n].map(({ titulo, anio, tmdbId }) => ({ titulo, anio, tmdbId })) }),
+      })
+      if (!respuesta.ok) throw new Error(await mensajeDeError(respuesta, 'No se ha podido consultar TMDB.'))
+      resultados[n] = ((await respuesta.json()) as { peliculas: PeliTmdb[] }).peliculas
+      hechas += tandas[n].length
+      alAvanzar?.(hechas, pelis.length)
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(A_LA_VEZ, tandas.length) }, trabajar))
+  return resultados.flat()
+}
+
+export const urlPoster = (ruta: string) => `https://image.tmdb.org/t/p/w185${ruta}`
+
+async function mensajeDeError(respuesta: Response, porDefecto: string): Promise<string> {
+  const cuerpo = (await respuesta.json().catch(() => null)) as { error?: string } | null
+  return cuerpo?.error ?? porDefecto
 }
