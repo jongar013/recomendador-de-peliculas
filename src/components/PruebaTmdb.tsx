@@ -41,6 +41,9 @@ function Resultado({ perfil, resultados }: { perfil: PerfilLetterboxd; resultado
   const encontradas = resultados.filter((r) => r.tmdbId !== null)
   const series = encontradas.filter((r) => r.tipo === 'serie').length
   const perdidas = perfil.vistas.filter((_, i) => resultados[i].tmdbId === null)
+  const dudosas = perfil.vistas
+    .map((p, i) => ({ p, r: resultados[i] }))
+    .filter(({ r }) => r.tmdbId !== null && !r.exacta)
   const conPoster = perfil.vistas
     .map((p, i) => ({ p, r: resultados[i] }))
     .filter(({ p, r }) => r.poster && p.nota !== null)
@@ -62,6 +65,18 @@ function Resultado({ perfil, resultados }: { perfil: PerfilLetterboxd; resultado
             </li>
           ))}
         </ul>
+      )}
+      {dudosas.length > 0 && (
+        <>
+          <p>Encontradas con otro título (conviene revisarlas):</p>
+          <ul className="lista">
+            {dudosas.map(({ p, r }) => (
+              <li key={`${p.titulo}-${p.anio}`}>
+                {p.titulo} ({p.anio}) → {r.titulo} ({r.anio})
+              </li>
+            ))}
+          </ul>
+        </>
       )}
       {perdidas.length > 0 && (
         <>

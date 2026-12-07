@@ -1,7 +1,9 @@
-// Empareja las películas de Letterboxd con TMDB: id, tipo (película o serie), título en español, año, póster y géneros.
+// Empareja las películas de Letterboxd con TMDB: id, tipo (película o serie), título (en inglés, como Letterboxd), año, póster y géneros.
 // Usa el id de TMDB si el RSS lo trae; si no, busca por título y año, y si no hay película prueba con series (miniseries).
 const API = 'https://api.themoviedb.org/3'
-const MAX_POR_PETICION = 40 // Cloudflare limita las llamadas externas por petición: la web manda tandas de 40.
+// Cloudflare (plan gratis) permite 50 llamadas externas por petición y cada película gasta hasta 3:
+// por eso la web manda tandas de 12 (36 llamadas, con margen para reintentos).
+const MAX_POR_PETICION = 12
 
 export interface PeliPedida {
   titulo: string
@@ -16,6 +18,8 @@ export interface PeliTmdb {
   anio: number | null
   poster: string | null
   generos: number[]
+  /** false si el título no coincidía y se cogió lo más parecido: conviene revisarlo. */
+  exacta: boolean
 }
 
 interface Resultado {
@@ -51,6 +55,7 @@ export async function emparejarConTmdb(request: Request, token: string | undefin
     if (e instanceof TokenNoValido) {
       return Response.json({ error: 'El token de TMDB no es válido. Revisa TMDB_TOKEN en .dev.vars.' }, { status: 502 })
     }
+    console.error('Fallo al consultar TMDB:', (e as Error).message)
     return Response.json({ error: 'TMDB no ha respondido bien. Prueba en un rato.' }, { status: 502 })
   }
 }
@@ -58,7 +63,7 @@ export async function emparejarConTmdb(request: Request, token: string | undefin
 async function emparejarUna(p: PeliPedida, token: string): Promise<PeliTmdb> {
   if (p.tmdbId) {
     const peli = await pedir(`/movie/${p.tmdbId}`, {}, token)
-    if (peli) return convertir(peli, 'pelicula')
+    if (peli) return convertir(peli, 'pelicula', true)
   }
 
   const buscar = async (tipo: 'movie' | 'tv', anio: number | null) => {
@@ -67,34 +72,37 @@ async function emparejarUna(p: PeliPedida, token: string): Promise<PeliTmdb> {
     return ((datos as { results?: Resultado[] } | null)?.results ?? []) as Resultado[]
   }
 
-  // 1) película con su año exacto; 2) película sin año pero como mucho un año de diferencia; 3) serie con su año.
-  const exacta = elegir(await buscar('movie', p.anio), p.titulo)
-  if (exacta) return convertir(exacta, 'pelicula')
-  if (p.anio) {
-    const cercana = elegir(
-      (await buscar('movie', null)).filter((r) => Math.abs(anioDe(r.release_date)! - p.anio!) <= 1),
-      p.titulo,
-    )
-    if (cercana) return convertir(cercana, 'pelicula')
-  }
-  const serie = elegir(await buscar('tv', p.anio), p.titulo)
-  if (serie) return convertir(serie, 'serie')
+  // Primero el título exacto: película de ese año, película a un año de diferencia, serie de ese año (miniseries).
+  // Solo si nada coincide exacto, lo más parecido que dé TMDB (ordena por relevancia), marcado como no exacto.
+  const peliculasDelAnio = await buscar('movie', p.anio)
+  const exacta = coincide(peliculasDelAnio, p.titulo)
+  if (exacta) return convertir(exacta, 'pelicula', true)
 
-  return { tmdbId: null, tipo: null, titulo: null, anio: null, poster: null, generos: [] }
+  const peliculasCercanas = p.anio
+    ? (await buscar('movie', null)).filter((r) => Math.abs((anioDe(r.release_date) ?? 0) - p.anio!) <= 1)
+    : []
+  const cercana = coincide(peliculasCercanas, p.titulo)
+  if (cercana) return convertir(cercana, 'pelicula', true)
+
+  const series = await buscar('tv', p.anio)
+  const serie = coincide(series, p.titulo)
+  if (serie) return convertir(serie, 'serie', true)
+
+  if (peliculasDelAnio[0]) return convertir(peliculasDelAnio[0], 'pelicula', false)
+  if (peliculasCercanas[0]) return convertir(peliculasCercanas[0], 'pelicula', false)
+  if (series[0]) return convertir(series[0], 'serie', false)
+  return { tmdbId: null, tipo: null, titulo: null, anio: null, poster: null, generos: [], exacta: false }
 }
 
-/** Prefiere el resultado cuyo título coincide; si ninguno coincide, el primero (TMDB ordena por relevancia). */
-function elegir(resultados: Resultado[], titulo: string): Resultado | null {
+/** El resultado cuyo título (en español u original) es el mismo que el de Letterboxd. */
+function coincide(resultados: Resultado[], titulo: string): Resultado | null {
   const buscado = normalizar(titulo)
-  return (
-    resultados.find((r) => [r.title, r.original_title, r.name, r.original_name].some((t) => t && normalizar(t) === buscado)) ??
-    resultados[0] ??
-    null
-  )
+  return resultados.find((r) => [r.title, r.original_title, r.name, r.original_name].some((t) => t && normalizar(t) === buscado)) ?? null
 }
 
-function convertir(r: Resultado, tipo: 'pelicula' | 'serie'): PeliTmdb {
+function convertir(r: Resultado, tipo: 'pelicula' | 'serie', exacta: boolean): PeliTmdb {
   return {
+    exacta,
     tmdbId: r.id,
     tipo,
     titulo: r.title ?? r.name ?? null,
@@ -105,9 +113,20 @@ function convertir(r: Resultado, tipo: 'pelicula' | 'serie'): PeliTmdb {
 }
 
 async function pedir(ruta: string, parametros: Record<string, string>, token: string): Promise<Resultado | null> {
+  // TMDB da dos credenciales con el mismo acceso: el token largo (va en la cabecera) y la clave corta (va en la URL).
+  const esTokenLargo = token.startsWith('eyJ')
   const url = new URL(API + ruta)
-  url.search = new URLSearchParams({ language: 'es-ES', ...parametros }).toString()
-  const respuesta = await fetch(url, { headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' } })
+  // En inglés, porque Letterboxd guarda los títulos en inglés: así coinciden (The Platform = El hoyo).
+  url.search = new URLSearchParams({ language: 'en-US', ...parametros, ...(esTokenLargo ? {} : { api_key: token }) }).toString()
+  const cabeceras: Record<string, string> = { Accept: 'application/json' }
+  if (esTokenLargo) cabeceras.Authorization = `Bearer ${token}`
+  let respuesta = await fetch(url, { headers: cabeceras })
+  if (respuesta.status === 429) {
+    // TMDB frena si van muchas consultas seguidas: espera lo que pide (máx. 3 s) y reintenta una vez.
+    const espera = Math.min(Number(respuesta.headers.get('Retry-After')) || 1, 3)
+    await new Promise((r) => setTimeout(r, espera * 1000))
+    respuesta = await fetch(url, { headers: cabeceras })
+  }
   if (respuesta.status === 401) throw new TokenNoValido()
   if (respuesta.status === 404) return null
   if (!respuesta.ok) throw new Error(`TMDB ${respuesta.status}`)

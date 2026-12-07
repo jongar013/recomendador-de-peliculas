@@ -2,8 +2,8 @@
   "version": 1,
   "project": "Pelis de Barrio",
   "goal": "Una web que recomienda películas a partir de Letterboxd: para una persona sola o para un grupo de dos o más, juntando los Letterboxd de todos y proponiendo películas que encajen con los gustos del grupo y que nadie haya visto.",
-  "updated": "2026-12-06T13:10:00Z",
-  "next": "Poner tu token de TMDB en .dev.vars y probar el emparejado con tus películas (DN-5).",
+  "updated": "2026-12-07T10:00:00Z",
+  "next": "Motor de recomendaciones (DN-6): candidatos de TMDB y Claude para elegir y explicar; hará falta la clave de la API de Claude.",
   "items": [
     {
       "id": "DN-1",
@@ -188,9 +188,9 @@
     {
       "id": "DN-5",
       "title": "Datos de las películas (TMDB)",
-      "status": "doing",
+      "status": "done",
       "phase": "Construcción",
-      "detail": "Hecho el código: ruta POST /api/tmdb/emparejar (tandas de 40, por el límite de Cloudflare) que usa el id del RSS si lo hay y, si no, busca por título y año (±1 año) y luego como serie, para miniseries como Chernobyl. Devuelve id, tipo, título en español, año, póster y géneros. 5 pruebas con TMDB simulado. Falta: que Jon ponga su token de TMDB en .dev.vars y probarlo con sus 217 películas. Pendiente para más adelante: caché para no repetir búsquedas.",
+      "detail": "Hecho: POST /api/tmdb/emparejar busca en inglés (como Letterboxd) por id del RSS, título exacto y año (±1), y como serie para miniseries; solo si nada coincide coge lo más parecido y lo marca para revisar. Tandas de 12 por el límite de 50 llamadas de Cloudflare gratis, reintento si TMDB frena. Acepta el token largo o la clave corta. Probado con jongar01: 218 de 218 encontradas con título exacto en unos 6 s (Chernobyl como miniserie, The Platform como El hoyo). 18 pruebas. Pendiente: caché para no repetir búsquedas, y títulos en español al mostrar recomendaciones.",
       "route": "sonnet",
       "skills": [
         {
@@ -204,12 +204,7 @@
           "why": "Servidor que guarda la clave de TMDB"
         }
       ],
-      "prompts": [
-        {
-          "label": "Probar token",
-          "text": "Ya he puesto mi token de TMDB en .dev.vars. Reinicia la web, busca mis 217 películas en TMDB y dime cuántas encuentra y cuáles no [DN-5]."
-        }
-      ],
+      "prompts": [],
       "comments": []
     },
     {
@@ -239,7 +234,7 @@
       "prompts": [
         {
           "label": "Construir",
-          "text": "Construye el motor de recomendaciones: candidatos de TMDB (parecidas y recomendadas de las películas mejor puntuadas, sin lo ya visto) y Claude desde el servidor para elegir 10 y explicar por qué, sin añadir títulos fuera de la lista. Pruébalo con mi Letterboxd [DN-6]."
+          "text": "Haz el paso DN-6: con las películas ya emparejadas en TMDB, saca candidatos (recomendaciones y parecidas de las mejor puntuadas, sin lo ya visto) y que Claude elija 10 y explique por qué, sin añadir títulos fuera de la lista. Antes dime cómo conseguir la clave de la API de Claude y cuánto costaría cada búsqueda [DN-6]."
         }
       ],
       "decision": {

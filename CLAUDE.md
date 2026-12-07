@@ -30,7 +30,7 @@ pelis-de-barrio/
 ├── CLAUDE.md · AGENTS.md · SPEC.md · PRODUCT.md · DESIGN.md · README.md · PROMPT-PROYECTO.md
 ```
 - El ZIP de Letterboxd se lee en el navegador; al servidor solo llegan peticiones con títulos o el usuario.
-- Rutas del servidor: `GET /api/rss?usuario=<usuario>` y `POST /api/tmdb/emparejar` (máx. 40 películas por
+- Rutas del servidor: `GET /api/rss?usuario=<usuario>` y `POST /api/tmdb/emparejar` (máx. 12 películas por
   petición, por el límite de llamadas de Cloudflare; la web manda tandas). Próxima: recomendar (DN-6).
 - Qué hace la app: [SPEC.md](SPEC.md). Dirección visual: [DESIGN.md](DESIGN.md) (cine de barrio clásico).
 - [PRODUCT.md](PRODUCT.md): ficha del producto que usa la skill impeccable al diseñar.
@@ -63,6 +63,7 @@ pelis-de-barrio/
   recomendaciones, con IA ni personales (letterboxd.com/api-beta, revisado 6/12/2026): no proponerla salvo que cambie.
 - Sin Docker: web en Cloudflare Workers con archivos estáticos y sin base de datos propia; Docker solo complicaría.
 - Los grupos pueden ser de 1, 2 o más personas: la lógica se piensa para N desde el principio.
+- TMDB se consulta en inglés (los títulos de Letterboxd están en inglés); acepta token largo o clave corta.
 - Estilos: cada persona elige géneros y temas de película (terror, comedia, Navidad…); géneros de TMDB y
   temas por palabras clave de TMDB.
 - Grupo en el mismo móvil, sin cuentas ni datos en el servidor; después llegarán el enlace de invitación (DN-17)
@@ -74,5 +75,5 @@ pelis-de-barrio/
 El roadmap vivo está en `.claude/death-note.json` (panel Death Note).
 Hecho: arranque, decisiones, esqueleto de la web (DN-9) y lector de Letterboxd ZIP + RSS con pruebas (DN-4).
 Decidido también: el grupo usa el mismo móvil (enlace de invitación más adelante, DN-17).
-Hay una pantalla de prueba del lector y de TMDB; el diseño definitivo llega en DN-10. En curso: TMDB (DN-5),
-falta el token de Jon en .dev.vars.
+Hecho también: modo rápido (DN-19) y emparejado con TMDB (DN-5): 218/218 de jongar01 con título exacto.
+Hay una pantalla de prueba del lector y de TMDB; el diseño llega en DN-10. Siguiente: recomendaciones (DN-6).

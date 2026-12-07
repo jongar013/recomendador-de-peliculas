@@ -14,10 +14,12 @@ export interface PeliTmdb {
   anio: number | null
   poster: string | null
   generos: number[]
+  /** false si el título no coincidía y se cogió lo más parecido. */
+  exacta: boolean
 }
 
-const TANDA = 40 // lo máximo que acepta el servidor por petición
-const A_LA_VEZ = 3
+const TANDA = 12 // lo máximo que acepta el servidor por petición (ver functions/api/tmdb.ts)
+const A_LA_VEZ = 2
 
 /** Empareja las películas con TMDB en tandas. Devuelve los resultados en el mismo orden. */
 export async function emparejarConTmdb(
@@ -30,15 +32,20 @@ export async function emparejarConTmdb(
   const resultados: PeliTmdb[][] = new Array(tandas.length)
   let hechas = 0
   let siguiente = 0
+  let fallo = false // si una tanda falla, las demás paran y no vuelven a pintar «Buscando…» encima del error
   const trabajar = async () => {
-    while (siguiente < tandas.length) {
+    while (!fallo && siguiente < tandas.length) {
       const n = siguiente++
       const respuesta = await fetch('/api/tmdb/emparejar', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ peliculas: tandas[n].map(({ titulo, anio, tmdbId }) => ({ titulo, anio, tmdbId })) }),
       })
-      if (!respuesta.ok) throw new Error(await mensajeDeError(respuesta, 'No se ha podido consultar TMDB.'))
+      if (fallo) return
+      if (!respuesta.ok) {
+        fallo = true
+        throw new Error(await mensajeDeError(respuesta, 'No se ha podido consultar TMDB.'))
+      }
       resultados[n] = ((await respuesta.json()) as { peliculas: PeliTmdb[] }).peliculas
       hechas += tandas[n].length
       alAvanzar?.(hechas, pelis.length)
