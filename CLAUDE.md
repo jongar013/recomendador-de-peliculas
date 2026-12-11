@@ -73,8 +73,8 @@ pelis-de-barrio/
   y las cuentas de usuario (DN-18).
 - Motor: TMDB da los candidatos reales y la IA (desde el servidor) elige y explica el porqué; la IA nunca
   añade títulos fuera de la lista, así no se inventa películas.
-- IA: Gemini 3.8 Flash con el plan gratis de Google AI Studio (Jon eligió gratis frente a Opus 5.5, 11/12/2026):
-  pensamiento LOW y salida JSON. En el plan gratis Google puede usar los datos enviados: decirlo en la política
+- IA: Gemini 3.5 Flash-Lite con el plan gratis de Google AI Studio (Jon eligió gratis frente a Opus 5.5, 11/12/2026)
+  y salida JSON. No 3.8 Flash: en el plan gratis tardaba 45-75 s por consulta; Flash-Lite, 3-4 s con buenos porqués. En el plan gratis Google puede usar los datos enviados: decirlo en la política
   de privacidad (DN-12). Claude Opus 5.5 queda como alternativa de pago si solo hay ANTHROPIC_API_KEY.
   Sin clave o al pasar el límite gratis, recomienda por puntos (sin IA).
 
@@ -83,5 +83,5 @@ El roadmap vivo está en `.claude/death-note.json` (panel Death Note).
 Hecho: arranque, decisiones, esqueleto de la web (DN-9) y lector de Letterboxd ZIP + RSS con pruebas (DN-4).
 Decidido también: el grupo usa el mismo móvil (enlace de invitación más adelante, DN-17).
 Hecho también: modo rápido (DN-19) y emparejado con TMDB (DN-5): 218/218 de jongar01 con título exacto.
-Motor de recomendaciones hecho (DN-6) y probado sin IA; falta la clave gratuita de Gemini de Jon para probarlo con IA.
-Hay una pantalla de prueba de todo el recorrido; el diseño llega en DN-10.
+Motor de recomendaciones hecho y probado con IA (DN-6): Gemini Flash-Lite gratis, 3-4 s por búsqueda.
+Hay una pantalla de prueba de todo el recorrido; siguiente: modo grupo en la web (DN-7) y diseño (DN-10).

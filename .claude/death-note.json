@@ -2,8 +2,8 @@
   "version": 1,
   "project": "Pelis de Barrio",
   "goal": "Una web que recomienda películas a partir de Letterboxd: para una persona sola o para un grupo de dos o más, juntando los Letterboxd de todos y proponiendo películas que encajen con los gustos del grupo y que nadie haya visto.",
-  "updated": "2026-12-11T13:00:00Z",
-  "next": "Sacar la clave gratuita de Gemini en aistudio.google.com/apikey, ponerla en .dev.vars y probar las recomendaciones con IA (DN-6).",
+  "updated": "2026-12-11T21:30:00Z",
+  "next": "Modo grupo en la web (DN-7): añadir varias personas con su Letterboxd y pedir recomendaciones para todos; el motor ya lo admite.",
   "items": [
     {
       "id": "DN-1",
@@ -209,10 +209,10 @@
     },
     {
       "id": "DN-6",
-      "title": "Motor de recomendaciones: TMDB + IA gratis (Gemini)",
-      "status": "doing",
+      "title": "Motor de recomendaciones: TMDB + IA gratis (Gemini Flash-Lite)",
+      "status": "done",
       "phase": "Diseño",
-      "detail": "Hecho el motor: POST /api/recomendar recibe 1-8 personas, pide a TMDB las recomendaciones de hasta 12 favoritas repartidas entre todos, quita lo visto por cualquiera y lo poco valorado, y puntúa primero lo que encaja con más personas. La IA elige 10 de los 40 mejores y explica el porqué, solo con ids de la lista. Jon eligió IA gratis: Gemini 3.8 Flash (plan gratis de AI Studio, pensamiento bajo); Claude Opus 5.5 queda como alternativa de pago. Sin clave o al pasar el límite gratis, elige por puntos. Probado sin IA con jongar01; 27 pruebas. Falta: la clave de Gemini en .dev.vars para probarlo con IA.",
+      "detail": "Hecho y probado con IA: POST /api/recomendar con 1-8 personas; TMDB da los candidatos (sin lo visto por nadie) y Gemini 3.5 Flash-Lite (plan gratis) elige 10 y explica el porqué, solo con ids de la lista. Con una persona habla de tú; en grupo reparte y nombra a cada uno. 3-4 s por búsqueda. Se probó 3.8 Flash, pero en el plan gratis tardaba 45-75 s. Claude Opus 5.5 queda como alternativa de pago; sin clave o al pasar el límite gratis, elige por puntos. 27 pruebas.",
       "route": "opus",
       "skills": [
         {
@@ -231,21 +231,17 @@
           "why": "Solo para la alternativa de Claude"
         }
       ],
-      "prompts": [
-        {
-          "label": "Probar con IA",
-          "text": "Ya he puesto GEMINI_API_KEY en .dev.vars. Reinicia la web, pide recomendaciones con mi Letterboxd y enséñame las 10 con su porqué [DN-6]."
-        }
-      ],
+      "prompts": [],
       "decision": {
         "question": "¿Cómo se eligen las recomendaciones?",
         "options": [
           "Mezcla: TMDB da candidatos reales y la IA los ordena y explica (recomendado)",
           "Solo reglas con TMDB (gratis, sin IA, explicaciones más simples)",
           "Solo IA (más creativa, pero puede inventar películas y cuesta por uso)",
-          "IA gratis: Gemini 3.8 Flash (plan gratis de Google AI Studio)"
+          "IA gratis: Gemini 3.8 Flash (plan gratis de Google AI Studio)",
+          "IA gratis y rápida: Gemini 3.5 Flash-Lite"
         ],
-        "chosen": "IA gratis: Gemini 3.8 Flash (plan gratis de Google AI Studio)"
+        "chosen": "IA gratis y rápida: Gemini 3.5 Flash-Lite"
       },
       "comments": []
     },
@@ -266,7 +262,7 @@
       "prompts": [
         {
           "label": "Construir",
-          "text": "Construye el modo grupo: combina los perfiles de 1 a N Letterboxd, quita lo que haya visto cualquiera, penaliza lo que alguien puntúa bajo, reparte el peso para que nadie quede siempre fuera y devuelve 10 películas con su por qué para el grupo [DN-7]."
+          "text": "Haz el modo grupo en la web: añadir varias personas (cada una con su usuario o su ZIP de Letterboxd), quitar personas, y pedir recomendaciones para todo el grupo con el motor que ya existe. Pruébalo con dos y con tres personas [DN-7]."
         }
       ],
       "comments": []

@@ -1,8 +1,9 @@
-// IA gratuita: Gemini 3.8 Flash (plan gratis de Google AI Studio) elige las películas de entre los candidatos de TMDB
+// IA gratuita: Gemini Flash-Lite (plan gratis de Google AI Studio) elige las películas de entre los candidatos de TMDB
 // y explica por qué. En el plan gratis Google puede usar lo que se le manda para mejorar sus productos.
+// Flash-Lite y no 3.8 Flash: medido el 11/12/2026, en el plan gratis 3.8 Flash tardaba 45-75 s y Flash-Lite unos 2 s.
 import { ESQUEMA, INSTRUCCIONES, describir, filtrarElegidas, type Candidato, type Elegida, type Persona } from './ia'
 
-const MODELO = 'gemini-3.8-flash'
+const MODELO = 'gemini-3.5-flash-lite'
 const URL_GEMINI = `https://generativelanguage.googleapis.com/v1beta/models/${MODELO}:generateContent`
 
 interface RespuestaGemini {
@@ -22,7 +23,6 @@ export async function elegirConGemini(apiKey: string, personas: Persona[], candi
       generationConfig: {
         responseMimeType: 'application/json',
         responseJsonSchema: ESQUEMA,
-        thinkingConfig: { thinkingLevel: 'LOW' }, // elegir de una lista corta no necesita pensar mucho: más rápido
       },
     }),
   })

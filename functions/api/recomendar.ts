@@ -46,9 +46,11 @@ export async function recomendar(request: Request, claves: { tmdb?: string; gemi
     return Response.json({ error: 'Hace falta al menos una película favorita con su id de TMDB.' }, { status: 400 })
   }
 
+  const inicio = Date.now()
   let candidatos: Candidato[]
   try {
     candidatos = await buscarCandidatos(personas, new Set(excluir), claves.tmdb)
+    console.info(`TMDB: ${candidatos.length} candidatos en ${Date.now() - inicio} ms`)
   } catch (e) {
     console.error('Fallo al buscar candidatos en TMDB:', (e as Error).message)
     return Response.json({ error: 'TMDB no ha respondido bien. Prueba en un rato.' }, { status: 502 })
@@ -67,6 +69,7 @@ export async function recomendar(request: Request, claves: { tmdb?: string; gemi
       ia = 'claude'
       elegidas = await elegirConClaude(claves.anthropic, personas, candidatos, CUANTAS)
     }
+    if (ia) console.info(`IA (${ia}): ${elegidas?.length ?? 0} elegidas en ${Date.now() - inicio} ms desde el principio`)
   } catch (e) {
     console.error(`Fallo al elegir con ${ia}; se usa la elección sin IA:`, (e as Error).message)
     elegidas = null

@@ -117,7 +117,7 @@ describe('recomendar con Claude', () => {
 })
 
 describe('recomendar con Gemini (gratis)', () => {
-  it('usa Gemini antes que Claude, con JSON, pensamiento bajo y sin colar ids inventados', async () => {
+  it('usa Gemini antes que Claude, con JSON y sin colar ids inventados', async () => {
     const llamadas = simular(
       () => ({ recomendaciones: [] }),
       () => ({ recomendaciones: [{ id: 102, porque: 'A Ana le gustó Memento.' }, { id: 7, porque: 'Inventada' }] }),
@@ -127,11 +127,10 @@ describe('recomendar con Gemini (gratis)', () => {
     expect(r.ia).toBe('gemini')
     expect(r.recomendaciones.map((x: { tmdbId: number; porque: string }) => [x.tmdbId, x.porque])).toEqual([[102, 'A Ana le gustó Memento.']])
     expect(llamadas.claude).toBe(0)
-    const cuerpo = llamadas.cuerpoGemini as { url: string; clave: string; generationConfig: { responseMimeType: string; thinkingConfig: { thinkingLevel: string } } }
-    expect(cuerpo.url).toContain('gemini-3.8-flash:generateContent')
+    const cuerpo = llamadas.cuerpoGemini as { url: string; clave: string; generationConfig: { responseMimeType: string } }
+    expect(cuerpo.url).toContain('gemini-3.5-flash-lite:generateContent')
     expect(cuerpo.clave).toBe('clave-gemini')
     expect(cuerpo.generationConfig.responseMimeType).toBe('application/json')
-    expect(cuerpo.generationConfig.thinkingConfig.thinkingLevel).toBe('LOW')
   })
 
   it('si se acaba el límite gratis (429), recomienda igualmente sin IA', async () => {
