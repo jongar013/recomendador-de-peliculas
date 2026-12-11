@@ -45,7 +45,15 @@ Van en el archivo `.dev.vars` de esta carpeta (si no existe, copia `.dev.vars.ex
   1. Crea una cuenta gratis en themoviedb.org.
   2. Ve a Ajustes → API y pide una clave (tipo «Developer», uso personal).
   3. Copia el «API Read Access Token» (el largo, que empieza por `eyJ`) y pégalo tras `TMDB_TOKEN=`.
-- `ANTHROPIC_API_KEY`: opcional. Sin ella la web recomienda igual, pero sin IA y con un porqué más sencillo.
+- `GEMINI_API_KEY`: la IA gratuita que elige las películas y explica el porqué (Gemini 3.8 Flash). Opcional:
+  sin ella la web recomienda igual, pero sin IA y con un porqué más sencillo.
+  1. Entra en aistudio.google.com/apikey con tu cuenta de Google.
+  2. Acepta las condiciones y pulsa «Create API key». No hace falta tarjeta.
+  3. Copia la clave y pégala tras `GEMINI_API_KEY=`.
+  En el plan gratis Google puede usar lo que se le manda (títulos, notas y nombres del grupo) para mejorar sus
+  productos, y hay un límite de consultas al día; al pasarlo, la web recomienda sin IA hasta el día siguiente.
+- `ANTHROPIC_API_KEY`: alternativa de pago (Claude Opus 5.5, unos céntimos por búsqueda). Solo se usa si no hay
+  clave de Gemini.
   1. Entra en console.anthropic.com con tu cuenta.
   2. En Billing (Facturación) añade un método de pago y algo de saldo (de pago por uso).
   3. En API Keys, crea una clave y pégala tras `ANTHROPIC_API_KEY=`.

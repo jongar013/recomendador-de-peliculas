@@ -23,7 +23,8 @@ pelis-de-barrio/
 │   ├── lib/              # letterboxd.ts (lector ZIP + RSS), api.ts (llamadas al servidor), recomendador.ts (gustos)
 │   ├── App.tsx · main.tsx · styles.css (tokens de DESIGN.md)
 ├── functions/            # servidor: index.ts reparte /api; api/rss.ts, api/tmdb.ts (emparejar),
-│                         # api/recomendar.ts (candidatos de TMDB) y api/claude.ts (Claude elige y explica)
+│                         # api/recomendar.ts (candidatos de TMDB), api/ia.ts (instrucciones y validación comunes),
+│                         # api/gemini.ts (IA gratis, la que se usa) y api/claude.ts (alternativa de pago)
 │   └── worker-configuration.d.ts  # tipos generados con `npm run tipos-cloudflare` (no editar)
 ├── tests/                # pruebas del lector (con la exportación real si está) y de TMDB (simulado)
 ├── wrangler.jsonc        # ajustes de Cloudflare
@@ -53,7 +54,7 @@ pelis-de-barrio/
 ## Skills
 - Estructura y memoria: estructura-proyecto-simple, ponytail.
 - Interfaz: antislop (+ antislop-ui, antislop-layoutmobile, antislop-human, antislop-copywriting), impeccable, design-taste-frontend, ux-writing, ux-heuristics.
-- Servidor y datos: cloudflare:workers-development, claude-api (si la IA ordena las recomendaciones).
+- Servidor y datos: cloudflare:workers-development, claude-api (solo si se usa la alternativa de Claude).
 - Pruebas: run, webapp-testing. Cierre: /cerrar-proyecto y security-audit.
 - Instaladas en este proyecto (`.claude/skills`): tmdb (datos de TMDB), react-vite-best-practices,
   onboarding (primer uso corto) y privacy-policy (política de privacidad).
@@ -70,14 +71,17 @@ pelis-de-barrio/
   temas por palabras clave de TMDB.
 - Grupo en el mismo móvil, sin cuentas ni datos en el servidor; después llegarán el enlace de invitación (DN-17)
   y las cuentas de usuario (DN-18).
-- Motor: TMDB da los candidatos reales y Claude (desde el servidor) elige y explica el porqué; la IA nunca
-  añade títulos fuera de la lista, así no se inventa películas. Modelo claude-opus-5-5 con esfuerzo bajo y
-  respaldo automático (`fallbacks: "default"`). Sin clave de Claude recomienda por puntos (sin IA).
+- Motor: TMDB da los candidatos reales y la IA (desde el servidor) elige y explica el porqué; la IA nunca
+  añade títulos fuera de la lista, así no se inventa películas.
+- IA: Gemini 3.8 Flash con el plan gratis de Google AI Studio (Jon eligió gratis frente a Opus 5.5, 11/12/2026):
+  pensamiento LOW y salida JSON. En el plan gratis Google puede usar los datos enviados: decirlo en la política
+  de privacidad (DN-12). Claude Opus 5.5 queda como alternativa de pago si solo hay ANTHROPIC_API_KEY.
+  Sin clave o al pasar el límite gratis, recomienda por puntos (sin IA).
 
 ## Estado actual
 El roadmap vivo está en `.claude/death-note.json` (panel Death Note).
 Hecho: arranque, decisiones, esqueleto de la web (DN-9) y lector de Letterboxd ZIP + RSS con pruebas (DN-4).
 Decidido también: el grupo usa el mismo móvil (enlace de invitación más adelante, DN-17).
 Hecho también: modo rápido (DN-19) y emparejado con TMDB (DN-5): 218/218 de jongar01 con título exacto.
-Motor de recomendaciones hecho (DN-6) y probado sin IA; falta la clave de Claude de Jon para probarlo con IA.
+Motor de recomendaciones hecho (DN-6) y probado sin IA; falta la clave gratuita de Gemini de Jon para probarlo con IA.
 Hay una pantalla de prueba de todo el recorrido; el diseño llega en DN-10.

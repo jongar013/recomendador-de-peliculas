@@ -5,6 +5,7 @@ import { recomendar } from './api/recomendar'
 
 interface Claves {
   TMDB_TOKEN?: string
+  GEMINI_API_KEY?: string
   ANTHROPIC_API_KEY?: string
 }
 
@@ -19,7 +20,7 @@ export default {
       return emparejarConTmdb(request, env.TMDB_TOKEN)
     }
     if (url.pathname === '/api/recomendar' && request.method === 'POST') {
-      return recomendar(request, { tmdb: env.TMDB_TOKEN, anthropic: env.ANTHROPIC_API_KEY })
+      return recomendar(request, { tmdb: env.TMDB_TOKEN, gemini: env.GEMINI_API_KEY, anthropic: env.ANTHROPIC_API_KEY })
     }
 
     return Response.json({ error: 'Esa ruta no existe.' }, { status: 404 })

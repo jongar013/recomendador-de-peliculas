@@ -9,8 +9,8 @@ const RECOS: Record<number, { id: number; title: string; vote_count?: number; ad
   2: [{ id: 101, title: 'Común' }, { id: 201, title: 'Solo de Leo' }, { id: 202, title: 'Poco votada', vote_count: 3 }],
 }
 
-function simular(claude?: (cuerpo: { messages: { content: string }[] }) => unknown) {
-  const llamadas = { tmdb: 0, claude: 0, cuerpoClaude: null as unknown }
+function simular(claude?: (cuerpo: { messages: { content: string }[] }) => unknown, gemini?: (cuerpo: unknown) => unknown) {
+  const llamadas = { tmdb: 0, claude: 0, gemini: 0, cuerpoClaude: null as unknown, cuerpoGemini: null as unknown }
   vi.stubGlobal('fetch', async (url: URL | string, init?: RequestInit) => {
     const u = new URL(String(url))
     if (u.hostname === 'api.themoviedb.org') {
@@ -31,6 +31,14 @@ function simular(claude?: (cuerpo: { messages: { content: string }[] }) => unkno
         usage: { input_tokens: 10, output_tokens: 10 },
       })
     }
+    if (u.hostname === 'generativelanguage.googleapis.com') {
+      llamadas.gemini++
+      const cuerpo = JSON.parse(String(init?.body))
+      llamadas.cuerpoGemini = { ...cuerpo, url: String(url), clave: (init?.headers as Record<string, string>)['x-goog-api-key'] }
+      const salida = gemini!(cuerpo) as { estado?: number }
+      if (salida.estado) return new Response('{}', { status: salida.estado })
+      return Response.json({ candidates: [{ content: { parts: [{ text: 'pensando', thought: true }, { text: JSON.stringify(salida) }] }, finishReason: 'STOP' }] })
+    }
     throw new Error(`Llamada inesperada a ${u}`)
   })
   return llamadas
@@ -39,7 +47,7 @@ function simular(claude?: (cuerpo: { messages: { content: string }[] }) => unkno
 const ana = { nombre: 'Ana', favoritas: [{ tmdbId: 1, titulo: 'Memento', anio: 2000, nota: 5 }], flojas: [], vistas: [1, 900] }
 const leo = { nombre: 'Leo', favoritas: [{ tmdbId: 2, titulo: 'Heat', anio: 1995, nota: 4.5 }], flojas: [], vistas: [2] }
 
-const pedir = (personas: unknown, claves: { tmdb?: string; anthropic?: string } = { tmdb: 'eyJx' }, excluir: number[] = []) =>
+const pedir = (personas: unknown, claves: { tmdb?: string; gemini?: string; anthropic?: string } = { tmdb: 'eyJx' }, excluir: number[] = []) =>
   recomendar(new Request('http://x/api/recomendar', { method: 'POST', body: JSON.stringify({ personas, excluir }) }), claves)
 
 afterEach(() => vi.unstubAllGlobals())
@@ -104,6 +112,33 @@ describe('recomendar con Claude', () => {
     simular(() => ({ stop: 'refusal' }))
     const r = await (await pedir([ana], { tmdb: 'eyJx', anthropic: 'sk-prueba' })).json()
     expect(r.conIa).toBe(false)
+    expect(r.recomendaciones.length).toBeGreaterThan(0)
+  })
+})
+
+describe('recomendar con Gemini (gratis)', () => {
+  it('usa Gemini antes que Claude, con JSON, pensamiento bajo y sin colar ids inventados', async () => {
+    const llamadas = simular(
+      () => ({ recomendaciones: [] }),
+      () => ({ recomendaciones: [{ id: 102, porque: 'A Ana le gustó Memento.' }, { id: 7, porque: 'Inventada' }] }),
+    )
+    const r = await (await pedir([ana, leo], { tmdb: 'eyJx', gemini: 'clave-gemini', anthropic: 'sk-prueba' })).json()
+    expect(r.conIa).toBe(true)
+    expect(r.ia).toBe('gemini')
+    expect(r.recomendaciones.map((x: { tmdbId: number; porque: string }) => [x.tmdbId, x.porque])).toEqual([[102, 'A Ana le gustó Memento.']])
+    expect(llamadas.claude).toBe(0)
+    const cuerpo = llamadas.cuerpoGemini as { url: string; clave: string; generationConfig: { responseMimeType: string; thinkingConfig: { thinkingLevel: string } } }
+    expect(cuerpo.url).toContain('gemini-3.8-flash:generateContent')
+    expect(cuerpo.clave).toBe('clave-gemini')
+    expect(cuerpo.generationConfig.responseMimeType).toBe('application/json')
+    expect(cuerpo.generationConfig.thinkingConfig.thinkingLevel).toBe('LOW')
+  })
+
+  it('si se acaba el límite gratis (429), recomienda igualmente sin IA', async () => {
+    simular(undefined, () => ({ estado: 429 }))
+    const r = await (await pedir([ana], { tmdb: 'eyJx', gemini: 'clave-gemini' })).json()
+    expect(r.conIa).toBe(false)
+    expect(r.ia).toBe(null)
     expect(r.recomendaciones.length).toBeGreaterThan(0)
   })
 })

@@ -1,0 +1,41 @@
+// IA gratuita: Gemini 3.8 Flash (plan gratis de Google AI Studio) elige las películas de entre los candidatos de TMDB
+// y explica por qué. En el plan gratis Google puede usar lo que se le manda para mejorar sus productos.
+import { ESQUEMA, INSTRUCCIONES, describir, filtrarElegidas, type Candidato, type Elegida, type Persona } from './ia'
+
+const MODELO = 'gemini-3.8-flash'
+const URL_GEMINI = `https://generativelanguage.googleapis.com/v1beta/models/${MODELO}:generateContent`
+
+interface RespuestaGemini {
+  candidates?: { content?: { parts?: { text?: string; thought?: boolean }[] }; finishReason?: string }[]
+  promptFeedback?: { blockReason?: string }
+}
+
+export async function elegirConGemini(apiKey: string, personas: Persona[], candidatos: Candidato[], cuantas: number): Promise<Elegida[]> {
+  const total = Math.min(cuantas, candidatos.length)
+
+  const respuesta = await fetch(URL_GEMINI, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: INSTRUCCIONES }] },
+      contents: [{ role: 'user', parts: [{ text: describir(personas, candidatos, total) }] }],
+      generationConfig: {
+        responseMimeType: 'application/json',
+        responseJsonSchema: ESQUEMA,
+        thinkingConfig: { thinkingLevel: 'LOW' }, // elegir de una lista corta no necesita pensar mucho: más rápido
+      },
+    }),
+  })
+
+  if (respuesta.status === 429) throw new Error('Gemini: se ha llegado al límite gratuito de consultas por ahora')
+  if (!respuesta.ok) throw new Error(`Gemini ${respuesta.status}: ${(await respuesta.text()).slice(0, 300)}`)
+
+  const datos = (await respuesta.json()) as RespuestaGemini
+  if (datos.promptFeedback?.blockReason) throw new Error(`Gemini ha bloqueado la petición: ${datos.promptFeedback.blockReason}`)
+  const texto = (datos.candidates?.[0]?.content?.parts ?? [])
+    .filter((p) => !p.thought && p.text)
+    .map((p) => p.text)
+    .join('')
+  if (!texto) throw new Error(`Gemini no ha devuelto texto (${datos.candidates?.[0]?.finishReason ?? 'sin motivo'})`)
+  return filtrarElegidas(texto, candidatos, total)
+}

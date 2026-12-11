@@ -38,7 +38,7 @@ export default function PruebaRecomendar({ personas }: { personas: PersonaParaRe
         {estado.tipo === 'hecho' && (
           <>
             {!estado.conIa && (
-              <p className="aviso">Elegidas sin IA: falta la clave de Claude en el servidor, así que el porqué es más sencillo.</p>
+              <p className="aviso">Elegidas sin IA (falta la clave de la IA o se ha llegado al límite gratis de hoy), así que el porqué es más sencillo.</p>
             )}
             <ol className="recomendaciones">
               {estado.recomendaciones.map((r) => (

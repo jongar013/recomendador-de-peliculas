@@ -1,6 +1,9 @@
-// Recomendaciones para una persona o un grupo: TMDB da los candidatos reales y Claude elige 10 y explica por qué.
-// Sin clave de Claude también funciona: elige por puntuación y da una explicación sencilla.
-import { elegirConClaude, type Candidato, type Persona } from './claude'
+// Recomendaciones para una persona o un grupo: TMDB da los candidatos reales y una IA elige 10 y explica por qué.
+// IA: Gemini (gratis) si hay GEMINI_API_KEY; si no, Claude si hay ANTHROPIC_API_KEY. Sin ninguna, o si la IA falla,
+// elige por puntuación y da una explicación sencilla.
+import { elegirConClaude } from './claude'
+import { elegirConGemini } from './gemini'
+import type { Candidato, Elegida, Persona } from './ia'
 
 const API_TMDB = 'https://api.themoviedb.org/3'
 const MAX_FUENTES = 12 // películas favoritas consultadas en TMDB (Cloudflare gratis: 50 llamadas por petición)
@@ -30,7 +33,7 @@ export interface Recomendacion {
   paraQuien: string[]
 }
 
-export async function recomendar(request: Request, claves: { tmdb?: string; anthropic?: string }): Promise<Response> {
+export async function recomendar(request: Request, claves: { tmdb?: string; gemini?: string; anthropic?: string }): Promise<Response> {
   if (!claves.tmdb) return Response.json({ error: 'Falta el token de TMDB en el servidor (.dev.vars).' }, { status: 503 })
 
   const cuerpo = (await request.json().catch(() => null)) as { personas?: unknown; excluir?: unknown } | null
@@ -54,13 +57,19 @@ export async function recomendar(request: Request, claves: { tmdb?: string; anth
     return Response.json({ error: 'No hemos encontrado películas nuevas para vosotros. Prueba con otras favoritas.' }, { status: 404 })
   }
 
-  let elegidas: { id: number; porque: string }[] | null = null
-  if (claves.anthropic) {
-    try {
+  let elegidas: Elegida[] | null = null
+  let ia: 'gemini' | 'claude' | null = null
+  try {
+    if (claves.gemini) {
+      ia = 'gemini'
+      elegidas = await elegirConGemini(claves.gemini, personas, candidatos, CUANTAS)
+    } else if (claves.anthropic) {
+      ia = 'claude'
       elegidas = await elegirConClaude(claves.anthropic, personas, candidatos, CUANTAS)
-    } catch (e) {
-      console.error('Fallo al elegir con Claude; se usa la elección sin IA:', (e as Error).message)
     }
+  } catch (e) {
+    console.error(`Fallo al elegir con ${ia}; se usa la elección sin IA:`, (e as Error).message)
+    elegidas = null
   }
   const conIa = elegidas !== null && elegidas.length > 0
   const porId = new Map(candidatos.map((c) => [c.id, c]))
@@ -72,7 +81,7 @@ export async function recomendar(request: Request, claves: { tmdb?: string; anth
     if (!c) return [] // nunca se devuelve una película que no venga de TMDB
     return [{ tmdbId: c.id, titulo: c.titulo, anio: c.anio, poster: c.poster, generos: c.generos, porque, paraQuien: [...new Set(c.fuentes.map((f) => f.persona))] }]
   })
-  return Response.json({ recomendaciones, conIa })
+  return Response.json({ recomendaciones, conIa, ia: conIa ? ia : null })
 }
 
 /** Pide a TMDB las recomendaciones de las favoritas de cada persona y las junta, sin lo que ya ha visto nadie. */
