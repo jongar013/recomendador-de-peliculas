@@ -20,10 +20,10 @@ pelis-de-barrio/
 ├── .claude/              # Death Note, skills del proyecto y launch.json
 ├── src/
 │   ├── components/       # PruebaLector (conectar Letterboxd), PruebaTmdb (resumen de Mi Letterboxd),
-│   │                     # PruebaRecomendar, MisVotadas, MisPlataformas, DondeVer y BuscadorDondeVer.
+│   │                     # PruebaRecomendar, Grupo, MisVotadas, MisPlataformas, DondeVer y BuscadorDondeVer.
 │   │                     # App.tsx: pestañas (Mis votadas, Recomendar, Dónde ver, Mi Letterboxd) y puesta al día
 │   ├── lib/              # letterboxd.ts (lector ZIP + RSS), api.ts (llamadas al servidor), recomendador.ts (gustos),
-│   │                     # guardado.ts (datos en el navegador y puesta al día con el RSS)
+│   │                     # guardado.ts (tus datos y los del grupo en el navegador, puesta al día con el RSS)
 │   ├── App.tsx · main.tsx · styles.css (tokens de DESIGN.md)
 ├── functions/            # servidor: index.ts reparte /api; api/rss.ts, api/tmdb.ts (emparejar),
 │                         # api/recomendar.ts (candidatos de TMDB), api/ia.ts (instrucciones y validación comunes),
@@ -79,7 +79,8 @@ pelis-de-barrio/
   temas por palabras clave de TMDB.
 - Grupo en el mismo móvil, sin cuentas ni datos en el servidor; después llegarán el enlace de invitación (DN-17)
   y las cuentas de usuario (DN-18).
-- Datos guardados solo en el móvil o navegador (Letterboxd, usuario y plataformas), con botón de borrar (DN-24, 11/12/2026).
+- Datos guardados solo en el móvil o navegador (Letterboxd, usuario y plataformas, tuyos y del grupo), con botón de
+  borrar (DN-24, 11/12/2026). Los cambios asíncronos se guardan sobre lo último guardado (actualizar en App.tsx).
 - Motor: TMDB da los candidatos reales y la IA (desde el servidor) elige y explica el porqué; la IA nunca
   añade títulos fuera de la lista, así no se inventa películas.
 - IA: Gemini 3.5 Flash-Lite con el plan gratis de Google AI Studio (Jon eligió gratis frente a Opus 5.5, 11/12/2026)
@@ -94,4 +95,5 @@ Decidido también: el grupo usa el mismo móvil (enlace de invitación más adel
 Hecho también: modo rápido (DN-19) y emparejado con TMDB (DN-5): 218/218 de jongar01 con título exacto.
 Motor de recomendaciones hecho y probado con IA (DN-6): Gemini Flash-Lite gratis, 3-4 s por búsqueda.
 Hecho también: Mis votadas con filtros (DN-23), guardado en el móvil (DN-24) y Mis plataformas con dónde ver cada
-recomendación (DN-21) y buscador «Dónde ver» (DN-22). Siguiente: modo grupo (DN-7) y diseño (DN-10).
+recomendación (DN-21), buscador «Dónde ver» (DN-22) y modo grupo en el mismo móvil (DN-7).
+Siguiente: estilos de hoy (DN-15) y diseño definitivo (DN-10).

@@ -13,9 +13,11 @@ const AVISO_RAPIDO =
 interface Props {
   onLeido: (perfil: PerfilLetterboxd, usuario: string | null, aviso: string | null) => void
   usuarioInicial?: string | null
+  /** Para añadir a otra persona del grupo: textos en tercera persona y sin título propio. */
+  deOtro?: boolean
 }
 
-export default function PruebaLector({ onLeido, usuarioInicial }: Props) {
+export default function PruebaLector({ onLeido, usuarioInicial, deOtro = false }: Props) {
   const [estado, setEstado] = useState<Estado>({ tipo: 'vacio' })
 
   async function leer(evento: FormEvent<HTMLFormElement>) {
@@ -65,17 +67,15 @@ export default function PruebaLector({ onLeido, usuarioInicial }: Props) {
     }
   }
 
-  return (
-    <section className="tarjeta" aria-labelledby="titulo-lector">
-      <h2 id="titulo-lector">Conecta tu Letterboxd</h2>
-      <p className="ayuda">
-        Con tu usuario basta para empezar. Si además subes tu ZIP, se tiene en cuenta todo lo que has visto. Se guarda
-        solo en este móvil.
-      </p>
-
+  const formulario = (
+    <>
       <form onSubmit={leer} className="formulario">
-        <label htmlFor="usuario">Tu usuario de Letterboxd</label>
-        <p className="ayuda" id="ayuda-usuario">El que sale en letterboxd.com/tu_usuario. Se leen tus últimas películas.</p>
+        <label htmlFor="usuario">{deOtro ? 'Su usuario de Letterboxd' : 'Tu usuario de Letterboxd'}</label>
+        <p className="ayuda" id="ayuda-usuario">
+          {deOtro
+            ? 'El que sale en letterboxd.com/su_usuario. Se leen sus últimas películas.'
+            : 'El que sale en letterboxd.com/tu_usuario. Se leen tus últimas películas.'}
+        </p>
         <input
           id="usuario"
           name="usuario"
@@ -90,16 +90,28 @@ export default function PruebaLector({ onLeido, usuarioInicial }: Props) {
 
         <label htmlFor="zip">ZIP de Letterboxd (opcional, para afinar)</label>
         <p className="ayuda" id="ayuda-zip">
-          En letterboxd.com: Settings, pestaña Data, Export your data. Se lee en tu móvil y no sale de él.
+          En letterboxd.com: Settings, pestaña Data, Export your data. Se lee en este móvil y no sale de él.
         </p>
         <input id="zip" name="zip" type="file" accept=".zip,application/zip" aria-describedby="ayuda-zip" />
 
         <button type="submit" disabled={estado.tipo === 'cargando'}>
-          {estado.tipo === 'cargando' ? 'Leyendo tu Letterboxd…' : 'Leer mi Letterboxd'}
+          {estado.tipo === 'cargando' ? 'Leyendo Letterboxd…' : deOtro ? 'Añadir al grupo' : 'Leer mi Letterboxd'}
         </button>
       </form>
 
       <div aria-live="polite">{estado.tipo === 'error' && <p className="error" role="alert">{estado.mensaje}</p>}</div>
+    </>
+  )
+
+  if (deOtro) return formulario
+  return (
+    <section className="tarjeta" aria-labelledby="titulo-lector">
+      <h2 id="titulo-lector">Conecta tu Letterboxd</h2>
+      <p className="ayuda">
+        Con tu usuario basta para empezar. Si además subes tu ZIP, se tiene en cuenta todo lo que has visto. Se guarda
+        solo en este móvil.
+      </p>
+      {formulario}
     </section>
   )
 }

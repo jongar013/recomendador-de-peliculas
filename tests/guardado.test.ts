@@ -2,6 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   borrarDatos, cargarDatos, completarTmdb, guardarDatos, nuevosDatos, pendientesDeTmdb, ponerAlDia, tmdbEnOrden,
+  type DatosGuardados,
 } from '../src/lib/guardado'
 import { estrellas, notaEnTexto } from '../src/components/MisVotadas'
 import type { PerfilLetterboxd } from '../src/lib/letterboxd'
@@ -68,7 +69,7 @@ describe('puesta al día', () => {
       pedidas.push(...peliculas.map((p) => p.titulo))
       return Response.json({ peliculas: peliculas.map(() => ficha(949)) })
     })
-    const d = await completarTmdb({ ...nuevosDatos(perfil, 'jon', null), tmdb: { 'memento|2000': ficha(77) } })
+    const d = await completarTmdb<DatosGuardados>({ ...nuevosDatos(perfil, 'jon', null), tmdb: { 'memento|2000': ficha(77) } })
     expect(pedidas).toEqual(['Heat'])
     expect(d.tmdb['heat|1995'].tmdbId).toBe(949)
   })

@@ -17,6 +17,12 @@ export default function PruebaRecomendar({ personas }: { personas: PersonaParaRe
   const [soloNuestras, setSoloNuestras] = useState(false)
   const hayPlataformas = personas.some((p) => (p.plataformas ?? []).length > 0)
   const enGrupo = personas.length > 1
+  const soloOtra = !enGrupo && personas[0]?.nombre !== 'Tú' ? personas[0]?.nombre : null
+  const textoInterruptor = enGrupo
+    ? 'Solo lo que podemos ver en nuestras plataformas'
+    : soloOtra
+      ? `Solo lo que ${soloOtra} puede ver en sus plataformas`
+      : 'Solo lo que puedo ver en mis plataformas'
 
   async function pedir() {
     setEstado({ tipo: 'cargando' })
@@ -43,8 +49,8 @@ export default function PruebaRecomendar({ personas }: { personas: PersonaParaRe
           onChange={(e) => setSoloNuestras(e.target.checked)}
         />
         <span>
-          {enGrupo ? 'Solo lo que podemos ver en nuestras plataformas' : 'Solo lo que puedo ver en mis plataformas'}
-          {!hayPlataformas && <span className="ayuda"> (marca antes tus plataformas)</span>}
+          {textoInterruptor}
+          {!hayPlataformas && <span className="ayuda"> (marca antes las plataformas)</span>}
         </span>
       </label>
       <button type="button" onClick={pedir} disabled={estado.tipo === 'cargando'}>
@@ -71,7 +77,7 @@ export default function PruebaRecomendar({ personas }: { personas: PersonaParaRe
                       {r.anio && ` (${r.anio})`}
                     </strong>
                     <p>{r.porque}</p>
-                    <DondeVer donde={r.donde} enLasVuestras={r.enLasVuestras} enGrupo={enGrupo} />
+                    <DondeVer donde={r.donde} enLasVuestras={r.enLasVuestras} enGrupo={enGrupo} de={soloOtra} />
                   </div>
                 </li>
               ))}

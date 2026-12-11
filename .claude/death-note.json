@@ -2,8 +2,8 @@
   "version": 1,
   "project": "Pelis de Barrio",
   "goal": "Una web que recomienda películas a partir de Letterboxd: para una persona sola o para un grupo de dos o más, juntando los Letterboxd de todos y proponiendo películas que encajen con los gustos del grupo y que nadie haya visto.",
-  "updated": "2026-12-12T00:20:00Z",
-  "next": "Modo grupo en la web (DN-7): añadir más personas con su Letterboxd y plataformas en el mismo móvil y pedir películas para todos.",
+  "updated": "2026-12-12T01:00:00Z",
+  "next": "Estilos de hoy (DN-15): que cada persona elija géneros o temas (terror, comedia, Navidad…) antes de recomendar; o el diseño definitivo de cine de barrio (DN-10).",
   "items": [
     {
       "id": "DN-1",
@@ -248,9 +248,9 @@
     {
       "id": "DN-7",
       "title": "Modo grupo: juntar los gustos de dos o más",
-      "status": "todo",
+      "status": "done",
       "phase": "Construcción",
-      "detail": "Funciona igual para 1, 2 o más personas. Quitar lo que ya ha visto cualquiera del grupo, premiar lo que encaja con todos, evitar lo que alguien odia (notas bajas) y explicar por qué la película le puede gustar al grupo. Con grupos grandes, que nadie quede siempre fuera. El motor ya admite de 1 a 8 personas con sus plataformas: falta la pantalla para añadirlas.",
+      "detail": "Hecho: en Recomendar, «¿Quién ve la peli hoy?» con tú y las personas guardadas en este móvil (hasta 8). Se marca quién está hoy, se añade a alguien con nombre y su Letterboxd (usuario o ZIP) y sus plataformas, y se le puede quitar con confirmación. Recomienda para los marcados: quita lo visto por cualquiera, reparte para que todos tengan algo suyo, te habla de tú y a los demás por su nombre, y junta las plataformas («En vuestras plataformas»). Al abrir, también se pone al día el RSS de cada persona. Probado con exportaciones de prueba (Ane y Leo), con dos y tres personas y sin ti.",
       "route": "opus",
       "skills": [
         {
@@ -259,12 +259,7 @@
           "why": "Explicación de por qué al grupo"
         }
       ],
-      "prompts": [
-        {
-          "label": "Construir",
-          "text": "Haz el modo grupo en la web: añadir varias personas (cada una con su usuario o su ZIP de Letterboxd), quitar personas, y pedir recomendaciones para todo el grupo con el motor que ya existe. Pruébalo con dos y con tres personas [DN-7]."
-        }
-      ],
+      "prompts": [],
       "comments": []
     },
     {
@@ -422,7 +417,7 @@
       "title": "Probarlo con Letterboxd reales",
       "status": "todo",
       "phase": "Calidad",
-      "detail": "Probar solo, con dos y con tres o más Letterboxd reales: que no recomiende nada ya visto, que el modo grupo y los estilos elegidos tengan sentido y que funcione bien en el móvil.",
+      "detail": "Probar con Letterboxd reales de 2 o 3 personas (hasta ahora el grupo se ha probado con exportaciones de prueba): que no recomiende nada ya visto, que reparta bien entre todos, que las plataformas cuadren y que funcione bien en el móvil.",
       "route": "sonnet",
       "skills": [
         {
@@ -439,7 +434,7 @@
       "prompts": [
         {
           "label": "Probar",
-          "text": "Arranca el recomendador y pruébalo con exportaciones reales de Letterboxd, solo, con dos y con tres personas, en móvil. Dime qué falla o qué recomendaciones no tienen sentido [DN-11]."
+          "text": "Vamos a probar el modo grupo con Letterboxd reales: te paso el usuario o el ZIP de otra persona. Revisa que no salga nada visto por nadie, que reparta bien y que las plataformas cuadren, y apunta lo que falle [DN-11]."
         }
       ],
       "comments": []

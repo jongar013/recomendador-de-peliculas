@@ -1,5 +1,6 @@
-// Une las pantallas: conectar Letterboxd y, una vez guardado en el móvil, las pestañas Mis votadas, Recomendar y
-// Mi Letterboxd. Al abrir la web se pone al día con el RSS y se buscan en TMDB solo las películas nuevas.
+// Une las pantallas: conectar Letterboxd y, una vez guardado en el móvil, las pestañas Mis votadas, Recomendar (con el
+// grupo), Dónde ver y Mi Letterboxd. Al abrir se pone al día con el RSS (tuyo y del grupo) y se buscan en TMDB solo
+// las películas nuevas. Los cambios se guardan sobre lo último guardado, para no pisar lo que se toque mientras tanto.
 import { useEffect, useRef, useState } from 'react'
 import PruebaLector from './components/PruebaLector'
 import PruebaTmdb from './components/PruebaTmdb'
@@ -7,18 +8,19 @@ import PruebaRecomendar from './components/PruebaRecomendar'
 import MisVotadas from './components/MisVotadas'
 import MisPlataformas from './components/MisPlataformas'
 import BuscadorDondeVer from './components/BuscadorDondeVer'
+import Grupo from './components/Grupo'
 import type { PerfilLetterboxd } from './lib/letterboxd'
-import { personaParaRecomendar } from './lib/recomendador'
+import { personasDeHoy } from './lib/recomendador'
 import {
-  borrarDatos, cargarDatos, completarTmdb, guardarDatos, nuevosDatos, pendientesDeTmdb, ponerAlDia, tmdbEnOrden,
-  type DatosGuardados,
+  YO, borrarDatos, cargarDatos, completarTmdb, guardarDatos, nuevoInvitado, nuevosDatos, pendientesDeTmdb, ponerAlDia,
+  type DatosGuardados, type Invitado,
 } from './lib/guardado'
 
 type Pestana = 'votadas' | 'recomendar' | 'donde' | 'cuenta'
 type Proceso =
   | { tipo: 'libre' }
   | { tipo: 'rss' }
-  | { tipo: 'tmdb'; hechas: number; total: number }
+  | { tipo: 'tmdb'; hechas: number; total: number; quien: string | null }
   | { tipo: 'aviso'; texto: string }
   | { tipo: 'error'; texto: string }
 
@@ -42,18 +44,45 @@ export default function App() {
     guardarDatos(d)
     setDatos(d)
   }
+  /** Cambia lo guardado partiendo de lo último que hay (no de una copia vieja). */
+  const actualizar = (cambio: (d: DatosGuardados) => DatosGuardados) =>
+    setDatos((antes) => {
+      if (!antes) return antes
+      const despues = cambio(antes)
+      guardarDatos(despues)
+      return despues
+    })
 
-  /** Busca en TMDB lo que falte, enseñando el avance, y guarda. */
+  /** Busca en TMDB lo que te falte, enseñando el avance, y guarda tu historial. */
   async function completar(d: DatosGuardados, avisoFinal: string | null) {
+    const tuyo = (x: DatosGuardados) => (antes: DatosGuardados) => ({ ...antes, perfil: x.perfil, tmdb: x.tmdb, actualizado: x.actualizado })
     try {
       const total = pendientesDeTmdb(d).length
-      if (total > 0) setProceso({ tipo: 'tmdb', hechas: 0, total })
-      const completos = await completarTmdb(d, (hechas) => setProceso({ tipo: 'tmdb', hechas, total }))
-      guardar(completos)
+      if (total > 0) setProceso({ tipo: 'tmdb', hechas: 0, total, quien: null })
+      const completos = await completarTmdb(d, (hechas) => setProceso({ tipo: 'tmdb', hechas, total, quien: null }))
+      actualizar(tuyo(completos))
       setProceso(avisoFinal ? { tipo: 'aviso', texto: avisoFinal } : { tipo: 'libre' })
     } catch (e) {
-      guardar(d)
+      actualizar(tuyo(d))
       setProceso({ tipo: 'error', texto: `No se han podido buscar los pósters en TMDB: ${(e as Error).message}` })
+    }
+  }
+
+  /** Lo mismo para una persona del grupo. */
+  async function completarInvitado(inv: Invitado) {
+    const suyo = (x: Invitado) => (antes: DatosGuardados) => ({
+      ...antes,
+      grupo: (antes.grupo ?? []).map((g) => (g.id === x.id ? { ...g, perfil: x.perfil, tmdb: x.tmdb, actualizado: x.actualizado } : g)),
+    })
+    try {
+      const total = pendientesDeTmdb(inv).length
+      if (total > 0) setProceso({ tipo: 'tmdb', hechas: 0, total, quien: inv.nombre })
+      const completo = await completarTmdb(inv, (hechas) => setProceso({ tipo: 'tmdb', hechas, total, quien: inv.nombre }))
+      actualizar(suyo(completo))
+      setProceso({ tipo: 'libre' })
+    } catch (e) {
+      actualizar(suyo(inv))
+      setProceso({ tipo: 'error', texto: `No se han podido buscar las películas de ${inv.nombre} en TMDB: ${(e as Error).message}` })
     }
   }
 
@@ -75,6 +104,14 @@ export default function App() {
         }
       }
       await completar(d, aviso)
+      // Después, el grupo: cada persona con usuario se pone al día con su RSS.
+      for (const inv of d.grupo ?? []) {
+        try {
+          await completarInvitado((await ponerAlDia(inv)).datos)
+        } catch {
+          // Si su RSS falla, se queda con lo último guardado.
+        }
+      }
     })()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -85,6 +122,12 @@ export default function App() {
     guardar(d)
     setPestana('votadas')
     void completar(d, aviso)
+  }
+
+  function anadirInvitado(nombre: string, perfil: PerfilLetterboxd, usuario: string | null) {
+    const inv = nuevoInvitado(nombre, perfil, usuario)
+    actualizar((antes) => ({ ...antes, grupo: [...(antes.grupo ?? []), inv], activos: [...(antes.activos ?? [YO]), inv.id] }))
+    void completarInvitado(inv)
   }
 
   function borrar() {
@@ -125,7 +168,8 @@ export default function App() {
             {proceso.tipo === 'rss' && <p className="ayuda">Poniéndote al día con tu Letterboxd…</p>}
             {proceso.tipo === 'tmdb' && (
               <p className="ayuda">
-                Buscando tus películas en TMDB: {proceso.hechas} de {proceso.total}
+                Buscando {proceso.quien ? `las películas de ${proceso.quien}` : 'tus películas'} en TMDB: {proceso.hechas} de{' '}
+                {proceso.total}
               </p>
             )}
             {proceso.tipo === 'aviso' && <p className="ayuda">{proceso.texto}</p>}
@@ -150,9 +194,10 @@ export default function App() {
                   </summary>
                   <MisPlataformas elegidas={datos.plataformas ?? []} onCambiar={(plataformas) => guardar({ ...datos, plataformas })} />
                 </details>
-                <PruebaRecomendar
-                  personas={[personaParaRecomendar('Tú', datos.perfil, tmdbEnOrden(datos), datos.plataformas ?? [])]}
-                />
+                <Grupo datos={datos} onCambiar={guardar} onAnadir={anadirInvitado} />
+                {personasDeHoy(datos).length > 0 && (
+                  <PruebaRecomendar key={(datos.activos ?? [YO]).join()} personas={personasDeHoy(datos)} />
+                )}
               </>
             ))}
 
@@ -199,3 +244,4 @@ export default function App() {
     </main>
   )
 }
+

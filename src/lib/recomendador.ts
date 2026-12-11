@@ -1,6 +1,7 @@
 // Prepara los gustos de una persona para pedir recomendaciones: favoritas, las que puntuó bajo y todo lo que ha visto.
 import type { PerfilLetterboxd } from './letterboxd'
 import type { PeliTmdb } from './api'
+import { YO, tmdbEnOrden, type DatosGuardados } from './guardado'
 
 export interface PeliPersona {
   tmdbId: number
@@ -47,4 +48,14 @@ export function personaParaRecomendar(
     .map(comoPeli)
 
   return { nombre, favoritas, flojas, vistas: emparejadas.map(({ r }) => r.tmdbId!), plataformas }
+}
+
+/** Las personas marcadas para hoy (tú y/o las del grupo), listas para pedir recomendaciones. */
+export function personasDeHoy(datos: DatosGuardados): PersonaParaRecomendar[] {
+  const activos = datos.activos ?? [YO]
+  const yo = activos.includes(YO) ? [personaParaRecomendar('Tú', datos.perfil, tmdbEnOrden(datos), datos.plataformas ?? [])] : []
+  const otros = (datos.grupo ?? [])
+    .filter((g) => activos.includes(g.id))
+    .map((g) => personaParaRecomendar(g.nombre, g.perfil, tmdbEnOrden(g), g.plataformas ?? []))
+  return [...yo, ...otros]
 }

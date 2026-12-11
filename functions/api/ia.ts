@@ -48,6 +48,8 @@ Elige las mejores para ellos y escribe por qué, siguiendo estas reglas:
 - El porqué va en español natural, en una o dos frases y como mucho 30 palabras. Nombra a la persona o personas
   y una película concreta suya que lo justifique (por ejemplo: «A Ana le encantó Memento y esta juega igual con el tiempo»).
   Habla de la película, no del algoritmo.
+- Si en el grupo hay alguien llamado «Tú», es quien usa el móvil: a esa persona háblale de tú («te gustó…»), y a las
+  demás por su nombre (por ejemplo: «Te encantó Memento y a Ane le gustó Amélie: esta junta las dos cosas»).
 - Si es una sola persona, háblale de tú y no digas su nombre (por ejemplo: «Te encantó Memento y esta juega igual con el tiempo»).
 - Tono de amigo que recomienda, no de anuncio: nada de «obra maestra», «imprescindible», «brillante», «magistral»,
   «insuperable», «perfecta» ni «fascinante». Di algo concreto de la película: de qué va, cómo se cuenta o qué se siente.`

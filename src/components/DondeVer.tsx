@@ -8,11 +8,13 @@ interface Props {
   enGrupo?: boolean
   /** true: enseña todas las opciones aunque esté en tus plataformas (buscador). false: corto (recomendaciones). */
   completo?: boolean
+  /** Si las plataformas son de otra persona (no tú): su nombre. */
+  de?: string | null
 }
 
 const nombres = (lista: Plataforma[]) => lista.map((p) => p.nombre).join(', ')
 
-export default function DondeVer({ donde, enLasVuestras, enGrupo = false, completo = false }: Props) {
+export default function DondeVer({ donde, enLasVuestras, enGrupo = false, completo = false, de = null }: Props) {
   const suscripcion = donde.incluida.filter((p) => !p.canal)
   const canales = donde.incluida.filter((p) => p.canal)
   const deAlquiler = [...donde.alquiler, ...donde.compra].filter((p, i, todas) => todas.findIndex((q) => q.nombre === p.nombre) === i)
@@ -22,7 +24,8 @@ export default function DondeVer({ donde, enLasVuestras, enGrupo = false, comple
     <div className="donde">
       {enLasVuestras.length > 0 && (
         <p className="en-las-vuestras">
-          {enGrupo ? 'En vuestras plataformas' : 'En tus plataformas'}: <strong>{enLasVuestras.join(', ')}</strong>
+          {enGrupo ? 'En vuestras plataformas' : de ? `En las plataformas de ${de}` : 'En tus plataformas'}:{' '}
+          <strong>{enLasVuestras.join(', ')}</strong>
         </p>
       )}
       {nada ? (
