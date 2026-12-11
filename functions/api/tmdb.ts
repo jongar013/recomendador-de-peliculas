@@ -1,6 +1,6 @@
 // Empareja las películas de Letterboxd con TMDB: id, tipo (película o serie), título (en inglés, como Letterboxd), año, póster y géneros.
 // Usa el id de TMDB si el RSS lo trae; si no, busca por título y año, y si no hay película prueba con series (miniseries).
-const API = 'https://api.themoviedb.org/3'
+import { consultarTmdb, TokenNoValido } from './consultaTmdb'
 // Cloudflare (plan gratis) permite 50 llamadas externas por petición y cada película gasta hasta 3:
 // por eso la web manda tandas de 12 (36 llamadas, con margen para reintentos).
 const MAX_POR_PETICION = 12
@@ -35,7 +35,6 @@ interface Resultado {
   genres?: { id: number }[]
 }
 
-class TokenNoValido extends Error {}
 
 export async function emparejarConTmdb(request: Request, token: string | undefined): Promise<Response> {
   if (!token) {
@@ -113,24 +112,8 @@ function convertir(r: Resultado, tipo: 'pelicula' | 'serie', exacta: boolean): P
 }
 
 async function pedir(ruta: string, parametros: Record<string, string>, token: string): Promise<Resultado | null> {
-  // TMDB da dos credenciales con el mismo acceso: el token largo (va en la cabecera) y la clave corta (va en la URL).
-  const esTokenLargo = token.startsWith('eyJ')
-  const url = new URL(API + ruta)
   // En inglés, porque Letterboxd guarda los títulos en inglés: así coinciden (The Platform = El hoyo).
-  url.search = new URLSearchParams({ language: 'en-US', ...parametros, ...(esTokenLargo ? {} : { api_key: token }) }).toString()
-  const cabeceras: Record<string, string> = { Accept: 'application/json' }
-  if (esTokenLargo) cabeceras.Authorization = `Bearer ${token}`
-  let respuesta = await fetch(url, { headers: cabeceras })
-  if (respuesta.status === 429) {
-    // TMDB frena si van muchas consultas seguidas: espera lo que pide (máx. 3 s) y reintenta una vez.
-    const espera = Math.min(Number(respuesta.headers.get('Retry-After')) || 1, 3)
-    await new Promise((r) => setTimeout(r, espera * 1000))
-    respuesta = await fetch(url, { headers: cabeceras })
-  }
-  if (respuesta.status === 401) throw new TokenNoValido()
-  if (respuesta.status === 404) return null
-  if (!respuesta.ok) throw new Error(`TMDB ${respuesta.status}`)
-  return (await respuesta.json()) as Resultado
+  return consultarTmdb<Resultado>(ruta, { language: 'en-US', ...parametros }, token)
 }
 
 function esPedida(p: unknown): p is PeliPedida {

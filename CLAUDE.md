@@ -20,13 +20,14 @@ pelis-de-barrio/
 ├── .claude/              # Death Note, skills del proyecto y launch.json
 ├── src/
 │   ├── components/       # PruebaLector (conectar Letterboxd), PruebaTmdb (resumen de Mi Letterboxd),
-│   │                     # PruebaRecomendar y MisVotadas. App.tsx: pestañas y puesta al día al abrir
+│   │                     # PruebaRecomendar, MisVotadas, MisPlataformas y DondeVer. App.tsx: pestañas y puesta al día
 │   ├── lib/              # letterboxd.ts (lector ZIP + RSS), api.ts (llamadas al servidor), recomendador.ts (gustos),
 │   │                     # guardado.ts (datos en el navegador y puesta al día con el RSS)
 │   ├── App.tsx · main.tsx · styles.css (tokens de DESIGN.md)
 ├── functions/            # servidor: index.ts reparte /api; api/rss.ts, api/tmdb.ts (emparejar),
 │                         # api/recomendar.ts (candidatos de TMDB), api/ia.ts (instrucciones y validación comunes),
-│                         # api/gemini.ts (IA gratis, la que se usa) y api/claude.ts (alternativa de pago)
+│                         # api/gemini.ts (IA gratis, la que se usa), api/claude.ts (alternativa de pago),
+│                         # api/plataformas.ts (lista de España y dónde ver) y api/consultaTmdb.ts (llamada común a TMDB)
 │   └── worker-configuration.d.ts  # tipos generados con `npm run tipos-cloudflare` (no editar)
 ├── tests/                # pruebas del lector (con la exportación real si está) y de TMDB (simulado)
 ├── wrangler.jsonc        # ajustes de Cloudflare
@@ -36,7 +37,9 @@ pelis-de-barrio/
 - El ZIP de Letterboxd se lee en el navegador; al servidor solo llegan peticiones con títulos o el usuario.
 - Rutas del servidor: `GET /api/rss?usuario=<usuario>` y `POST /api/tmdb/emparejar` (máx. 12 películas por
   petición, por el límite de llamadas de Cloudflare; la web manda tandas) y `POST /api/recomendar`
-  (1-8 personas con favoritas, flojas y vistas; `excluir` para «otras 10»). Las pruebas no cargan Cloudflare.
+  (1-8 personas con favoritas, flojas, vistas y plataformas; `excluir` para «otras 10»; `soloNuestrasPlataformas`)
+  y `GET /api/plataformas`. Límite de Cloudflare gratis: 50 llamadas externas por petición (recomendar usa 12 + 30
+  + 1-2). Las pruebas no cargan Cloudflare.
 - Qué hace la app: [SPEC.md](SPEC.md). Dirección visual: [DESIGN.md](DESIGN.md) (cine de barrio clásico).
 - [PRODUCT.md](PRODUCT.md): ficha del producto que usa la skill impeccable al diseñar.
 
@@ -69,6 +72,8 @@ pelis-de-barrio/
 - Sin Docker: web en Cloudflare Workers con archivos estáticos y sin base de datos propia; Docker solo complicaría.
 - Los grupos pueden ser de 1, 2 o más personas: la lógica se piensa para N desde el principio.
 - TMDB se consulta en inglés (los títulos de Letterboxd están en inglés); acepta token largo o clave corta.
+- Plataformas: datos de JustWatch vía TMDB para España; sin precios. En la lista para marcar no salen tiendas de
+  alquiler; las habituales en España van primero (lista HABITUALES en api/plataformas.ts).
 - Estilos: cada persona elige géneros y temas de película (terror, comedia, Navidad…); géneros de TMDB y
   temas por palabras clave de TMDB.
 - Grupo en el mismo móvil, sin cuentas ni datos en el servidor; después llegarán el enlace de invitación (DN-17)
@@ -87,5 +92,5 @@ Hecho: arranque, decisiones, esqueleto de la web (DN-9) y lector de Letterboxd Z
 Decidido también: el grupo usa el mismo móvil (enlace de invitación más adelante, DN-17).
 Hecho también: modo rápido (DN-19) y emparejado con TMDB (DN-5): 218/218 de jongar01 con título exacto.
 Motor de recomendaciones hecho y probado con IA (DN-6): Gemini Flash-Lite gratis, 3-4 s por búsqueda.
-Hecho también: Mis votadas con filtros (DN-23) y guardado en el móvil (DN-24). Pestañas: Mis votadas, Recomendar
-y Mi Letterboxd. Siguiente: plataformas (DN-21), dónde ver (DN-22), modo grupo (DN-7) y diseño (DN-10).
+Hecho también: Mis votadas con filtros (DN-23), guardado en el móvil (DN-24) y Mis plataformas con dónde ver cada
+recomendación (DN-21). Siguiente: buscador «Dónde ver» (DN-22), modo grupo (DN-7) y diseño (DN-10).

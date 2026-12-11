@@ -14,13 +14,19 @@ export interface PersonaParaRecomendar {
   favoritas: PeliPersona[]
   flojas: PeliPersona[]
   vistas: number[]
+  plataformas?: string[]
 }
 
 const MAX_FAVORITAS = 20
 const MAX_FLOJAS = 10
 
 /** `resultados` va en el mismo orden que `perfil.vistas` (es lo que devuelve emparejarConTmdb). */
-export function personaParaRecomendar(nombre: string, perfil: PerfilLetterboxd, resultados: PeliTmdb[]): PersonaParaRecomendar {
+export function personaParaRecomendar(
+  nombre: string,
+  perfil: PerfilLetterboxd,
+  resultados: PeliTmdb[],
+  plataformas: string[] = [],
+): PersonaParaRecomendar {
   const emparejadas = perfil.vistas
     .map((p, i) => ({ p, r: resultados[i], orden: i }))
     .filter(({ r }) => r?.tmdbId !== null && r?.tmdbId !== undefined)
@@ -40,5 +46,5 @@ export function personaParaRecomendar(nombre: string, perfil: PerfilLetterboxd, 
     .slice(0, MAX_FLOJAS)
     .map(comoPeli)
 
-  return { nombre, favoritas, flojas, vistas: emparejadas.map(({ r }) => r.tmdbId!) }
+  return { nombre, favoritas, flojas, vistas: emparejadas.map(({ r }) => r.tmdbId!), plataformas }
 }

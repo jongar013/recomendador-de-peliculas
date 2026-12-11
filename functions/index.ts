@@ -2,6 +2,7 @@
 import { leerRssLetterboxd } from './api/rss'
 import { emparejarConTmdb } from './api/tmdb'
 import { recomendar } from './api/recomendar'
+import { listaPlataformas } from './api/plataformas'
 
 interface Claves {
   TMDB_TOKEN?: string
@@ -18,6 +19,9 @@ export default {
     }
     if (url.pathname === '/api/tmdb/emparejar' && request.method === 'POST') {
       return emparejarConTmdb(request, env.TMDB_TOKEN)
+    }
+    if (url.pathname === '/api/plataformas' && request.method === 'GET') {
+      return listaPlataformas(env.TMDB_TOKEN)
     }
     if (url.pathname === '/api/recomendar' && request.method === 'POST') {
       return recomendar(request, { tmdb: env.TMDB_TOKEN, gemini: env.GEMINI_API_KEY, anthropic: env.ANTHROPIC_API_KEY })

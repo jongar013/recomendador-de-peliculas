@@ -133,6 +133,14 @@ describe('recomendar con Gemini (gratis)', () => {
     expect(cuerpo.generationConfig.responseMimeType).toBe('application/json')
   })
 
+  it('si Gemini tiene mucha demanda (503), reintenta una vez', async () => {
+    let veces = 0
+    simular(undefined, () => (++veces === 1 ? { estado: 503 } : { recomendaciones: [{ id: 102, porque: 'Te gustó Memento.' }] }))
+    const r = await (await pedir([ana], { tmdb: 'eyJx', gemini: 'clave-gemini' })).json()
+    expect(veces).toBe(2)
+    expect(r.conIa).toBe(true)
+  })
+
   it('si se acaba el límite gratis (429), recomienda igualmente sin IA', async () => {
     simular(undefined, () => ({ estado: 429 }))
     const r = await (await pedir([ana], { tmdb: 'eyJx', gemini: 'clave-gemini' })).json()

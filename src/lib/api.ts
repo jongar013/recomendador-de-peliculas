@@ -56,6 +56,22 @@ export async function emparejarConTmdb(
   return resultados.flat()
 }
 
+export interface Plataforma {
+  id: number
+  nombre: string
+  logo: string | null
+  /** Canal de pago extra dentro de otra plataforma. */
+  canal: boolean
+}
+
+export interface Disponibilidad {
+  enlace: string | null
+  incluida: Plataforma[]
+  gratis: Plataforma[]
+  alquiler: Plataforma[]
+  compra: Plataforma[]
+}
+
 export interface Recomendacion {
   tmdbId: number
   titulo: string
@@ -64,23 +80,34 @@ export interface Recomendacion {
   generos: number[]
   porque: string
   paraQuien: string[]
+  donde: Disponibilidad
+  enLasVuestras: string[]
+}
+
+/** Lista de plataformas de España para marcar las tuyas (sin tiendas de alquiler o compra). */
+export async function pedirPlataformas(): Promise<Plataforma[]> {
+  const respuesta = await fetch('/api/plataformas')
+  if (!respuesta.ok) throw new Error(await mensajeDeError(respuesta, 'No se ha podido cargar la lista de plataformas.'))
+  return ((await respuesta.json()) as { plataformas: Plataforma[] }).plataformas
 }
 
 /** Pide al servidor 10 películas para el grupo. `excluir`: ids ya enseñados, para «otras 10». */
 export async function pedirRecomendaciones(
   personas: PersonaParaRecomendar[],
   excluir: number[] = [],
+  soloNuestrasPlataformas = false,
 ): Promise<{ recomendaciones: Recomendacion[]; conIa: boolean }> {
   const respuesta = await fetch('/api/recomendar', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ personas, excluir }),
+    body: JSON.stringify({ personas, excluir, soloNuestrasPlataformas }),
   })
   if (!respuesta.ok) throw new Error(await mensajeDeError(respuesta, 'No se han podido preparar las recomendaciones.'))
   return respuesta.json()
 }
 
 export const urlPoster = (ruta: string) => `https://image.tmdb.org/t/p/w185${ruta}`
+export const urlLogo = (ruta: string) => `https://image.tmdb.org/t/p/w92${ruta}`
 
 async function mensajeDeError(respuesta: Response, porDefecto: string): Promise<string> {
   const cuerpo = (await respuesta.json().catch(() => null)) as { error?: string } | null

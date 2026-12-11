@@ -13,6 +13,8 @@ export interface Persona {
   favoritas: PeliPersona[]
   flojas: PeliPersona[]
   vistas: number[]
+  /** Nombres de las plataformas que tiene (opcional). */
+  plataformas?: string[]
 }
 
 export interface Candidato {

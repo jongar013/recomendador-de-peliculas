@@ -5,6 +5,7 @@ import PruebaLector from './components/PruebaLector'
 import PruebaTmdb from './components/PruebaTmdb'
 import PruebaRecomendar from './components/PruebaRecomendar'
 import MisVotadas from './components/MisVotadas'
+import MisPlataformas from './components/MisPlataformas'
 import type { PerfilLetterboxd } from './lib/letterboxd'
 import { personaParaRecomendar } from './lib/recomendador'
 import {
@@ -31,6 +32,8 @@ export default function App() {
   const [pestana, setPestana] = useState<Pestana>('votadas')
   const [proceso, setProceso] = useState<Proceso>({ tipo: 'libre' })
   const [confirmarBorrado, setConfirmarBorrado] = useState(false)
+  // El panel de plataformas empieza abierto si aún no hay ninguna marcada, y luego lo abre o cierra la persona.
+  const [plataformasAbiertas, setPlataformasAbiertas] = useState(() => (cargarDatos()?.plataformas ?? []).length === 0)
   const yaPuesto = useRef(false)
 
   const guardar = (d: DatosGuardados) => {
@@ -133,7 +136,22 @@ export default function App() {
             (ocupado ? (
               <p className="ayuda">Espera un momento: estamos terminando de leer tus películas.</p>
             ) : (
-              <PruebaRecomendar personas={[personaParaRecomendar('Tú', datos.perfil, tmdbEnOrden(datos))]} />
+              <>
+                <details
+                  className="tus-plataformas"
+                  open={plataformasAbiertas}
+                  onToggle={(e) => setPlataformasAbiertas(e.currentTarget.open)}
+                >
+                  <summary>
+                    Tus plataformas
+                    {(datos.plataformas ?? []).length > 0 ? `: ${datos.plataformas!.join(', ')}` : ' (sin marcar)'}
+                  </summary>
+                  <MisPlataformas elegidas={datos.plataformas ?? []} onCambiar={(plataformas) => guardar({ ...datos, plataformas })} />
+                </details>
+                <PruebaRecomendar
+                  personas={[personaParaRecomendar('Tú', datos.perfil, tmdbEnOrden(datos), datos.plataformas ?? [])]}
+                />
+              </>
             ))}
 
           {pestana === 'cuenta' && (
@@ -169,6 +187,9 @@ export default function App() {
         <p>
           Datos y pósters de películas: <a href="https://www.themoviedb.org/">TMDB</a>. Este producto usa la API de TMDB,
           pero TMDB no lo respalda ni lo certifica.
+        </p>
+        <p>
+          Plataformas donde ver cada película: <a href="https://www.justwatch.com/es">JustWatch</a>.
         </p>
       </footer>
     </main>

@@ -2,8 +2,8 @@
   "version": 1,
   "project": "Pelis de Barrio",
   "goal": "Una web que recomienda películas a partir de Letterboxd: para una persona sola o para un grupo de dos o más, juntando los Letterboxd de todos y proponiendo películas que encajen con los gustos del grupo y que nadie haya visto.",
-  "updated": "2026-12-11T22:50:00Z",
-  "next": "Mis plataformas (DN-21): que cada persona marque las suyas y las recomendaciones digan dónde ver cada película.",
+  "updated": "2026-12-11T23:40:00Z",
+  "next": "Dónde ver (DN-22): buscador por título que enseñe en qué plataformas está cada película; ya está hecha la parte de clasificar las plataformas.",
   "items": [
     {
       "id": "DN-1",
@@ -447,9 +447,9 @@
     {
       "id": "DN-21",
       "title": "Mis plataformas: cada persona marca las que tiene",
-      "status": "todo",
+      "status": "done",
       "phase": "Construcción",
-      "detail": "Lista de plataformas de España sacada de TMDB (Netflix, Prime Video, Disney+, HBO Max, Movistar Plus+, Filmin, SkyShowtime…), juntando variantes como «con anuncios». Cada persona marca las suyas. En las recomendaciones se puede elegir «solo lo que podemos ver con nuestras plataformas» o ver todo, y cada película dice en cuál de las vuestras está.",
+      "detail": "Hecho: en Recomendar, «Tus plataformas» con las de España (las habituales primero: Netflix, Prime Video, Disney+, HBO Max, Movistar Plus+, Filmin…; «Ver todas» para el resto; sin tiendas de alquiler; variantes con anuncios juntas), con logo, guardadas en el móvil. Cada recomendación dice si está en tus plataformas o, si no, dónde está incluida, gratis, en canal de pago extra o de alquiler/compra, con enlace a todas las opciones. Interruptor «Solo lo que puedo ver en mis plataformas». Probado con Netflix y Prime Video: las 10 en ellas. Cita a JustWatch en el pie.",
       "route": "opus",
       "skills": [
         {
@@ -468,12 +468,7 @@
           "why": "Logos y lista sin aspecto genérico"
         }
       ],
-      "prompts": [
-        {
-          "label": "Construir",
-          "text": "Haz el paso DN-21: lista de plataformas de España desde TMDB (agrupando variantes con anuncios), que cada persona marque las suyas, y que las recomendaciones digan en cuáles de las del grupo está cada película, con la opción de ver solo esas [DN-21]."
-        }
-      ],
+      "prompts": [],
       "comments": []
     },
     {
@@ -481,7 +476,7 @@
       "title": "Dónde ver: buscar una película y ver sus plataformas",
       "status": "todo",
       "phase": "Construcción",
-      "detail": "Buscador por título: al elegir una película sale en qué plataformas de España está y cómo: incluida en la suscripción, gratis con anuncios, en un canal de pago extra dentro de otra plataforma, de alquiler o de compra. TMDB no da precios, así que se dice el tipo de pago y se enlaza a JustWatch, que hay que citar. Lo mismo en cada recomendación.",
+      "detail": "Buscador por título: al elegir una película sale en qué plataformas de España está y cómo: incluida en la suscripción, gratis con anuncios, en un canal de pago extra dentro de otra plataforma, de alquiler o de compra. TMDB no da precios, así que se dice el tipo de pago y se enlaza a JustWatch, que hay que citar. Lo mismo en cada recomendación. Ya existe el componente DondeVer (src/components/DondeVer.tsx) y disponibilidad() en el servidor: falta el buscador por título y su ruta.",
       "route": "sonnet",
       "skills": [
         {

@@ -14,7 +14,7 @@ interface RespuestaGemini {
 export async function elegirConGemini(apiKey: string, personas: Persona[], candidatos: Candidato[], cuantas: number): Promise<Elegida[]> {
   const total = Math.min(cuantas, candidatos.length)
 
-  const respuesta = await fetch(URL_GEMINI, {
+  const peticion = {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
     body: JSON.stringify({
@@ -25,7 +25,13 @@ export async function elegirConGemini(apiKey: string, personas: Persona[], candi
         responseJsonSchema: ESQUEMA,
       },
     }),
-  })
+  }
+  let respuesta = await fetch(URL_GEMINI, peticion)
+  if (respuesta.status === 503 || respuesta.status === 500) {
+    // «Mucha demanda» suele ser pasajero: un segundo de espera y un reintento.
+    await new Promise((r) => setTimeout(r, 1000))
+    respuesta = await fetch(URL_GEMINI, peticion)
+  }
 
   if (respuesta.status === 429) throw new Error('Gemini: se ha llegado al límite gratuito de consultas por ahora')
   if (!respuesta.ok) throw new Error(`Gemini ${respuesta.status}: ${(await respuesta.text()).slice(0, 300)}`)

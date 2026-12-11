@@ -13,6 +13,8 @@ export interface DatosGuardados {
   tmdb: Record<string, PeliTmdb>
   /** Fecha de la última puesta al día (ISO). */
   actualizado: string
+  /** Nombres de las plataformas que tienes (DN-21). */
+  plataformas?: string[]
 }
 
 export function cargarDatos(): DatosGuardados | null {
@@ -43,8 +45,11 @@ export function borrarDatos(): void {
 }
 
 export function nuevosDatos(perfil: PerfilLetterboxd, usuario: string | null, anteriores: DatosGuardados | null): DatosGuardados {
-  // Se conserva lo ya emparejado con TMDB para no volver a buscarlo.
-  return { version: 1, usuario, perfil, tmdb: anteriores?.tmdb ?? {}, actualizado: new Date().toISOString() }
+  // Se conserva lo ya emparejado con TMDB (para no volver a buscarlo) y las plataformas marcadas.
+  return {
+    version: 1, usuario, perfil, tmdb: anteriores?.tmdb ?? {}, actualizado: new Date().toISOString(),
+    plataformas: anteriores?.plataformas ?? [],
+  }
 }
 
 /** Fichas de TMDB en el mismo orden que perfil.vistas (lo que espera personaParaRecomendar). */

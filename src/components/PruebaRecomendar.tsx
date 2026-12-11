@@ -1,7 +1,9 @@
-// Prueba de las recomendaciones: pide 10 películas para la persona y enseña cada una con su porqué. «Otras 10» no repite.
+// Recomendaciones: pide 10 películas para la persona o el grupo y enseña cada una con su porqué y dónde verla.
+// «Otras 10» no repite. Con plataformas marcadas se puede pedir solo lo que se puede ver en ellas.
 import { useState } from 'react'
 import { pedirRecomendaciones, urlPoster, type Recomendacion } from '../lib/api'
 import type { PersonaParaRecomendar } from '../lib/recomendador'
+import DondeVer from './DondeVer'
 
 type Estado =
   | { tipo: 'vacio' }
@@ -12,11 +14,14 @@ type Estado =
 export default function PruebaRecomendar({ personas }: { personas: PersonaParaRecomendar[] }) {
   const [estado, setEstado] = useState<Estado>({ tipo: 'vacio' })
   const [yaVistas, setYaVistas] = useState<number[]>([])
+  const [soloNuestras, setSoloNuestras] = useState(false)
+  const hayPlataformas = personas.some((p) => (p.plataformas ?? []).length > 0)
+  const enGrupo = personas.length > 1
 
   async function pedir() {
     setEstado({ tipo: 'cargando' })
     try {
-      const { recomendaciones, conIa } = await pedirRecomendaciones(personas, yaVistas)
+      const { recomendaciones, conIa } = await pedirRecomendaciones(personas, yaVistas, soloNuestras && hayPlataformas)
       setYaVistas((antes) => [...antes, ...recomendaciones.map((r) => r.tmdbId)])
       setEstado({ tipo: 'hecho', recomendaciones, conIa })
     } catch (e) {
@@ -30,6 +35,18 @@ export default function PruebaRecomendar({ personas }: { personas: PersonaParaRe
   return (
     <div className="bloque-tmdb">
       <h3>Recomendaciones</h3>
+      <label className="interruptor">
+        <input
+          type="checkbox"
+          checked={soloNuestras && hayPlataformas}
+          disabled={!hayPlataformas}
+          onChange={(e) => setSoloNuestras(e.target.checked)}
+        />
+        <span>
+          {enGrupo ? 'Solo lo que podemos ver en nuestras plataformas' : 'Solo lo que puedo ver en mis plataformas'}
+          {!hayPlataformas && <span className="ayuda"> (marca antes tus plataformas)</span>}
+        </span>
+      </label>
       <button type="button" onClick={pedir} disabled={estado.tipo === 'cargando'}>
         {texto}
       </button>
@@ -38,7 +55,7 @@ export default function PruebaRecomendar({ personas }: { personas: PersonaParaRe
         {estado.tipo === 'hecho' && (
           <>
             {!estado.conIa && (
-              <p className="aviso">Elegidas sin IA (falta la clave de la IA o se ha llegado al límite gratis de hoy), así que el porqué es más sencillo.</p>
+              <p className="aviso">Esta vez elegidas sin IA (la IA no ha respondido o se ha llegado al límite gratis de hoy), así que el porqué es más sencillo.</p>
             )}
             <ol className="recomendaciones">
               {estado.recomendaciones.map((r) => (
@@ -54,6 +71,7 @@ export default function PruebaRecomendar({ personas }: { personas: PersonaParaRe
                       {r.anio && ` (${r.anio})`}
                     </strong>
                     <p>{r.porque}</p>
+                    <DondeVer donde={r.donde} enLasVuestras={r.enLasVuestras} enGrupo={enGrupo} />
                   </div>
                 </li>
               ))}

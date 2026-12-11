@@ -101,7 +101,6 @@ button:disabled { opacity: 0.7; }
 .error { color: var(--error); font-weight: 600; }
 .error::before { content: 'Ojo: '; }
 .aviso { color: var(--tinta-suave); }
-.aviso::before { content: 'Para afinar: '; font-weight: 600; color: var(--tinta); }
 
 .resumen { margin-top: 8px; }
 .lista { padding-left: 1.25rem; margin: 0; }
@@ -176,3 +175,23 @@ input[type='search'], select {
 @media (prefers-reduced-motion: reduce) {
   button:active:not(:disabled) { transform: none; }
 }
+
+/* Plataformas */
+.tus-plataformas { border: 1px solid var(--borde); border-radius: 4px; padding: 8px 12px; margin-bottom: 16px; }
+.tus-plataformas summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; cursor: pointer; overflow-wrap: anywhere; }
+.plataformas { border: 0; padding: 0; margin: 8px 0 0; min-width: 0; }
+.plataformas legend { padding: 0; margin-bottom: 8px; color: var(--tinta-suave); }
+.chip.plataforma { padding: 0 10px 0 6px; font-weight: 400; }
+.chip.plataforma img { width: 28px; height: 28px; border-radius: 4px; }
+.chip.plataforma[aria-pressed='true'] { font-weight: 600; }
+.plataformas .secundario { margin-top: 12px; }
+
+.interruptor { display: flex; gap: 10px; align-items: center; min-height: 44px; cursor: pointer; }
+.interruptor input { width: 22px; height: 22px; accent-color: var(--granate); flex: none; }
+.interruptor:has(input:disabled) { cursor: not-allowed; }
+
+.donde { margin-top: 6px; font-size: 0.9375rem; }
+.donde p, .donde-lista { margin: 0 0 4px; }
+.donde-lista { padding-left: 1.1rem; color: var(--tinta-suave); }
+.en-las-vuestras { color: var(--tinta); }
+.donde a { display: inline-flex; align-items: center; min-height: 44px; }

@@ -4,10 +4,13 @@
 import { elegirConClaude } from './claude'
 import { elegirConGemini } from './gemini'
 import type { Candidato, Elegida, Persona } from './ia'
+import { consultarTmdb } from './consultaTmdb'
+import { disponibilidad, enLasVuestras, familia, type Disponibilidad } from './plataformas'
 
-const API_TMDB = 'https://api.themoviedb.org/3'
-const MAX_FUENTES = 12 // películas favoritas consultadas en TMDB (Cloudflare gratis: 50 llamadas por petición)
-const MAX_CANDIDATOS = 40 // los que ve Claude
+// Cloudflare (plan gratis) permite 50 llamadas externas por petición:
+// 12 favoritas + 30 «dónde ver» + 1 a la IA = 43.
+const MAX_FUENTES = 12 // películas favoritas consultadas en TMDB
+const MAX_CANDIDATOS = 30 // los que ve la IA, cada uno con sus plataformas
 const CUANTAS = 10
 
 interface PeliTmdbCruda {
@@ -31,12 +34,15 @@ export interface Recomendacion {
   generos: number[]
   porque: string
   paraQuien: string[]
+  donde: Disponibilidad
+  /** Plataformas del grupo donde está incluida o gratis. */
+  enLasVuestras: string[]
 }
 
 export async function recomendar(request: Request, claves: { tmdb?: string; gemini?: string; anthropic?: string }): Promise<Response> {
   if (!claves.tmdb) return Response.json({ error: 'Falta el token de TMDB en el servidor (.dev.vars).' }, { status: 503 })
 
-  const cuerpo = (await request.json().catch(() => null)) as { personas?: unknown; excluir?: unknown } | null
+  const cuerpo = (await request.json().catch(() => null)) as { personas?: unknown; excluir?: unknown; soloNuestrasPlataformas?: unknown } | null
   const personas = cuerpo?.personas
   const excluir = Array.isArray(cuerpo?.excluir) ? (cuerpo.excluir as unknown[]).filter(Number.isInteger).slice(0, 300) as number[] : []
   if (!Array.isArray(personas) || personas.length === 0 || personas.length > 8 || !personas.every(esPersona)) {
@@ -57,6 +63,25 @@ export async function recomendar(request: Request, claves: { tmdb?: string; gemi
   }
   if (candidatos.length === 0) {
     return Response.json({ error: 'No hemos encontrado películas nuevas para vosotros. Prueba con otras favoritas.' }, { status: 404 })
+  }
+
+  // Dónde ver cada candidata. Si falla para una, se queda sin datos de plataformas pero sigue en la lista.
+  const delGrupo = new Set(personas.flatMap((p) => (p.plataformas ?? []).map(familia)))
+  const donde = new Map<number, Disponibilidad>()
+  await Promise.all(
+    candidatos.map(async (c) => donde.set(c.id, await disponibilidad(c.id, claves.tmdb!).catch(() => SIN_DATOS))),
+  )
+  if (cuerpo?.soloNuestrasPlataformas === true) {
+    if (delGrupo.size === 0) {
+      return Response.json({ error: 'Marca antes tus plataformas para ver solo lo que tenéis.' }, { status: 400 })
+    }
+    candidatos = candidatos.filter((c) => enLasVuestras(donde.get(c.id)!, delGrupo).length > 0)
+    if (candidatos.length === 0) {
+      return Response.json(
+        { error: 'Ahora mismo no hay películas nuevas para vosotros en vuestras plataformas. Prueba a ver también las demás.' },
+        { status: 404 },
+      )
+    }
   }
 
   let elegidas: Elegida[] | null = null
@@ -82,7 +107,11 @@ export async function recomendar(request: Request, claves: { tmdb?: string; gemi
   const recomendaciones: Recomendacion[] = lista.flatMap(({ id, porque }) => {
     const c = porId.get(id)
     if (!c) return [] // nunca se devuelve una película que no venga de TMDB
-    return [{ tmdbId: c.id, titulo: c.titulo, anio: c.anio, poster: c.poster, generos: c.generos, porque, paraQuien: [...new Set(c.fuentes.map((f) => f.persona))] }]
+    const d = donde.get(c.id) ?? SIN_DATOS
+    return [{
+      tmdbId: c.id, titulo: c.titulo, anio: c.anio, poster: c.poster, generos: c.generos, porque,
+      paraQuien: [...new Set(c.fuentes.map((f) => f.persona))], donde: d, enLasVuestras: enLasVuestras(d, delGrupo),
+    }]
   })
   return Response.json({ recomendaciones, conIa, ia: conIa ? ia : null })
 }
@@ -131,15 +160,8 @@ export async function buscarCandidatos(personas: Persona[], excluir: Set<number>
 }
 
 async function recomendacionesDe(id: number, token: string): Promise<PeliTmdbCruda[]> {
-  const esTokenLargo = token.startsWith('eyJ')
-  const url = new URL(`${API_TMDB}/movie/${id}/recommendations`)
-  url.search = new URLSearchParams({ language: 'es-ES', page: '1', ...(esTokenLargo ? {} : { api_key: token }) }).toString()
-  const cabeceras: Record<string, string> = { Accept: 'application/json' }
-  if (esTokenLargo) cabeceras.Authorization = `Bearer ${token}`
-  const respuesta = await fetch(url, { headers: cabeceras })
-  if (respuesta.status === 404) return []
-  if (!respuesta.ok) throw new Error(`TMDB ${respuesta.status}`)
-  return ((await respuesta.json()) as { results?: PeliTmdbCruda[] }).results ?? []
+  const datos = await consultarTmdb<{ results?: PeliTmdbCruda[] }>(`/movie/${id}/recommendations`, { language: 'es-ES', page: '1' }, token)
+  return datos?.results ?? []
 }
 
 function porqueSencillo(c: Candidato, enGrupo: boolean): string {
@@ -153,6 +175,8 @@ function porqueSencillo(c: Candidato, enGrupo: boolean): string {
   return `Se parece a «${primera.titulo}»${otras > 0 ? ` y a ${otras} más` : ''}: encaja con ${aQuien}.`
 }
 
+const SIN_DATOS: Disponibilidad = { enlace: null, incluida: [], gratis: [], alquiler: [], compra: [] }
+
 function esPersona(p: unknown): p is Persona {
   const x = p as Persona
   const esPeli = (f: unknown) => {
@@ -164,6 +188,8 @@ function esPersona(p: unknown): p is Persona {
     typeof x.nombre === 'string' && x.nombre.length > 0 && x.nombre.length <= 40 &&
     Array.isArray(x.favoritas) && x.favoritas.length <= 30 && x.favoritas.every(esPeli) &&
     Array.isArray(x.flojas) && x.flojas.length <= 15 && x.flojas.every(esPeli) &&
-    Array.isArray(x.vistas) && x.vistas.length <= 5000 && x.vistas.every(Number.isInteger)
+    Array.isArray(x.vistas) && x.vistas.length <= 5000 && x.vistas.every(Number.isInteger) &&
+    (x.plataformas === undefined ||
+      (Array.isArray(x.plataformas) && x.plataformas.length <= 60 && x.plataformas.every((n) => typeof n === 'string' && n.length <= 80)))
   )
 }
