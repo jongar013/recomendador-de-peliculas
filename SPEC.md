@@ -14,12 +14,22 @@ Gente que usa Letterboxd y no sabe qué ver hoy, sola o con más personas (parej
 4. **Recomendaciones**: unas 10 películas que nadie del grupo haya visto, cada una con póster, año,
    director y una frase de por qué encaja con el grupo y qué estilo de quién cumple.
 5. **Enlace a la ficha** de cada película en Letterboxd para apuntarla en la watchlist.
+6. **Mis plataformas** (DN-21): cada persona marca las plataformas que tiene (lista de España de TMDB/JustWatch).
+   Las recomendaciones dicen en cuáles de las del grupo está cada película, con opción de ver solo esas.
+7. **Dónde ver** (DN-22): buscar una película por título y ver en qué plataformas de España está y cómo:
+   incluida en la suscripción, gratis con anuncios, canal de pago extra dentro de otra plataforma, alquiler o compra.
+   TMDB no da precios: se dice el tipo de pago y se enlaza a JustWatch.
+8. **Mis votadas** (DN-23): todas tus películas puntuadas en Letterboxd con sus estrellas, filtro por estrellas,
+   orden y búsqueda. Se pone al día con el RSS cada vez que abres la web (dónde se guarda: DN-24).
 
 ## Pantallas
 1. Inicio: qué hace la app y cómo exportar Letterboxd.
 2. Añadir personas: subir ZIP / usuario por cada una; lista del grupo con quitar.
 3. Estilos: cada persona del grupo marca los estilos que le apetecen hoy (se puede saltar).
-4. Resultados: lista de recomendaciones con su por qué; pedir otras.
+4. Resultados: lista de recomendaciones con su por qué y sus plataformas; pedir otras.
+5. Mis plataformas: marcar las plataformas de cada persona.
+6. Dónde ver: buscador de películas con sus plataformas.
+7. Mis votadas: tus estrellas de Letterboxd con filtros.
 Cada pantalla con datos tiene estado vacío, de carga y de error.
 
 ## Reglas
@@ -38,14 +48,16 @@ No hay cuentas ni roles: cada uso es anónimo y todo el grupo usa el mismo móvi
 ## Pendiente de decidir
 - (Decidido) Motor: TMDB da candidatos reales y la IA elige y explica (DN-6).
 - (Decidido) Grupo en el mismo móvil; el enlace de invitación queda para después (DN-17).
+- Dónde se guardan el historial de Letterboxd y las plataformas: en el móvil, nada, o en la cuenta (DN-24).
 
 ## Fuera de esta versión
 - Series y cortos.
-- Plataformas donde ver cada película (se puede añadir con TMDB más adelante).
+- Precios exactos de alquiler o compra (TMDB no los da).
 - Escribir en Letterboxd (no hay API pública para ello).
 - Cuentas de usuario para guardar Letterboxd, estilos y grupos (DN-18, en el futuro).
 - Enlace de invitación para unirse desde otro móvil (DN-17, después).
 
 ## Avisos legales
-- Citar a TMDB como pide su licencia. Aclarar que no es una web oficial de Letterboxd.
+- Citar a TMDB como pide su licencia y a JustWatch como fuente de las plataformas. Aclarar que no es una web
+  oficial de Letterboxd.
 - Explicar qué se hace con los datos subidos y cuándo se borran.

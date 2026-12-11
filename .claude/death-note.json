@@ -2,8 +2,8 @@
   "version": 1,
   "project": "Pelis de Barrio",
   "goal": "Una web que recomienda películas a partir de Letterboxd: para una persona sola o para un grupo de dos o más, juntando los Letterboxd de todos y proponiendo películas que encajen con los gustos del grupo y que nadie haya visto.",
-  "updated": "2026-12-11T21:30:00Z",
-  "next": "Modo grupo en la web (DN-7): añadir varias personas con su Letterboxd y pedir recomendaciones para todos; el motor ya lo admite.",
+  "updated": "2026-12-11T22:00:00Z",
+  "next": "Decidir dónde se guardan tus datos (DN-24) y empezar por Mis plataformas (DN-21) o Mis votadas (DN-23).",
   "items": [
     {
       "id": "DN-1",
@@ -445,6 +445,138 @@
       "comments": []
     },
     {
+      "id": "DN-21",
+      "title": "Mis plataformas: cada persona marca las que tiene",
+      "status": "todo",
+      "phase": "Construcción",
+      "detail": "Lista de plataformas de España sacada de TMDB (Netflix, Prime Video, Disney+, HBO Max, Movistar Plus+, Filmin, SkyShowtime…), juntando variantes como «con anuncios». Cada persona marca las suyas. En las recomendaciones se puede elegir «solo lo que podemos ver con nuestras plataformas» o ver todo, y cada película dice en cuál de las vuestras está.",
+      "route": "opus",
+      "skills": [
+        {
+          "name": "tmdb",
+          "installed": true,
+          "why": "Plataformas por país de TMDB/JustWatch"
+        },
+        {
+          "name": "ux-heuristics",
+          "installed": true,
+          "why": "Selector de plataformas fácil"
+        },
+        {
+          "name": "antislop-ui",
+          "installed": true,
+          "why": "Logos y lista sin aspecto genérico"
+        }
+      ],
+      "prompts": [
+        {
+          "label": "Construir",
+          "text": "Haz el paso DN-21: lista de plataformas de España desde TMDB (agrupando variantes con anuncios), que cada persona marque las suyas, y que las recomendaciones digan en cuáles de las del grupo está cada película, con la opción de ver solo esas [DN-21]."
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": "DN-22",
+      "title": "Dónde ver: buscar una película y ver sus plataformas",
+      "status": "todo",
+      "phase": "Construcción",
+      "detail": "Buscador por título: al elegir una película sale en qué plataformas de España está y cómo: incluida en la suscripción, gratis con anuncios, en un canal de pago extra dentro de otra plataforma, de alquiler o de compra. TMDB no da precios, así que se dice el tipo de pago y se enlaza a JustWatch, que hay que citar. Lo mismo en cada recomendación.",
+      "route": "sonnet",
+      "skills": [
+        {
+          "name": "tmdb",
+          "installed": true,
+          "why": "Búsqueda y watch/providers de TMDB"
+        },
+        {
+          "name": "ux-writing",
+          "installed": true,
+          "why": "Explicar tipos de pago sin líos"
+        },
+        {
+          "name": "antislop-layoutmobile",
+          "installed": true,
+          "why": "Resultados claros en el móvil"
+        }
+      ],
+      "prompts": [
+        {
+          "label": "Construir",
+          "text": "Haz el paso DN-22: buscador de películas por título y ficha con sus plataformas en España agrupadas en incluida en suscripción, gratis con anuncios, canal de pago extra, alquiler y compra, con el enlace y la cita a JustWatch [DN-22]."
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": "DN-23",
+      "title": "Mis votadas: tus estrellas de Letterboxd, con filtros",
+      "status": "todo",
+      "phase": "Construcción",
+      "detail": "Pantalla con todas tus películas puntuadas en Letterboxd, con sus estrellas y póster, para filtrar por estrellas (solo 5, 4 o más, de 0,5 a 2…), ordenar y buscar. «Siempre unido»: Letterboxd no deja conectarse en directo, así que se guarda tu historial y cada vez que abres la web se suma lo nuevo de tu RSS; el ZIP solo hace falta para el historial antiguo.",
+      "route": "sonnet",
+      "skills": [
+        {
+          "name": "ux-heuristics",
+          "installed": true,
+          "why": "Filtros que se entienden a la primera"
+        },
+        {
+          "name": "antislop-ui",
+          "installed": true,
+          "why": "Estrellas y lista con identidad propia"
+        },
+        {
+          "name": "antislop-human",
+          "installed": true,
+          "why": "Filtros accesibles con teclado y lector"
+        }
+      ],
+      "prompts": [
+        {
+          "label": "Construir",
+          "text": "Haz el paso DN-23: pantalla Mis votadas con todas mis películas puntuadas de Letterboxd, estrellas y póster, filtro por estrellas, orden y búsqueda, que se ponga al día con el RSS al abrir la web [DN-23]."
+        }
+      ],
+      "comments": []
+    },
+    {
+      "id": "DN-24",
+      "title": "Guardar tus datos en el móvil",
+      "status": "decision",
+      "phase": "Diseño",
+      "detail": "Para que Letterboxd quede «siempre unido» y no haya que marcar las plataformas cada vez, hay que guardar el historial y las plataformas en algún sitio. Hoy no hay cuentas (llegarán en DN-18).",
+      "route": "opus",
+      "skills": [
+        {
+          "name": "privacy-policy",
+          "installed": true,
+          "why": "Explicar qué se guarda y dónde"
+        },
+        {
+          "name": "security-audit",
+          "installed": true,
+          "why": "Datos personales bien guardados"
+        }
+      ],
+      "prompts": [
+        {
+          "label": "Aplicar",
+          "text": "Aplica la opción elegida en DN-24 para guardar el historial de Letterboxd, el usuario y las plataformas de cada persona, con un botón para borrarlo todo [DN-24]."
+        }
+      ],
+      "decision": {
+        "question": "¿Dónde guardamos tu Letterboxd y tus plataformas?",
+        "options": [
+          "En este móvil o navegador, sin servidor, con botón de borrar (recomendado)",
+          "No guardar nada: subir y marcar cada vez",
+          "Esperar a las cuentas de usuario (DN-18) y guardarlo en tu cuenta"
+        ],
+        "chosen": null
+      },
+      "comments": []
+    },
+    {
       "id": "DN-17",
       "title": "Más adelante: enlace de invitación al grupo",
       "status": "todo",
@@ -513,7 +645,7 @@
       "title": "Cierre del proyecto",
       "status": "todo",
       "phase": "Cierre",
-      "detail": "Repasar la lista de cierre de seguridad, legal y calidad antes de darlo por terminado: citar a TMDB, aclarar que no es una web oficial de Letterboxd, explicar qué se hace con los datos subidos y proteger las claves. Avisar de que, en el plan gratis de Gemini, Google puede usar los títulos, notas y nombres enviados para mejorar sus productos.",
+      "detail": "Repasar la lista de cierre de seguridad, legal y calidad antes de darlo por terminado: citar a TMDB, aclarar que no es una web oficial de Letterboxd, explicar qué se hace con los datos subidos y proteger las claves. Avisar de que, en el plan gratis de Gemini, Google puede usar los títulos, notas y nombres enviados para mejorar sus productos. Citar a JustWatch como fuente de las plataformas.",
       "route": "opus",
       "skills": [
         {
