@@ -1,6 +1,6 @@
 // Pruebas de plataformas: agrupar variantes, quitar tiendas, clasificar dónde ver y filtrar por las del grupo.
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { disponibilidad, enLasVuestras, familia, listaPlataformas } from '../functions/api/plataformas'
+import { buscarPeliculas, disponibilidad, dondeVer, enLasVuestras, familia, listaPlataformas } from '../functions/api/plataformas'
 import { recomendar } from '../functions/api/recomendar'
 
 const prov = (id: number, nombre: string, prioridad = 0) => ({ provider_id: id, provider_name: nombre, logo_path: `/l${id}.png`, display_priorities: { ES: prioridad } })
@@ -108,5 +108,41 @@ describe('recomendar con plataformas', () => {
     expect((await pedir({ personas: [yo([])], soloNuestrasPlataformas: true })).status).toBe(400)
     const r = await pedir({ personas: [yo(['Filmin'])], soloNuestrasPlataformas: true })
     expect(r.status).toBe(404)
+  })
+})
+
+describe('buscador «Dónde ver»', () => {
+  it('busca en español, pone primero las más conocidas y da el título original si es distinto', async () => {
+    let url = ''
+    vi.stubGlobal('fetch', async (u: URL) => {
+      url = String(u)
+      return Response.json({
+        results: [
+          { id: 2, title: 'El hoyo 2', original_title: 'El hoyo 2', release_date: '2024-10-04', vote_count: 900 },
+          { id: 1, title: 'El hoyo', original_title: 'El hoyo', release_date: '2019-11-08', vote_count: 5000, poster_path: '/h.jpg' },
+          { id: 3, title: 'Origen', original_title: 'Inception', release_date: '2010-07-15', vote_count: 9000 },
+        ],
+      })
+    })
+    const r = await (await buscarPeliculas('el hoyo', 'eyJx')).json()
+    expect(url).toContain('/search/movie')
+    expect(url).toContain('language=es-ES')
+    expect(r.peliculas.map((p: { tmdbId: number }) => p.tmdbId)).toEqual([3, 1, 2])
+    expect(r.peliculas[0]).toEqual({ tmdbId: 3, titulo: 'Origen', tituloOriginal: 'Inception', anio: 2010, poster: null })
+    expect(r.peliculas[1].tituloOriginal).toBeNull()
+  })
+
+  it('pide al menos dos letras y avisa sin token', async () => {
+    expect((await buscarPeliculas('a', 'eyJx')).status).toBe(400)
+    expect((await buscarPeliculas(null, 'eyJx')).status).toBe(400)
+    expect((await buscarPeliculas('el hoyo', undefined)).status).toBe(503)
+  })
+
+  it('dónde ver una película y si está en tus plataformas', async () => {
+    vi.stubGlobal('fetch', async () => Response.json({ results: { ES: { flatrate: [prov(8, 'Netflix Standard with Ads')] } } }))
+    const r = await (await dondeVer('619264', 'Netflix,Filmin', 'eyJx')).json()
+    expect(r.donde.incluida[0].nombre).toBe('Netflix')
+    expect(r.enLasVuestras).toEqual(['Netflix'])
+    expect((await dondeVer('abc', null, 'eyJx')).status).toBe(400)
   })
 })

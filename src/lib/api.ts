@@ -106,6 +106,28 @@ export async function pedirRecomendaciones(
   return respuesta.json()
 }
 
+export interface PeliBuscada {
+  tmdbId: number
+  titulo: string
+  tituloOriginal: string | null
+  anio: number | null
+  poster: string | null
+}
+
+/** Busca películas por título (en español u original). */
+export async function buscarPeliculas(texto: string): Promise<PeliBuscada[]> {
+  const respuesta = await fetch(`/api/buscar?q=${encodeURIComponent(texto)}`)
+  if (!respuesta.ok) throw new Error(await mensajeDeError(respuesta, 'No se ha podido buscar. Prueba en un rato.'))
+  return ((await respuesta.json()) as { peliculas: PeliBuscada[] }).peliculas
+}
+
+/** Dónde ver una película en España y en cuáles de tus plataformas está. */
+export async function pedirDondeVer(tmdbId: number, mias: string[]): Promise<{ donde: Disponibilidad; enLasVuestras: string[] }> {
+  const respuesta = await fetch(`/api/donde?id=${tmdbId}&mias=${encodeURIComponent(mias.join(','))}`)
+  if (!respuesta.ok) throw new Error(await mensajeDeError(respuesta, 'No se ha podido saber dónde verla.'))
+  return respuesta.json()
+}
+
 export const urlPoster = (ruta: string) => `https://image.tmdb.org/t/p/w185${ruta}`
 export const urlLogo = (ruta: string) => `https://image.tmdb.org/t/p/w92${ruta}`
 

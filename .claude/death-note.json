@@ -2,8 +2,8 @@
   "version": 1,
   "project": "Pelis de Barrio",
   "goal": "Una web que recomienda películas a partir de Letterboxd: para una persona sola o para un grupo de dos o más, juntando los Letterboxd de todos y proponiendo películas que encajen con los gustos del grupo y que nadie haya visto.",
-  "updated": "2026-12-11T23:40:00Z",
-  "next": "Dónde ver (DN-22): buscador por título que enseñe en qué plataformas está cada película; ya está hecha la parte de clasificar las plataformas.",
+  "updated": "2026-12-12T00:20:00Z",
+  "next": "Modo grupo en la web (DN-7): añadir más personas con su Letterboxd y plataformas en el mismo móvil y pedir películas para todos.",
   "items": [
     {
       "id": "DN-1",
@@ -250,7 +250,7 @@
       "title": "Modo grupo: juntar los gustos de dos o más",
       "status": "todo",
       "phase": "Construcción",
-      "detail": "Funciona igual para 1, 2 o más personas. Quitar lo que ya ha visto cualquiera del grupo, premiar lo que encaja con todos, evitar lo que alguien odia (notas bajas) y explicar por qué la película le puede gustar al grupo. Con grupos grandes, que nadie quede siempre fuera.",
+      "detail": "Funciona igual para 1, 2 o más personas. Quitar lo que ya ha visto cualquiera del grupo, premiar lo que encaja con todos, evitar lo que alguien odia (notas bajas) y explicar por qué la película le puede gustar al grupo. Con grupos grandes, que nadie quede siempre fuera. El motor ya admite de 1 a 8 personas con sus plataformas: falta la pantalla para añadirlas.",
       "route": "opus",
       "skills": [
         {
@@ -474,9 +474,9 @@
     {
       "id": "DN-22",
       "title": "Dónde ver: buscar una película y ver sus plataformas",
-      "status": "todo",
+      "status": "done",
       "phase": "Construcción",
-      "detail": "Buscador por título: al elegir una película sale en qué plataformas de España está y cómo: incluida en la suscripción, gratis con anuncios, en un canal de pago extra dentro de otra plataforma, de alquiler o de compra. TMDB no da precios, así que se dice el tipo de pago y se enlaza a JustWatch, que hay que citar. Lo mismo en cada recomendación. Ya existe el componente DondeVer (src/components/DondeVer.tsx) y disponibilidad() en el servidor: falta el buscador por título y su ruta.",
+      "detail": "Hecho: pestaña «Dónde ver». Buscas por título (en español u original; las más conocidas primero), eliges la película y sale el desglose completo en España: en tus plataformas (destacado), incluida en, gratis en, con canal de pago extra y de alquiler o compra, con enlace a todas las opciones. Si ya la viste en Letterboxd lo dice con tus estrellas. Sin precios (TMDB no los da). Rutas GET /api/buscar y GET /api/donde. Probado con El hoyo, Oppenheimer, Barbie, Dune: Parte dos y La sustancia.",
       "route": "sonnet",
       "skills": [
         {
@@ -495,12 +495,7 @@
           "why": "Resultados claros en el móvil"
         }
       ],
-      "prompts": [
-        {
-          "label": "Construir",
-          "text": "Haz el paso DN-22: buscador de películas por título y ficha con sus plataformas en España agrupadas en incluida en suscripción, gratis con anuncios, canal de pago extra, alquiler y compra, con el enlace y la cita a JustWatch [DN-22]."
-        }
-      ],
+      "prompts": [],
       "comments": []
     },
     {

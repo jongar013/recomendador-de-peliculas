@@ -132,6 +132,14 @@ button:disabled { opacity: 0.7; }
   flex: 1 1 0; min-width: 0; margin: 0; min-height: 44px; padding: 4px 6px; background: transparent;
   color: var(--tinta); border: 1px solid var(--borde); font-size: 1rem; line-height: 1.2;
 }
+@media (max-width: 26rem) {
+  .pestanas { gap: 4px; }
+  .pestana { font-size: 0.875rem; padding: 4px 2px; }
+}
+@media (max-width: 23rem) {
+  .pestanas { display: grid; grid-template-columns: 1fr 1fr; }
+  .pestana { font-size: 1rem; }
+}
 .pestana[aria-current='page'] { background: var(--granate); color: var(--sobre-granate); border-color: var(--granate); text-decoration: underline; text-underline-offset: 4px; }
 .estado:empty { display: none; }
 
@@ -195,3 +203,25 @@ input[type='search'], select {
 .donde-lista { padding-left: 1.1rem; color: var(--tinta-suave); }
 .en-las-vuestras { color: var(--tinta); }
 .donde a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Dónde ver */
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.buscador { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin: 12px 0; }
+.buscador button { margin-top: 0; }
+.ficha {
+  display: grid; grid-template-columns: 92px 1fr; gap: 14px; align-items: start;
+  border: 1px solid var(--borde); border-radius: 4px; padding: 12px; margin: 16px 0;
+}
+.ficha img, .ficha .sin-poster { width: 92px; height: auto; aspect-ratio: 2 / 3; border-radius: 4px; background: var(--borde); display: block; }
+.ficha div { min-width: 0; overflow-wrap: anywhere; }
+.ficha h3 { margin-top: 0; }
+.ya-vista { margin: 4px 0 8px; font-weight: 600; }
+.resultados { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 8px; }
+.resultado {
+  width: 100%; margin: 0; display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: center; text-align: left;
+  padding: 6px 10px 6px 6px; background: transparent; color: var(--tinta); border: 1px solid var(--borde); font-weight: 400;
+}
+.resultado[aria-pressed='true'] { border-color: var(--granate); outline: 2px solid var(--granate); }
+.resultado img, .resultado .sin-poster { width: 40px; height: auto; aspect-ratio: 2 / 3; border-radius: 3px; background: var(--borde); display: block; }
+.resultado span { min-width: 0; overflow-wrap: anywhere; }
+.resultado .original { display: block; color: var(--tinta-suave); font-size: 0.875rem; }

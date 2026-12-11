@@ -6,6 +6,7 @@ import PruebaTmdb from './components/PruebaTmdb'
 import PruebaRecomendar from './components/PruebaRecomendar'
 import MisVotadas from './components/MisVotadas'
 import MisPlataformas from './components/MisPlataformas'
+import BuscadorDondeVer from './components/BuscadorDondeVer'
 import type { PerfilLetterboxd } from './lib/letterboxd'
 import { personaParaRecomendar } from './lib/recomendador'
 import {
@@ -13,7 +14,7 @@ import {
   type DatosGuardados,
 } from './lib/guardado'
 
-type Pestana = 'votadas' | 'recomendar' | 'cuenta'
+type Pestana = 'votadas' | 'recomendar' | 'donde' | 'cuenta'
 type Proceso =
   | { tipo: 'libre' }
   | { tipo: 'rss' }
@@ -24,6 +25,7 @@ type Proceso =
 const PESTANAS: { id: Pestana; texto: string }[] = [
   { id: 'votadas', texto: 'Mis votadas' },
   { id: 'recomendar', texto: 'Recomendar' },
+  { id: 'donde', texto: 'Dónde ver' },
   { id: 'cuenta', texto: 'Mi Letterboxd' },
 ]
 
@@ -153,6 +155,8 @@ export default function App() {
                 />
               </>
             ))}
+
+          {pestana === 'donde' && <BuscadorDondeVer datos={datos} />}
 
           {pestana === 'cuenta' && (
             <section aria-labelledby="titulo-cuenta">

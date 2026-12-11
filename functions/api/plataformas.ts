@@ -1,5 +1,5 @@
 // Plataformas de España (datos de JustWatch a través de TMDB): la lista para que cada persona marque las suyas,
-// y dónde ver una película: incluida en la suscripción, gratis, en un canal de pago extra, de alquiler o de compra.
+// dónde ver una película (incluida en la suscripción, gratis, canal de pago extra, alquiler o compra) y el buscador.
 import { consultarTmdb } from './consultaTmdb'
 
 const PAIS = 'ES'
@@ -106,4 +106,59 @@ function unicas(plataformas: Plataforma[]): Plataforma[] {
 /** Plataformas del grupo (por familia) donde la película está incluida o gratis. */
 export function enLasVuestras(d: Disponibilidad, delGrupo: Set<string>): string[] {
   return [...d.incluida, ...d.gratis].filter((p) => delGrupo.has(familia(p.nombre))).map((p) => p.nombre)
+}
+
+interface PeliBuscada {
+  id: number
+  title: string
+  original_title?: string
+  release_date?: string
+  poster_path?: string | null
+  popularity?: number
+  vote_count?: number
+}
+
+/** GET /api/buscar?q=texto: películas que encajan con el título (en español u original), las más conocidas primero. */
+export async function buscarPeliculas(q: string | null, token: string | undefined): Promise<Response> {
+  if (!token) return Response.json({ error: 'Falta el token de TMDB en el servidor (.dev.vars).' }, { status: 503 })
+  const texto = (q ?? '').trim()
+  if (texto.length < 2 || texto.length > 100) {
+    return Response.json({ error: 'Escribe al menos dos letras del título.' }, { status: 400 })
+  }
+  try {
+    const datos = await consultarTmdb<{ results?: PeliBuscada[] }>(
+      '/search/movie',
+      { query: texto, language: 'es-ES', include_adult: 'false' },
+      token,
+    )
+    const peliculas = (datos?.results ?? [])
+      .sort((a, b) => (b.vote_count ?? 0) - (a.vote_count ?? 0))
+      .slice(0, 8)
+      .map((p) => ({
+        tmdbId: p.id,
+        titulo: p.title,
+        tituloOriginal: p.original_title && p.original_title !== p.title ? p.original_title : null,
+        anio: Number(p.release_date?.slice(0, 4)) || null,
+        poster: p.poster_path ?? null,
+      }))
+    return Response.json({ peliculas })
+  } catch (e) {
+    console.error('Fallo al buscar en TMDB:', (e as Error).message)
+    return Response.json({ error: 'TMDB no ha respondido bien. Prueba en un rato.' }, { status: 502 })
+  }
+}
+
+/** GET /api/donde?id=123&mias=Netflix,Filmin: dónde ver esa película en España y si está en tus plataformas. */
+export async function dondeVer(id: string | null, mias: string | null, token: string | undefined): Promise<Response> {
+  if (!token) return Response.json({ error: 'Falta el token de TMDB en el servidor (.dev.vars).' }, { status: 503 })
+  const tmdbId = Number(id)
+  if (!Number.isInteger(tmdbId) || tmdbId <= 0) return Response.json({ error: 'Falta la película.' }, { status: 400 })
+  const delGrupo = new Set((mias ?? '').split(',').map((n) => familia(n)).filter(Boolean).slice(0, 60))
+  try {
+    const d = await disponibilidad(tmdbId, token)
+    return Response.json({ donde: d, enLasVuestras: enLasVuestras(d, delGrupo) })
+  } catch (e) {
+    console.error('Fallo al pedir dónde ver:', (e as Error).message)
+    return Response.json({ error: 'TMDB no ha respondido bien. Prueba en un rato.' }, { status: 502 })
+  }
 }

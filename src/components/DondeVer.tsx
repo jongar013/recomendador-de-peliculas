@@ -6,11 +6,13 @@ interface Props {
   donde: Disponibilidad
   enLasVuestras: string[]
   enGrupo?: boolean
+  /** true: enseña todas las opciones aunque esté en tus plataformas (buscador). false: corto (recomendaciones). */
+  completo?: boolean
 }
 
 const nombres = (lista: Plataforma[]) => lista.map((p) => p.nombre).join(', ')
 
-export default function DondeVer({ donde, enLasVuestras, enGrupo = false }: Props) {
+export default function DondeVer({ donde, enLasVuestras, enGrupo = false, completo = false }: Props) {
   const suscripcion = donde.incluida.filter((p) => !p.canal)
   const canales = donde.incluida.filter((p) => p.canal)
   const deAlquiler = [...donde.alquiler, ...donde.compra].filter((p, i, todas) => todas.findIndex((q) => q.nombre === p.nombre) === i)
@@ -26,7 +28,7 @@ export default function DondeVer({ donde, enLasVuestras, enGrupo = false }: Prop
       {nada ? (
         <p>Ahora no está en ninguna plataforma de España.</p>
       ) : (
-        enLasVuestras.length === 0 && (
+        (completo || enLasVuestras.length === 0) && (
           <ul className="donde-lista">
             {suscripcion.length > 0 && <li>Incluida en: {nombres(suscripcion)}</li>}
             {donde.gratis.length > 0 && <li>Gratis en: {nombres(donde.gratis)}</li>}

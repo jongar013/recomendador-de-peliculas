@@ -20,7 +20,8 @@ pelis-de-barrio/
 ├── .claude/              # Death Note, skills del proyecto y launch.json
 ├── src/
 │   ├── components/       # PruebaLector (conectar Letterboxd), PruebaTmdb (resumen de Mi Letterboxd),
-│   │                     # PruebaRecomendar, MisVotadas, MisPlataformas y DondeVer. App.tsx: pestañas y puesta al día
+│   │                     # PruebaRecomendar, MisVotadas, MisPlataformas, DondeVer y BuscadorDondeVer.
+│   │                     # App.tsx: pestañas (Mis votadas, Recomendar, Dónde ver, Mi Letterboxd) y puesta al día
 │   ├── lib/              # letterboxd.ts (lector ZIP + RSS), api.ts (llamadas al servidor), recomendador.ts (gustos),
 │   │                     # guardado.ts (datos en el navegador y puesta al día con el RSS)
 │   ├── App.tsx · main.tsx · styles.css (tokens de DESIGN.md)
@@ -38,7 +39,7 @@ pelis-de-barrio/
 - Rutas del servidor: `GET /api/rss?usuario=<usuario>` y `POST /api/tmdb/emparejar` (máx. 12 películas por
   petición, por el límite de llamadas de Cloudflare; la web manda tandas) y `POST /api/recomendar`
   (1-8 personas con favoritas, flojas, vistas y plataformas; `excluir` para «otras 10»; `soloNuestrasPlataformas`)
-  y `GET /api/plataformas`. Límite de Cloudflare gratis: 50 llamadas externas por petición (recomendar usa 12 + 30
+  `GET /api/plataformas`, `GET /api/buscar?q=` y `GET /api/donde?id=&mias=`. Límite de Cloudflare gratis: 50 llamadas externas por petición (recomendar usa 12 + 30
   + 1-2). Las pruebas no cargan Cloudflare.
 - Qué hace la app: [SPEC.md](SPEC.md). Dirección visual: [DESIGN.md](DESIGN.md) (cine de barrio clásico).
 - [PRODUCT.md](PRODUCT.md): ficha del producto que usa la skill impeccable al diseñar.
@@ -93,4 +94,4 @@ Decidido también: el grupo usa el mismo móvil (enlace de invitación más adel
 Hecho también: modo rápido (DN-19) y emparejado con TMDB (DN-5): 218/218 de jongar01 con título exacto.
 Motor de recomendaciones hecho y probado con IA (DN-6): Gemini Flash-Lite gratis, 3-4 s por búsqueda.
 Hecho también: Mis votadas con filtros (DN-23), guardado en el móvil (DN-24) y Mis plataformas con dónde ver cada
-recomendación (DN-21). Siguiente: buscador «Dónde ver» (DN-22), modo grupo (DN-7) y diseño (DN-10).
+recomendación (DN-21) y buscador «Dónde ver» (DN-22). Siguiente: modo grupo (DN-7) y diseño (DN-10).
