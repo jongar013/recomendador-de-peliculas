@@ -2,8 +2,8 @@
   "version": 1,
   "project": "Pelis de Barrio",
   "goal": "Una web que recomienda películas a partir de Letterboxd: para una persona sola o para un grupo de dos o más, juntando los Letterboxd de todos y proponiendo películas que encajen con los gustos del grupo y que nadie haya visto.",
-  "updated": "2026-12-11T22:00:00Z",
-  "next": "Decidir dónde se guardan tus datos (DN-24) y empezar por Mis plataformas (DN-21) o Mis votadas (DN-23).",
+  "updated": "2026-12-11T22:15:00Z",
+  "next": "Hacer Mis votadas (DN-23) con el guardado en el móvil (DN-24): tus estrellas de Letterboxd siempre a mano y con filtros.",
   "items": [
     {
       "id": "DN-1",
@@ -543,9 +543,9 @@
     {
       "id": "DN-24",
       "title": "Guardar tus datos en el móvil",
-      "status": "decision",
+      "status": "todo",
       "phase": "Diseño",
-      "detail": "Para que Letterboxd quede «siempre unido» y no haya que marcar las plataformas cada vez, hay que guardar el historial y las plataformas en algún sitio. Hoy no hay cuentas (llegarán en DN-18).",
+      "detail": "Decidido: de momento el historial de Letterboxd, el usuario y las plataformas de cada persona se guardan en el propio móvil o navegador, sin servidor, con un botón para borrarlo todo. Cuando lleguen las cuentas (DN-18) se podrán pasar a la cuenta. Se hace junto con Mis votadas (DN-23), que es la primera pantalla que lo necesita.",
       "route": "opus",
       "skills": [
         {
@@ -561,8 +561,8 @@
       ],
       "prompts": [
         {
-          "label": "Aplicar",
-          "text": "Aplica la opción elegida en DN-24 para guardar el historial de Letterboxd, el usuario y las plataformas de cada persona, con un botón para borrarlo todo [DN-24]."
+          "label": "Construir",
+          "text": "Haz el paso DN-24 junto con DN-23: guardar en el navegador el historial de Letterboxd (vistas, notas, ids de TMDB), el usuario y las plataformas de cada persona, ponerlo al día con el RSS al abrir la web, y un botón para borrarlo todo [DN-24]."
         }
       ],
       "decision": {
@@ -572,7 +572,7 @@
           "No guardar nada: subir y marcar cada vez",
           "Esperar a las cuentas de usuario (DN-18) y guardarlo en tu cuenta"
         ],
-        "chosen": null
+        "chosen": "En este móvil o navegador, sin servidor, con botón de borrar (recomendado)"
       },
       "comments": []
     },
@@ -613,7 +613,7 @@
       "title": "Más adelante: cuentas de usuario",
       "status": "todo",
       "phase": "Después",
-      "detail": "Que cada persona tenga su cuenta para guardar su Letterboxd y sus estilos, no subir el ZIP cada vez, y formar grupos con amigos desde su móvil (junto con DN-17). Necesita base de datos e inicio de sesión (por ejemplo Supabase, como en Armario) y política de privacidad.",
+      "detail": "Que cada persona tenga su cuenta para guardar su Letterboxd y sus estilos, no subir el ZIP cada vez, y formar grupos con amigos desde su móvil (junto con DN-17). Necesita base de datos e inicio de sesión (por ejemplo Supabase, como en Armario) y política de privacidad. Al crearlas, ofrecer pasar a la cuenta lo guardado en el móvil (DN-24).",
       "route": "opus",
       "skills": [
         {

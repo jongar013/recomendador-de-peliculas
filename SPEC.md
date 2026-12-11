@@ -43,12 +43,13 @@ Cada pantalla con datos tiene estado vacío, de carga y de error.
 - Las claves de TMDB y de la IA solo en el servidor.
 
 ## Roles
-No hay cuentas ni roles: cada uso es anónimo y todo el grupo usa el mismo móvil.
+No hay cuentas ni roles: todo el grupo usa el mismo móvil y los datos se guardan solo en ese móvil (DN-24).
 
 ## Pendiente de decidir
 - (Decidido) Motor: TMDB da candidatos reales y la IA elige y explica (DN-6).
 - (Decidido) Grupo en el mismo móvil; el enlace de invitación queda para después (DN-17).
-- Dónde se guardan el historial de Letterboxd y las plataformas: en el móvil, nada, o en la cuenta (DN-24).
+- (Decidido) El historial de Letterboxd y las plataformas se guardan en el móvil o navegador, sin servidor y con
+  botón de borrar; con las cuentas (DN-18) se podrán pasar a la cuenta (DN-24).
 
 ## Fuera de esta versión
 - Series y cortos.

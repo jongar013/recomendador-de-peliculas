@@ -71,6 +71,7 @@ pelis-de-barrio/
   temas por palabras clave de TMDB.
 - Grupo en el mismo móvil, sin cuentas ni datos en el servidor; después llegarán el enlace de invitación (DN-17)
   y las cuentas de usuario (DN-18).
+- Datos guardados solo en el móvil o navegador (Letterboxd, usuario y plataformas), con botón de borrar (DN-24, 11/12/2026).
 - Motor: TMDB da los candidatos reales y la IA (desde el servidor) elige y explica el porqué; la IA nunca
   añade títulos fuera de la lista, así no se inventa películas.
 - IA: Gemini 3.5 Flash-Lite con el plan gratis de Google AI Studio (Jon eligió gratis frente a Opus 5.5, 11/12/2026)
