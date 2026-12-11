@@ -2,8 +2,8 @@
   "version": 1,
   "project": "Pelis de Barrio",
   "goal": "Una web que recomienda películas a partir de Letterboxd: para una persona sola o para un grupo de dos o más, juntando los Letterboxd de todos y proponiendo películas que encajen con los gustos del grupo y que nadie haya visto.",
-  "updated": "2026-12-11T22:15:00Z",
-  "next": "Hacer Mis votadas (DN-23) con el guardado en el móvil (DN-24): tus estrellas de Letterboxd siempre a mano y con filtros.",
+  "updated": "2026-12-11T22:50:00Z",
+  "next": "Mis plataformas (DN-21): que cada persona marque las suyas y las recomendaciones digan dónde ver cada película.",
   "items": [
     {
       "id": "DN-1",
@@ -511,9 +511,9 @@
     {
       "id": "DN-23",
       "title": "Mis votadas: tus estrellas de Letterboxd, con filtros",
-      "status": "todo",
+      "status": "done",
       "phase": "Construcción",
-      "detail": "Pantalla con todas tus películas puntuadas en Letterboxd, con sus estrellas y póster, para filtrar por estrellas (solo 5, 4 o más, de 0,5 a 2…), ordenar y buscar. «Siempre unido»: Letterboxd no deja conectarse en directo, así que se guarda tu historial y cada vez que abres la web se suma lo nuevo de tu RSS; el ZIP solo hace falta para el historial antiguo.",
+      "detail": "Hecho: pestaña Mis votadas con todas tus películas puntuadas, estrellas al estilo Letterboxd y póster; filtro por estrellas (varias a la vez, con cuántas hay de cada), búsqueda por título y orden (mejor, peor, más recientes, A-Z). Probado con jongar01: 51 votadas; en móvil, claro y oscuro.",
       "route": "sonnet",
       "skills": [
         {
@@ -532,20 +532,15 @@
           "why": "Filtros accesibles con teclado y lector"
         }
       ],
-      "prompts": [
-        {
-          "label": "Construir",
-          "text": "Haz el paso DN-23: pantalla Mis votadas con todas mis películas puntuadas de Letterboxd, estrellas y póster, filtro por estrellas, orden y búsqueda, que se ponga al día con el RSS al abrir la web [DN-23]."
-        }
-      ],
+      "prompts": [],
       "comments": []
     },
     {
       "id": "DN-24",
       "title": "Guardar tus datos en el móvil",
-      "status": "todo",
+      "status": "done",
       "phase": "Diseño",
-      "detail": "Decidido: de momento el historial de Letterboxd, el usuario y las plataformas de cada persona se guardan en el propio móvil o navegador, sin servidor, con un botón para borrarlo todo. Cuando lleguen las cuentas (DN-18) se podrán pasar a la cuenta. Se hace junto con Mis votadas (DN-23), que es la primera pantalla que lo necesita.",
+      "detail": "Hecho: el historial de Letterboxd, el usuario y las fichas de TMDB se guardan en este navegador (localStorage), sin servidor. Al abrir la web sale todo al instante y se pone al día con el RSS; solo se buscan en TMDB las películas nuevas. Botón «Borrar mis datos de este móvil» con confirmación. Las plataformas se guardarán igual cuando exista DN-21.",
       "route": "opus",
       "skills": [
         {
@@ -559,12 +554,7 @@
           "why": "Datos personales bien guardados"
         }
       ],
-      "prompts": [
-        {
-          "label": "Construir",
-          "text": "Haz el paso DN-24 junto con DN-23: guardar en el navegador el historial de Letterboxd (vistas, notas, ids de TMDB), el usuario y las plataformas de cada persona, ponerlo al día con el RSS al abrir la web, y un botón para borrarlo todo [DN-24]."
-        }
-      ],
+      "prompts": [],
       "decision": {
         "question": "¿Dónde guardamos tu Letterboxd y tus plataformas?",
         "options": [

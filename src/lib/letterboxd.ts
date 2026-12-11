@@ -75,7 +75,8 @@ export function leerRss(xml: string): Pelicula[] {
 /** Suma al perfil del ZIP lo que trae el RSS: películas nuevas, notas más recientes e ids de TMDB. */
 export function juntar(perfil: PerfilLetterboxd, rss: Pelicula[]): PerfilLetterboxd {
   const vistas = new Map(perfil.vistas.map((p) => [clave(p.titulo, p.anio), { ...p }]))
-  for (const r of rss) {
+  // El RSS viene de más nueva a más antigua; se recorre al revés para que las nuevas queden al final, como en el ZIP.
+  for (const r of [...rss].reverse()) {
     const k = clave(r.titulo, r.anio)
     const ya = vistas.get(k)
     if (!ya) {

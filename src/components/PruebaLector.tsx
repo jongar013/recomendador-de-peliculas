@@ -1,19 +1,21 @@
-// Pantalla de prueba del lector: con el usuario (modo rápido, solo RSS) o con el ZIP de Letterboxd, o con los dos.
-// El ZIP se lee en el propio navegador: no se envía a ningún servidor.
+// Formulario para conectar tu Letterboxd: con el usuario (modo rápido, solo RSS), con el ZIP o con los dos.
+// El ZIP se lee en el propio navegador: no se envía a ningún servidor. Al terminar, avisa a App con lo leído.
 import { useState, type FormEvent } from 'react'
 import { ErrorLetterboxd, juntar, leerRss, leerZip, type PerfilLetterboxd } from '../lib/letterboxd'
 import { pedirRss } from '../lib/api'
-import PruebaTmdb from './PruebaTmdb'
 
-type Estado =
-  | { tipo: 'vacio' }
-  | { tipo: 'cargando' }
-  | { tipo: 'error'; mensaje: string }
-  | { tipo: 'hecho'; perfil: PerfilLetterboxd; aviso: string | null }
+type Estado = { tipo: 'vacio' } | { tipo: 'cargando' } | { tipo: 'error'; mensaje: string }
 
 const PERFIL_VACIO: PerfilLetterboxd = { vistas: [], watchlist: [] }
+const AVISO_RAPIDO =
+  'Solo se han leído las últimas películas de tu diario. Si subes tu ZIP, se tiene en cuenta todo lo que has visto y no te recomendaremos películas antiguas que ya conoces.'
 
-export default function PruebaLector() {
+interface Props {
+  onLeido: (perfil: PerfilLetterboxd, usuario: string | null, aviso: string | null) => void
+  usuarioInicial?: string | null
+}
+
+export default function PruebaLector({ onLeido, usuarioInicial }: Props) {
   const [estado, setEstado] = useState<Estado>({ tipo: 'vacio' })
 
   async function leer(evento: FormEvent<HTMLFormElement>) {
@@ -37,8 +39,8 @@ export default function PruebaLector() {
           setEstado({ tipo: 'error', mensaje: 'Ese usuario no tiene películas en su diario de Letterboxd. Sube su ZIP para leer todo lo que ha visto.' })
           return
         }
-        const aviso = `Solo se han leído las últimas películas de tu diario. Si subes tu ZIP, se tiene en cuenta todo lo que has visto y no te recomendaremos películas antiguas que ya conoces.`
-        setEstado({ tipo: 'hecho', perfil, aviso })
+        setEstado({ tipo: 'vacio' })
+        onLeido(perfil, usuario, AVISO_RAPIDO)
       } catch (e) {
         setEstado({ tipo: 'error', mensaje: (e as Error).message })
       }
@@ -55,7 +57,8 @@ export default function PruebaLector() {
           aviso = `No se han añadido las últimas películas del RSS: ${(e as Error).message}`
         }
       }
-      setEstado({ tipo: 'hecho', perfil, aviso })
+      setEstado({ tipo: 'vacio' })
+      onLeido(perfil, usuario || null, aviso)
     } catch (e) {
       const mensaje = e instanceof ErrorLetterboxd ? e.message : 'No se ha podido leer el archivo. Prueba a descargarlo otra vez.'
       setEstado({ tipo: 'error', mensaje })
@@ -64,15 +67,26 @@ export default function PruebaLector() {
 
   return (
     <section className="tarjeta" aria-labelledby="titulo-lector">
-      <h2 id="titulo-lector">Prueba el lector de Letterboxd</h2>
+      <h2 id="titulo-lector">Conecta tu Letterboxd</h2>
       <p className="ayuda">
-        Con tu usuario basta para empezar. Si además subes tu ZIP, se tiene en cuenta todo lo que has visto.
+        Con tu usuario basta para empezar. Si además subes tu ZIP, se tiene en cuenta todo lo que has visto. Se guarda
+        solo en este móvil.
       </p>
 
       <form onSubmit={leer} className="formulario">
         <label htmlFor="usuario">Tu usuario de Letterboxd</label>
         <p className="ayuda" id="ayuda-usuario">El que sale en letterboxd.com/tu_usuario. Se leen tus últimas películas.</p>
-        <input id="usuario" name="usuario" type="text" autoComplete="username" autoCapitalize="none" spellCheck={false} placeholder="tu_usuario" aria-describedby="ayuda-usuario" />
+        <input
+          id="usuario"
+          name="usuario"
+          type="text"
+          autoComplete="username"
+          autoCapitalize="none"
+          spellCheck={false}
+          placeholder="tu_usuario"
+          defaultValue={usuarioInicial ?? ''}
+          aria-describedby="ayuda-usuario"
+        />
 
         <label htmlFor="zip">ZIP de Letterboxd (opcional, para afinar)</label>
         <p className="ayuda" id="ayuda-zip">
@@ -85,38 +99,7 @@ export default function PruebaLector() {
         </button>
       </form>
 
-      <div aria-live="polite">
-        {estado.tipo === 'vacio' && <p className="ayuda">Aún no has subido nada.</p>}
-        {estado.tipo === 'error' && <p className="error" role="alert">{estado.mensaje}</p>}
-        {estado.tipo === 'hecho' && <Resumen perfil={estado.perfil} aviso={estado.aviso} />}
-      </div>
+      <div aria-live="polite">{estado.tipo === 'error' && <p className="error" role="alert">{estado.mensaje}</p>}</div>
     </section>
-  )
-}
-
-function Resumen({ perfil, aviso }: { perfil: PerfilLetterboxd; aviso: string | null }) {
-  const conNota = perfil.vistas.filter((p) => p.nota !== null)
-  const favoritas = [...conNota].sort((a, b) => b.nota! - a.nota!).slice(0, 5)
-  return (
-    <div className="resumen">
-      <p>
-        <strong>{perfil.vistas.length}</strong> películas vistas, <strong>{conNota.length}</strong> con nota y{' '}
-        <strong>{perfil.watchlist.length}</strong> pendientes en tu watchlist.
-      </p>
-      {aviso && <p className="aviso">{aviso}</p>}
-      {favoritas.length > 0 && (
-        <>
-          <h3>Tus mejor puntuadas</h3>
-          <ol className="lista">
-            {favoritas.map((p) => (
-              <li key={`${p.titulo}-${p.anio}`}>
-                {p.titulo} ({p.anio}) · {String(p.nota).replace('.', ',')} de 5
-              </li>
-            ))}
-          </ol>
-        </>
-      )}
-      <PruebaTmdb key={perfil.vistas.length} perfil={perfil} />
-    </div>
   )
 }

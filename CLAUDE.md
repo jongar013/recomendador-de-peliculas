@@ -19,8 +19,10 @@ revisar tipos y preparar `dist/`. Paso a paso en [README.md](README.md). En Clau
 pelis-de-barrio/
 ├── .claude/              # Death Note, skills del proyecto y launch.json
 ├── src/
-│   ├── components/       # pantallas (una por archivo). Hoy: PruebaLector, PruebaTmdb y PruebaRecomendar
-│   ├── lib/              # letterboxd.ts (lector ZIP + RSS), api.ts (llamadas al servidor), recomendador.ts (gustos)
+│   ├── components/       # PruebaLector (conectar Letterboxd), PruebaTmdb (resumen de Mi Letterboxd),
+│   │                     # PruebaRecomendar y MisVotadas. App.tsx: pestañas y puesta al día al abrir
+│   ├── lib/              # letterboxd.ts (lector ZIP + RSS), api.ts (llamadas al servidor), recomendador.ts (gustos),
+│   │                     # guardado.ts (datos en el navegador y puesta al día con el RSS)
 │   ├── App.tsx · main.tsx · styles.css (tokens de DESIGN.md)
 ├── functions/            # servidor: index.ts reparte /api; api/rss.ts, api/tmdb.ts (emparejar),
 │                         # api/recomendar.ts (candidatos de TMDB), api/ia.ts (instrucciones y validación comunes),
@@ -85,4 +87,5 @@ Hecho: arranque, decisiones, esqueleto de la web (DN-9) y lector de Letterboxd Z
 Decidido también: el grupo usa el mismo móvil (enlace de invitación más adelante, DN-17).
 Hecho también: modo rápido (DN-19) y emparejado con TMDB (DN-5): 218/218 de jongar01 con título exacto.
 Motor de recomendaciones hecho y probado con IA (DN-6): Gemini Flash-Lite gratis, 3-4 s por búsqueda.
-Hay una pantalla de prueba de todo el recorrido; siguiente: modo grupo en la web (DN-7) y diseño (DN-10).
+Hecho también: Mis votadas con filtros (DN-23) y guardado en el móvil (DN-24). Pestañas: Mis votadas, Recomendar
+y Mi Letterboxd. Siguiente: plataformas (DN-21), dónde ver (DN-22), modo grupo (DN-7) y diseño (DN-10).
