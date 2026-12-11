@@ -2,8 +2,8 @@
   "version": 1,
   "project": "Pelis de Barrio",
   "goal": "Una web que recomienda películas a partir de Letterboxd: para una persona sola o para un grupo de dos o más, juntando los Letterboxd de todos y proponiendo películas que encajen con los gustos del grupo y que nadie haya visto.",
-  "updated": "2026-12-07T10:00:00Z",
-  "next": "Motor de recomendaciones (DN-6): candidatos de TMDB y Claude para elegir y explicar; hará falta la clave de la API de Claude.",
+  "updated": "2026-12-11T12:00:00Z",
+  "next": "Poner la clave de la API de Claude en .dev.vars y probar las recomendaciones con IA (DN-6).",
   "items": [
     {
       "id": "DN-1",
@@ -210,9 +210,9 @@
     {
       "id": "DN-6",
       "title": "Motor de recomendaciones: TMDB + IA",
-      "status": "todo",
+      "status": "doing",
       "phase": "Diseño",
-      "detail": "Decidido: TMDB da los candidatos reales (parecidas y recomendadas de las películas mejor puntuadas, filtrando lo ya visto) y la IA (Claude, desde el servidor) los ordena y escribe por qué encajan. La IA nunca añade títulos: solo elige y explica entre los candidatos. Necesita una clave de la API de Claude, que cuesta un poco por cada consulta.",
+      "detail": "Hecho el motor: POST /api/recomendar recibe 1-8 personas (favoritas, flojas y vistas), pide a TMDB las recomendaciones de hasta 12 favoritas repartidas entre todos, quita lo que ha visto cualquiera y lo poco valorado, y puntúa primero lo que encaja con más personas. Claude Opus 5.5 (esfuerzo bajo, con respaldo automático si rechaza) elige 10 de los 40 mejores y explica el porqué; solo puede elegir ids de la lista. Sin clave de Claude, elige por puntos con un porqué sencillo. «Otras 10» no repite. Probado con jongar01 sin IA. 25 pruebas. Falta: la clave de la API de Claude en .dev.vars para probarlo con IA.",
       "route": "opus",
       "skills": [
         {
@@ -233,8 +233,8 @@
       ],
       "prompts": [
         {
-          "label": "Construir",
-          "text": "Haz el paso DN-6: con las películas ya emparejadas en TMDB, saca candidatos (recomendaciones y parecidas de las mejor puntuadas, sin lo ya visto) y que Claude elija 10 y explique por qué, sin añadir títulos fuera de la lista. Antes dime cómo conseguir la clave de la API de Claude y cuánto costaría cada búsqueda [DN-6]."
+          "label": "Probar con IA",
+          "text": "Ya he puesto ANTHROPIC_API_KEY en .dev.vars. Reinicia la web, pide recomendaciones con mi Letterboxd y enséñame las 10 con su porqué y cuánto ha costado la consulta [DN-6]."
         }
       ],
       "decision": {

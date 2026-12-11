@@ -2,6 +2,8 @@
 import { useState } from 'react'
 import type { PerfilLetterboxd } from '../lib/letterboxd'
 import { emparejarConTmdb, urlPoster, type PeliTmdb } from '../lib/api'
+import { personaParaRecomendar } from '../lib/recomendador'
+import PruebaRecomendar from './PruebaRecomendar'
 
 type Estado =
   | { tipo: 'vacio' }
@@ -33,6 +35,7 @@ export default function PruebaTmdb({ perfil }: { perfil: PerfilLetterboxd }) {
         {estado.tipo === 'error' && <p className="error" role="alert">{estado.mensaje}</p>}
         {estado.tipo === 'hecho' && <Resultado perfil={perfil} resultados={estado.resultados} />}
       </div>
+      {estado.tipo === 'hecho' && <PruebaRecomendar personas={[personaParaRecomendar('Tú', perfil, estado.resultados)]} />}
     </div>
   )
 }

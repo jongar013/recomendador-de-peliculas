@@ -19,10 +19,11 @@ revisar tipos y preparar `dist/`. Paso a paso en [README.md](README.md). En Clau
 pelis-de-barrio/
 ├── .claude/              # Death Note, skills del proyecto y launch.json
 ├── src/
-│   ├── components/       # pantallas (una por archivo). Hoy: PruebaLector.tsx y PruebaTmdb.tsx
-│   ├── lib/              # letterboxd.ts (lector ZIP + RSS), api.ts (llamadas al servidor)
+│   ├── components/       # pantallas (una por archivo). Hoy: PruebaLector, PruebaTmdb y PruebaRecomendar
+│   ├── lib/              # letterboxd.ts (lector ZIP + RSS), api.ts (llamadas al servidor), recomendador.ts (gustos)
 │   ├── App.tsx · main.tsx · styles.css (tokens de DESIGN.md)
-├── functions/            # servidor: index.ts reparte /api; api/rss.ts (RSS de Letterboxd), api/tmdb.ts (emparejar)
+├── functions/            # servidor: index.ts reparte /api; api/rss.ts, api/tmdb.ts (emparejar),
+│                         # api/recomendar.ts (candidatos de TMDB) y api/claude.ts (Claude elige y explica)
 │   └── worker-configuration.d.ts  # tipos generados con `npm run tipos-cloudflare` (no editar)
 ├── tests/                # pruebas del lector (con la exportación real si está) y de TMDB (simulado)
 ├── wrangler.jsonc        # ajustes de Cloudflare
@@ -31,7 +32,8 @@ pelis-de-barrio/
 ```
 - El ZIP de Letterboxd se lee en el navegador; al servidor solo llegan peticiones con títulos o el usuario.
 - Rutas del servidor: `GET /api/rss?usuario=<usuario>` y `POST /api/tmdb/emparejar` (máx. 12 películas por
-  petición, por el límite de llamadas de Cloudflare; la web manda tandas). Próxima: recomendar (DN-6).
+  petición, por el límite de llamadas de Cloudflare; la web manda tandas) y `POST /api/recomendar`
+  (1-8 personas con favoritas, flojas y vistas; `excluir` para «otras 10»). Las pruebas no cargan Cloudflare.
 - Qué hace la app: [SPEC.md](SPEC.md). Dirección visual: [DESIGN.md](DESIGN.md) (cine de barrio clásico).
 - [PRODUCT.md](PRODUCT.md): ficha del producto que usa la skill impeccable al diseñar.
 
@@ -69,11 +71,13 @@ pelis-de-barrio/
 - Grupo en el mismo móvil, sin cuentas ni datos en el servidor; después llegarán el enlace de invitación (DN-17)
   y las cuentas de usuario (DN-18).
 - Motor: TMDB da los candidatos reales y Claude (desde el servidor) elige y explica el porqué; la IA nunca
-  añade títulos fuera de la lista, así no se inventa películas. Necesita clave de la API de Claude (de pago por uso).
+  añade títulos fuera de la lista, así no se inventa películas. Modelo claude-opus-5-5 con esfuerzo bajo y
+  respaldo automático (`fallbacks: "default"`). Sin clave de Claude recomienda por puntos (sin IA).
 
 ## Estado actual
 El roadmap vivo está en `.claude/death-note.json` (panel Death Note).
 Hecho: arranque, decisiones, esqueleto de la web (DN-9) y lector de Letterboxd ZIP + RSS con pruebas (DN-4).
 Decidido también: el grupo usa el mismo móvil (enlace de invitación más adelante, DN-17).
 Hecho también: modo rápido (DN-19) y emparejado con TMDB (DN-5): 218/218 de jongar01 con título exacto.
-Hay una pantalla de prueba del lector y de TMDB; el diseño llega en DN-10. Siguiente: recomendaciones (DN-6).
+Motor de recomendaciones hecho (DN-6) y probado sin IA; falta la clave de Claude de Jon para probarlo con IA.
+Hay una pantalla de prueba de todo el recorrido; el diseño llega en DN-10.

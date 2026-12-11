@@ -1,0 +1,157 @@
+// Recomendaciones para una persona o un grupo: TMDB da los candidatos reales y Claude elige 10 y explica por qué.
+// Sin clave de Claude también funciona: elige por puntuación y da una explicación sencilla.
+import { elegirConClaude, type Candidato, type Persona } from './claude'
+
+const API_TMDB = 'https://api.themoviedb.org/3'
+const MAX_FUENTES = 12 // películas favoritas consultadas en TMDB (Cloudflare gratis: 50 llamadas por petición)
+const MAX_CANDIDATOS = 40 // los que ve Claude
+const CUANTAS = 10
+
+interface PeliTmdbCruda {
+  id: number
+  title: string
+  original_title?: string
+  release_date?: string
+  poster_path?: string | null
+  genre_ids?: number[]
+  overview?: string
+  vote_average?: number
+  vote_count?: number
+  adult?: boolean
+}
+
+export interface Recomendacion {
+  tmdbId: number
+  titulo: string
+  anio: number | null
+  poster: string | null
+  generos: number[]
+  porque: string
+  paraQuien: string[]
+}
+
+export async function recomendar(request: Request, claves: { tmdb?: string; anthropic?: string }): Promise<Response> {
+  if (!claves.tmdb) return Response.json({ error: 'Falta el token de TMDB en el servidor (.dev.vars).' }, { status: 503 })
+
+  const cuerpo = (await request.json().catch(() => null)) as { personas?: unknown; excluir?: unknown } | null
+  const personas = cuerpo?.personas
+  const excluir = Array.isArray(cuerpo?.excluir) ? (cuerpo.excluir as unknown[]).filter(Number.isInteger).slice(0, 300) as number[] : []
+  if (!Array.isArray(personas) || personas.length === 0 || personas.length > 8 || !personas.every(esPersona)) {
+    return Response.json({ error: 'Manda de 1 a 8 personas, cada una con nombre, favoritas y vistas.' }, { status: 400 })
+  }
+  if (personas.every((p) => p.favoritas.length === 0)) {
+    return Response.json({ error: 'Hace falta al menos una película favorita con su id de TMDB.' }, { status: 400 })
+  }
+
+  let candidatos: Candidato[]
+  try {
+    candidatos = await buscarCandidatos(personas, new Set(excluir), claves.tmdb)
+  } catch (e) {
+    console.error('Fallo al buscar candidatos en TMDB:', (e as Error).message)
+    return Response.json({ error: 'TMDB no ha respondido bien. Prueba en un rato.' }, { status: 502 })
+  }
+  if (candidatos.length === 0) {
+    return Response.json({ error: 'No hemos encontrado películas nuevas para vosotros. Prueba con otras favoritas.' }, { status: 404 })
+  }
+
+  let elegidas: { id: number; porque: string }[] | null = null
+  if (claves.anthropic) {
+    try {
+      elegidas = await elegirConClaude(claves.anthropic, personas, candidatos, CUANTAS)
+    } catch (e) {
+      console.error('Fallo al elegir con Claude; se usa la elección sin IA:', (e as Error).message)
+    }
+  }
+  const conIa = elegidas !== null && elegidas.length > 0
+  const porId = new Map(candidatos.map((c) => [c.id, c]))
+  const enGrupo = personas.length > 1
+  const lista = conIa ? elegidas! : candidatos.slice(0, CUANTAS).map((c) => ({ id: c.id, porque: porqueSencillo(c, enGrupo) }))
+
+  const recomendaciones: Recomendacion[] = lista.flatMap(({ id, porque }) => {
+    const c = porId.get(id)
+    if (!c) return [] // nunca se devuelve una película que no venga de TMDB
+    return [{ tmdbId: c.id, titulo: c.titulo, anio: c.anio, poster: c.poster, generos: c.generos, porque, paraQuien: [...new Set(c.fuentes.map((f) => f.persona))] }]
+  })
+  return Response.json({ recomendaciones, conIa })
+}
+
+/** Pide a TMDB las recomendaciones de las favoritas de cada persona y las junta, sin lo que ya ha visto nadie. */
+export async function buscarCandidatos(personas: Persona[], excluir: Set<number>, token: string): Promise<Candidato[]> {
+  const vistas = new Set(personas.flatMap((p) => p.vistas))
+  // Reparto justo: las mismas fuentes para cada persona, empezando por sus mejor puntuadas.
+  const porPersona = Math.max(1, Math.floor(MAX_FUENTES / personas.length))
+  const fuentes = personas.flatMap((p) => p.favoritas.slice(0, porPersona).map((f) => ({ persona: p.nombre, peli: f })))
+
+  const respuestas = await Promise.all(
+    fuentes.map(async (f) => ({ fuente: f, resultados: await recomendacionesDe(f.peli.tmdbId, token) })),
+  )
+
+  const pool = new Map<number, Candidato>()
+  for (const { fuente, resultados } of respuestas) {
+    for (const r of resultados) {
+      if (r.adult || vistas.has(r.id) || excluir.has(r.id) || (r.vote_count ?? 0) < 200) continue
+      const c =
+        pool.get(r.id) ??
+        {
+          id: r.id,
+          titulo: r.title,
+          anio: Number(r.release_date?.slice(0, 4)) || null,
+          poster: r.poster_path ?? null,
+          generos: r.genre_ids ?? [],
+          sinopsis: (r.overview ?? '').slice(0, 220),
+          nota: r.vote_average ?? 0,
+          votos: r.vote_count ?? 0,
+          fuentes: [],
+          puntos: 0,
+        }
+      c.fuentes.push({ persona: fuente.persona, titulo: fuente.peli.titulo })
+      pool.set(r.id, c)
+    }
+  }
+
+  // Puntos: primero lo que encaja con más personas, luego lo que sale de más favoritas, luego nota y cuánta
+  // gente la ha valorado en TMDB (para no colar rarezas con cuatro votos).
+  for (const c of pool.values()) {
+    const personasDistintas = new Set(c.fuentes.map((f) => f.persona)).size
+    c.puntos = personasDistintas * 10 + c.fuentes.length * 2 + c.nota + Math.min(Math.log10(c.votos), 4)
+  }
+  return [...pool.values()].sort((a, b) => b.puntos - a.puntos).slice(0, MAX_CANDIDATOS)
+}
+
+async function recomendacionesDe(id: number, token: string): Promise<PeliTmdbCruda[]> {
+  const esTokenLargo = token.startsWith('eyJ')
+  const url = new URL(`${API_TMDB}/movie/${id}/recommendations`)
+  url.search = new URLSearchParams({ language: 'es-ES', page: '1', ...(esTokenLargo ? {} : { api_key: token }) }).toString()
+  const cabeceras: Record<string, string> = { Accept: 'application/json' }
+  if (esTokenLargo) cabeceras.Authorization = `Bearer ${token}`
+  const respuesta = await fetch(url, { headers: cabeceras })
+  if (respuesta.status === 404) return []
+  if (!respuesta.ok) throw new Error(`TMDB ${respuesta.status}`)
+  return ((await respuesta.json()) as { results?: PeliTmdbCruda[] }).results ?? []
+}
+
+function porqueSencillo(c: Candidato, enGrupo: boolean): string {
+  const [primera] = c.fuentes
+  const otras = new Set(c.fuentes.map((f) => f.titulo)).size - 1
+  if (!enGrupo) {
+    return `Se parece a «${primera.titulo}», que te gustó${otras > 0 ? `, y a ${otras} más de tus favoritas` : ''}.`
+  }
+  const quienes = [...new Set(c.fuentes.map((f) => f.persona))]
+  const aQuien = quienes.length > 1 ? `${quienes.slice(0, -1).join(', ')} y ${quienes.at(-1)}` : quienes[0]
+  return `Se parece a «${primera.titulo}»${otras > 0 ? ` y a ${otras} más` : ''}: encaja con ${aQuien}.`
+}
+
+function esPersona(p: unknown): p is Persona {
+  const x = p as Persona
+  const esPeli = (f: unknown) => {
+    const y = f as Persona['favoritas'][number]
+    return typeof y === 'object' && y !== null && Number.isInteger(y.tmdbId) && typeof y.titulo === 'string' && y.titulo.length < 300
+  }
+  return (
+    typeof x === 'object' && x !== null &&
+    typeof x.nombre === 'string' && x.nombre.length > 0 && x.nombre.length <= 40 &&
+    Array.isArray(x.favoritas) && x.favoritas.length <= 30 && x.favoritas.every(esPeli) &&
+    Array.isArray(x.flojas) && x.flojas.length <= 15 && x.flojas.every(esPeli) &&
+    Array.isArray(x.vistas) && x.vistas.length <= 5000 && x.vistas.every(Number.isInteger)
+  )
+}

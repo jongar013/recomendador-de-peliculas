@@ -45,7 +45,10 @@ Van en el archivo `.dev.vars` de esta carpeta (si no existe, copia `.dev.vars.ex
   1. Crea una cuenta gratis en themoviedb.org.
   2. Ve a Ajustes → API y pide una clave (tipo «Developer», uso personal).
   3. Copia el «API Read Access Token» (el largo, que empieza por `eyJ`) y pégalo tras `TMDB_TOKEN=`.
-- `ANTHROPIC_API_KEY`: todavía no hace falta (llegará con las recomendaciones).
+- `ANTHROPIC_API_KEY`: opcional. Sin ella la web recomienda igual, pero sin IA y con un porqué más sencillo.
+  1. Entra en console.anthropic.com con tu cuenta.
+  2. En Billing (Facturación) añade un método de pago y algo de saldo (de pago por uso).
+  3. En API Keys, crea una clave y pégala tras `ANTHROPIC_API_KEY=`.
 
 ## Publicar
 

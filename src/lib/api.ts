@@ -1,5 +1,6 @@
 // Llamadas de la web al servidor (functions/). Devuelven datos o lanzan un error con un mensaje para la persona.
 import type { Pelicula } from './letterboxd'
+import type { PersonaParaRecomendar } from './recomendador'
 
 export async function pedirRss(usuario: string): Promise<string> {
   const respuesta = await fetch(`/api/rss?usuario=${encodeURIComponent(usuario)}`)
@@ -53,6 +54,30 @@ export async function emparejarConTmdb(
   }
   await Promise.all(Array.from({ length: Math.min(A_LA_VEZ, tandas.length) }, trabajar))
   return resultados.flat()
+}
+
+export interface Recomendacion {
+  tmdbId: number
+  titulo: string
+  anio: number | null
+  poster: string | null
+  generos: number[]
+  porque: string
+  paraQuien: string[]
+}
+
+/** Pide al servidor 10 películas para el grupo. `excluir`: ids ya enseñados, para «otras 10». */
+export async function pedirRecomendaciones(
+  personas: PersonaParaRecomendar[],
+  excluir: number[] = [],
+): Promise<{ recomendaciones: Recomendacion[]; conIa: boolean }> {
+  const respuesta = await fetch('/api/recomendar', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ personas, excluir }),
+  })
+  if (!respuesta.ok) throw new Error(await mensajeDeError(respuesta, 'No se han podido preparar las recomendaciones.'))
+  return respuesta.json()
 }
 
 export const urlPoster = (ruta: string) => `https://image.tmdb.org/t/p/w185${ruta}`

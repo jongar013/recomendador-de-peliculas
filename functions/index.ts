@@ -1,9 +1,11 @@
 // Servidor de Pelis de Barrio en Cloudflare: reparte cada ruta /api a su archivo.
 import { leerRssLetterboxd } from './api/rss'
 import { emparejarConTmdb } from './api/tmdb'
+import { recomendar } from './api/recomendar'
 
 interface Claves {
   TMDB_TOKEN?: string
+  ANTHROPIC_API_KEY?: string
 }
 
 export default {
@@ -15,6 +17,9 @@ export default {
     }
     if (url.pathname === '/api/tmdb/emparejar' && request.method === 'POST') {
       return emparejarConTmdb(request, env.TMDB_TOKEN)
+    }
+    if (url.pathname === '/api/recomendar' && request.method === 'POST') {
+      return recomendar(request, { tmdb: env.TMDB_TOKEN, anthropic: env.ANTHROPIC_API_KEY })
     }
 
     return Response.json({ error: 'Esa ruta no existe.' }, { status: 404 })
