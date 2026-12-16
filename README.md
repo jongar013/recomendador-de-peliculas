@@ -1,4 +1,4 @@
-# Pelis de Barrio
+# Recomendador de películas
 
 Recomendador de películas para quien apunta lo que ve en [Letterboxd](https://letterboxd.com). Funciona para una persona sola o para un grupo de hasta 8 que quiere ver algo juntos. Propone 10 películas que no ha visto nadie del grupo, explica por qué encaja cada una y dice en qué plataforma se puede ver en España.
 
